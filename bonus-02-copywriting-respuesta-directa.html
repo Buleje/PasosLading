@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B02 — Copywriting de Respuesta Directa · Landing Pages Pro 2026</title>
+<meta name="description" content="AIDA, PAS, BAB, 10 fórmulas de headline, las técnicas de Ogilvy, Halbert y Eugene Schwartz aplicadas a landing pages de servicios.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{--bg:#04050A;--bg2:#080B12;--surface:#0D1017;--surface2:#121720;--border:rgba(255,255,255,.055);--border-hi:rgba(255,255,255,.13);--text:#EEF0F8;--text2:#8B93A8;--text3:#3E4558;--a:#FBBF24;--font-d:'Bebas Neue',sans-serif;--font-b:'Manrope',sans-serif;--font-m:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(251,191,36,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(120px);}
+.ph-g1{width:600px;height:600px;background:radial-gradient(circle,rgba(251,191,36,.09),transparent 70%);top:-150px;right:-80px;}
+.ph-g2{width:350px;height:350px;background:radial-gradient(circle,rgba(245,158,11,.06),transparent 70%);bottom:-80px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(251,191,36,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(251,191,36,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+.ph-title{font-family:var(--font-d);font-size:clamp(3rem,8vw,7rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#FBBF24,#F59E0B,#FDE68A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:28px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;flex:1;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.2rem,5vw,4rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:380px;line-height:1.75;font-weight:300;text-align:right;}
+/* Formula cards */
+.formula-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.fc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;transition:background .25s,border-color .25s;position:relative;}
+.fc:hover{background:var(--surface2);border-color:rgba(251,191,36,.2);}
+.fc-name{font-family:var(--font-d);font-size:1.8rem;letter-spacing:.04em;color:var(--a);margin-bottom:4px;}
+.fc-full{font-family:var(--font-m);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.fc-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.fs{display:flex;gap:10px;align-items:flex-start;}
+.fs-dot{width:20px;height:20px;border-radius:50%;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:.75rem;letter-spacing:.04em;color:var(--a);flex-shrink:0;margin-top:2px;}
+.fs-text{}
+.fs-step{font-weight:700;font-size:.75rem;}
+.fs-sub{font-size:.68rem;color:var(--text2);line-height:1.5;}
+.fc-example{background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.12);border-radius:8px;padding:10px 12px;font-size:.72rem;line-height:1.6;color:var(--text);}
+.fc-example em{color:var(--a);font-style:normal;}
+/* Headlines table */
+.hl-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;}
+.hl-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;display:grid;grid-template-columns:32px 1fr 1fr;gap:14px;align-items:center;transition:background .2s;}
+.hl-item:hover{background:var(--surface2);}
+.hl-num{font-family:var(--font-d);font-size:1.2rem;letter-spacing:.04em;color:rgba(251,191,36,.3);}
+.hl-formula{font-family:var(--font-m);font-size:.62rem;font-weight:600;color:var(--a);line-height:1.4;}
+.hl-example{font-size:.77rem;color:var(--text2);line-height:1.5;}
+.hl-example b{color:var(--text);}
+/* Power words */
+.pw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;}
+.pw-cat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.pw-cat-name{font-family:var(--font-d);font-size:.95rem;letter-spacing:.04em;margin-bottom:8px;}
+.pw-words{display:flex;flex-direction:column;gap:4px;}
+.pw-w{font-size:.72rem;color:var(--text2);}
+/* Comparison table */
+.cmp-table{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;}
+.cmp-head{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border);}
+.cmp-th{padding:14px 18px;font-family:var(--font-d);font-size:.8rem;letter-spacing:.04em;}
+.cmp-th:nth-child(2){border-left:1px solid var(--border);border-right:1px solid var(--border);}
+.cmp-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.025);}
+.cmp-row:last-child{border-bottom:none;}
+.cmp-cell{padding:12px 18px;font-size:.74rem;color:var(--text2);line-height:1.5;}
+.cmp-cell:nth-child(2){border-left:1px solid rgba(255,255,255,.03);border-right:1px solid rgba(255,255,255,.03);background:rgba(251,191,36,.025);}
+.cmp-cell.bad{color:#F43F5E;}
+.cmp-cell.good{color:#10B981;}
+/* Checklist */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.ckl-head{padding:18px 24px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-items{padding:8px 0;}
+.ckl-item{display:flex;align-items:flex-start;gap:14px;padding:10px 24px;border-bottom:1px solid rgba(255,255,255,.025);}
+.ckl-item:last-child{border-bottom:none;}
+.ckl-check{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;margin-top:2px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);color:var(--a);}
+.ckl-text{font-size:.78rem;font-weight:600;margin-bottom:2px;}
+.ckl-sub{font-size:.68rem;color:var(--text2);line-height:1.5;}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.footer{position:relative;z-index:10;padding:20px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.footer-l{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.footer-nav{display:flex;gap:4px;}
+.footer-nav a{font-family:var(--font-m);font-size:.57rem;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--text2);text-decoration:none;transition:all .2s;}
+.footer-nav a:hover{color:var(--text);border-color:var(--border-hi);}
+.footer-nav a.cur-page{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.3);color:var(--a);}
+.footer-r{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+@media(max-width:1100px){.ph,.main,.footer{padding-left:24px;padding-right:24px;}.formula-grid{grid-template-columns:1fr;}.pw-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:680px){.hl-item{grid-template-columns:1fr;gap:4px;}.pw-grid{grid-template-columns:1fr;}.ph-metrics{flex-wrap:wrap;}.pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill is-active">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>AVANZADO B02 · COPYWRITING DE RESPUESTA DIRECTA</div>
+    <h1 class="ph-title">
+      <div class="ph-t1">COPYWRITING</div>
+      <div class="ph-t2">RESPUESTA DIRECTA</div>
+      <div class="ph-t3">OGILVY · SCHWARTZ · HALBERT</div>
+    </h1>
+    <p class="ph-sub">
+      El copy que convierte no informa: <b>provoca acción inmediata</b>. Las fórmulas de Ogilvy, Schwartz y Halbert siguen siendo la base de cualquier landing que vende en serio. Aquí están las tres fórmulas maestras, 10 headline structures y las técnicas que el 99% de diseñadores web no conoce.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><span class="d" style="background:#FBBF24"></span>Fórmulas AIDA/PAS/BAB</div>
+      <div class="pp"><span class="d" style="background:#F97316"></span>10 Headline Structures</div>
+      <div class="pp"><span class="d" style="background:#10B981"></span>Power Words</div>
+      <div class="pp"><span class="d" style="background:#3B82F6"></span>Schwartz Awareness Levels</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#FBBF24">80/20</div><div class="pm-l">Headline vs resto del copy</div></div>
+      <div class="pm"><div class="pm-v" style="color:#F97316">×5</div><div class="pm-l">Bullet points vs párrafos</div></div>
+      <div class="pm"><div class="pm-v" style="color:#10B981">3</div><div class="pm-l">Fórmulas maestras</div></div>
+      <div class="pm"><div class="pm-v" style="color:#3B82F6">5</div><div class="pm-l">Niveles de consciencia</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- LAS 3 FÓRMULAS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Respuesta Directa Clásica</div>
+    <div class="si-title">LAS 3<br>FÓRMULAS</div>
+  </div>
+  <div class="si-desc">Cada fórmula sirve para un estado mental diferente del prospecto. AIDA para tráfico frío, PAS para tráfico que ya tiene un problema, BAB para los que buscan transformación.</div>
+</div>
+
+<div class="formula-grid reveal">
+  <div class="fc">
+    <div class="fc-name">AIDA</div>
+    <div class="fc-full">Attention · Interest · Desire · Action</div>
+    <div class="fc-steps">
+      <div class="fs"><div class="fs-dot">A</div><div><div class="fs-step">ATTENTION — Captura la atención</div><div class="fs-sub">El headline debe interrumpir el scroll y hacer que el lector se detenga. Una pregunta, un dato sorprendente o una promesa inesperada.</div></div></div>
+      <div class="fs"><div class="fs-dot">I</div><div><div class="fs-step">INTEREST — Genera interés</div><div class="fs-sub">Expande el headline con información que le importa al lector. Habla de su problema, no de tu servicio todavía.</div></div></div>
+      <div class="fs"><div class="fs-dot">D</div><div><div class="fs-step">DESIRE — Crea deseo</div><div class="fs-sub">Presenta la solución. Beneficios (no características). Muestra cómo cambia su vida, no lo que hace el producto.</div></div></div>
+      <div class="fs"><div class="fs-dot">A</div><div><div class="fs-step">ACTION — Llama a la acción</div><div class="fs-sub">CTA específico con fricción mínima. "Agenda tu consulta gratis" no "Contáctanos".</div></div></div>
+    </div>
+    <div class="fc-example">Dental: <em>"¿Avergonzado de sonreír en fotos? → 1,247 pacientes recuperaron su confianza → Blanqueamiento LED en 1 hora → Agenda hoy, primer turno disponible el lunes"</em></div>
+  </div>
+  <div class="fc">
+    <div class="fc-name">PAS</div>
+    <div class="fc-full">Problem · Agitate · Solution</div>
+    <div class="fc-steps">
+      <div class="fs"><div class="fs-dot">P</div><div><div class="fs-step">PROBLEM — Nombra el problema</div><div class="fs-sub">Describe el problema con las palabras exactas que usa el cliente para describirlo. No tus palabras — las suyas. Lee sus reseñas de Google.</div></div></div>
+      <div class="fs"><div class="fs-dot">A</div><div><div class="fs-step">AGITATE — Profundiza el dolor</div><div class="fs-sub">¿Qué pasa si no soluciona el problema? ¿Cómo afecta su vida, trabajo, relaciones? Haz que el costo de la inacción sea visible.</div></div></div>
+      <div class="fs"><div class="fs-dot">S</div><div><div class="fs-step">SOLUTION — Presenta la solución</div><div class="fs-sub">Tu oferta como el puente entre el dolor y el alivio. Directo, sin rodeos.</div></div></div>
+    </div>
+    <div class="fc-example">Dental: <em>"¿Te duele comer? → Cuando el dolor de muela te impide dormir eso es una infección → Tratamiento de conducto sin dolor en 1 hora + anestesia sin jeringa"</em></div>
+  </div>
+  <div class="fc">
+    <div class="fc-name">BAB</div>
+    <div class="fc-full">Before · After · Bridge</div>
+    <div class="fc-steps">
+      <div class="fs"><div class="fs-dot">B</div><div><div class="fs-step">BEFORE — El estado actual (dolor)</div><div class="fs-sub">Describe con precisión cómo se siente el lector ahora. Frustración, inseguridad, limitación. Que sienta que le estás leyendo la mente.</div></div></div>
+      <div class="fs"><div class="fs-dot">A</div><div><div class="fs-step">AFTER — El estado deseado (sueño)</div><div class="fs-sub">Pinta el mundo ideal con lujo de detalles. No "sonrisa perfecta" — "te ríes libremente en la reunión de negocios sin cubrirte la boca".</div></div></div>
+      <div class="fs"><div class="fs-dot">B</div><div><div class="fs-step">BRIDGE — El camino (tu oferta)</div><div class="fs-sub">Cómo pasa de Before a After. Tu servicio es el puente. Simple, creíble, específico.</div></div></div>
+    </div>
+    <div class="fc-example">Dental: <em>"Hoy evitas sonreír en cada foto → Imagina reírte libremente sin pensar en tus dientes → Nuestro tratamiento de carillas en 2 sesiones hace exactamente eso"</em></div>
+  </div>
+</div>
+
+<!-- LOS 5 NIVELES DE CONSCIENCIA (Schwartz) -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Eugene Schwartz — Breakthrough Advertising 1966</div>
+    <div class="si-title">5 NIVELES DE<br>CONSCIENCIA</div>
+  </div>
+  <div class="si-desc">El concepto más ignorado del copywriting. Tu headline debe ser distinto según dónde está el prospecto en su journey. El mismo copy no funciona para todos.</div>
+</div>
+
+<div class="cmp-table reveal">
+  <div class="cmp-head">
+    <div class="cmp-th" style="color:var(--text2);font-size:.65rem;">Nivel de Consciencia</div>
+    <div class="cmp-th" style="color:var(--a);">¿Qué sabe el prospecto?</div>
+    <div class="cmp-th" style="color:var(--text2);font-size:.65rem;">Headline recomendado</div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-cell"><b>5 — Most Aware</b><br><span style="font-size:.65rem;">Conoce tu marca</span></div>
+    <div class="cmp-cell">Sabe quién eres. Solo necesita recordatorio + oferta.</div>
+    <div class="cmp-cell"><em style="color:var(--a);">"Dr. García — Blanqueamiento con 35% descuento esta semana"</em></div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-cell"><b>4 — Product Aware</b><br><span style="font-size:.65rem;">Conoce tu servicio</span></div>
+    <div class="cmp-cell">Sabe que existes pero no ha decidido. Diferenciación y prueba.</div>
+    <div class="cmp-cell"><em style="color:var(--a);">"Por qué 1,247 limeños eligieron nuestra clínica sobre las demás"</em></div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-cell"><b>3 — Solution Aware</b><br><span style="font-size:.65rem;">Conoce las soluciones</span></div>
+    <div class="cmp-cell">Sabe que hay blanqueamiento dental pero no tu clínica. Beneficio + credibilidad.</div>
+    <div class="cmp-cell"><em style="color:var(--a);">"Blanqueamiento LED en 60 minutos. 8 tonos más blanco, garantizado."</em></div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-cell"><b>2 — Problem Aware</b><br><span style="font-size:.65rem;">Conoce su problema</span></div>
+    <div class="cmp-cell">Sabe que sus dientes no están bien pero no la solución. Nombra el problema.</div>
+    <div class="cmp-cell"><em style="color:var(--a);">"¿Tus dientes amarillos te quitan confianza para sonreír?"</em></div>
+  </div>
+  <div class="cmp-row">
+    <div class="cmp-cell"><b>1 — Unaware</b><br><span style="font-size:.65rem;">No consciente</span></div>
+    <div class="cmp-cell">No reconoce el problema. Necesitas despertar la necesidad primero.</div>
+    <div class="cmp-cell"><em style="color:var(--a);">"La razón por la que no te llaman para una segunda entrevista"</em></div>
+  </div>
+</div>
+
+<!-- 10 HEADLINE FORMULAS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Basado en Ogilvy + Halbert + Schwartz</div>
+    <div class="si-title">10 FÓRMULAS<br>DE HEADLINE</div>
+  </div>
+  <div class="si-desc">El 80% del resultado de tu copy viene del headline. David Ogilvy decía: "Cuando escribes el headline, has gastado 80 centavos de tu dólar publicitario".</div>
+</div>
+
+<div class="hl-grid reveal">
+  <div class="hl-item">
+    <div class="hl-num">01</div>
+    <div class="hl-formula">PREGUNTA<br>QUE INCOMODA</div>
+    <div class="hl-example">¿Estás avergonzado de abrir la boca en tu próxima reunión? → Activa la autoconsciencia, el lector no puede ignorar la pregunta</div>
+  </div>
+  <div class="hl-item">
+    <div class="hl-num">02</div>
+    <div class="hl-formula">NÚMERO +<br>BENEFICIO ESPECÍFICO</div>
+    <div class="hl-example">8 tonos más blanco en 60 minutos, sin dolor → Número concreto + tiempo + objeción eliminada (_sin dolor_)</div>
+  </div>
+  <div class="hl-item">
+    <div class="hl-num">03</div>
+    <div class="hl-formula">CÓMO [RESULTADO]<br>SIN [OBJECIÓN]</div>
+    <div class="hl-example">Cómo recuperar tu sonrisa perfecta sin cirugías ni anestesia general → Promesa del resultado eliminando el miedo más común</div>
+  </div>
+  <div class="hl-item">
+    <div class="hl-num">04</div>
+    <div class="hl-formula">EL SECRETO DE<br>[GRUPO DESEADO]</div>
+    <div class="hl-example">El secreto de las personas con sonrisas perfectas (que tu dentista raramente te cuenta) → FOMO + autoridad subvertida</div>
+  </div>
+  <div class="hl-item">
+    <div class="hl-num">05</div>
+    <div class="hl-formula">SI [CONDICIÓN]<br>ENTONCES [PROMESA]</div>
+    <div class="hl-example">Si estás comprometido con mejorar tu sonrisa antes de tu boda, tenemos exactamente lo que necesitas → Califica al lector ideal</div>
+  </div>
+  <div class="hl-item">
+    <div class="hl-num">06</div>
+    <div class="hl-formula">AVISO:<br>[DECLARACIÓN FUERTE]</div>
+    <div class="hl-example">AVISO: No hagas blanqueamiento en casa antes de leer esto → Curiosidad + autoridad + urgencia + patrón de interrupción</div>
+  </div>
+  <div class="hl-item">
+    <div class="hl-num">07</div>
+    <div class="hl-formula">FINALMENTE:<br>[PROBLEMA RESUELTO]</div>
+    <div class="hl-example">Finalmente: Un tratamiento de ortodoncia para adultos que no arruina tu imagen profesional → Reconoce la frustración acumulada</div>
+  </div>
+  <div class="hl-item">
+    <div class="hl-num">08</div>
+    <div class="hl-formula">NÚMERO DE PERSONAS<br>+ HACIENDO [ACCIÓN]</div>
+    <div class="hl-example">1,247 pacientes de Miraflores ya recuperaron su sonrisa. ¿Cuándo vas a ser el siguiente? → Prueba social + CTA en el headline</div>
+  </div>
+  <div class="hl-item">
+    <div class="hl-num">09</div>
+    <div class="hl-formula">EL ÚNICO [TIPO]<br>QUE [PROMESA ÚNICA]</div>
+    <div class="hl-example">El único tratamiento de blanqueamiento en Lima con garantía de resultado escrita → Unicidad + garante de bajo riesgo</div>
+  </div>
+  <div class="hl-item">
+    <div class="hl-num">10</div>
+    <div class="hl-formula">ANTES/DESPUÉS<br>EN [TIEMPO]</div>
+    <div class="hl-example">De dientes opacos a sonrisa de película en exactamente 90 minutos → Transformación específica + tiempo concreto = credibilidad alta</div>
+  </div>
+</div>
+
+<!-- POWER WORDS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Vocabulario de Conversión</div>
+    <div class="si-title">POWER WORDS<br>POR EMOCIÓN</div>
+  </div>
+  <div class="si-desc">Las palabras no son iguales. Algunas activan respuestas emocionales instantáneas. Estas son las más efectivas por categoría emocional.</div>
+</div>
+
+<div class="pw-grid reveal">
+  <div class="pw-cat">
+    <div class="pw-cat-name" style="color:#F97316;">URGENCIA</div>
+    <div class="pw-words">
+      <div class="pw-w">Ahora mismo</div><div class="pw-w">Antes de que sea tarde</div><div class="pw-w">Esta semana</div><div class="pw-w">Últimas plazas</div><div class="pw-w">Inmediatamente</div><div class="pw-w">Sin esperar más</div>
+    </div>
+  </div>
+  <div class="pw-cat">
+    <div class="pw-cat-name" style="color:#10B981;">CONFIANZA</div>
+    <div class="pw-words">
+      <div class="pw-w">Garantizado</div><div class="pw-w">Comprobado</div><div class="pw-w">Certificado</div><div class="pw-w">Sin riesgo</div><div class="pw-w">Respaldado por</div><div class="pw-w">Avalado</div>
+    </div>
+  </div>
+  <div class="pw-cat">
+    <div class="pw-cat-name" style="color:#3B82F6;">EXCLUSIVIDAD</div>
+    <div class="pw-words">
+      <div class="pw-w">Exclusivo</div><div class="pw-w">Selecto</div><div class="pw-w">Solo para</div><div class="pw-w">Por invitación</div><div class="pw-w">Limitado a</div><div class="pw-w">No disponible en</div>
+    </div>
+  </div>
+  <div class="pw-cat">
+    <div class="pw-cat-name" style="color:#A855F7;">CURIOSIDAD</div>
+    <div class="pw-words">
+      <div class="pw-w">El secreto que</div><div class="pw-w">Lo que nadie te dice</div><div class="pw-w">Descubre por qué</div><div class="pw-w">La verdad sobre</div><div class="pw-w">Por fin revelado</div><div class="pw-w">Aviso importante</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="ckl reveal">
+  <div class="ckl-head">☑ Checklist B02 — Copy de Respuesta Directa</div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Headline testeado con al menos 3 variaciones (núm/pregunta/cómo)</div><div class="ckl-sub">El 80% del resultado sale del headline. Dedica el 80% del tiempo a él.</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Copy habla de beneficios, no de características</div><div class="ckl-sub">"8 tonos más blanco" (beneficio) no "LED de 470nm" (característica)</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Fórmula elegida según nivel de consciencia del tráfico</div><div class="ckl-sub">Tráfico frío desde Meta Ads → desconoce el problema → usa AIDA desde nivel 1-2</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Objeción principal eliminada en el headline o sub-headline</div><div class="ckl-sub">"Sin dolor", "sin cirugía", "sin compromisos" — elimina el freno más común</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">CTA específico con verbo de acción + beneficio</div><div class="ckl-sub">"Agenda tu consulta gratis hoy" no "Enviar" ni "Contáctenos"</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Bullet points de beneficios (no párrafos largos)</div><div class="ckl-sub">5-7 bullets máximo. Cada uno en 1 línea. Empieza con verbo de acción.</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Copy escrito en segunda persona ("tú", "tu sonrisa")</div><div class="ckl-sub">Nunca "nosotros ofrecemos" — siempre "tú recibes"</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Power words de la emoción relevante integrados</div><div class="ckl-sub">Urgencia para servicios de salud, confianza para precios altos, curiosidad para lead magnets</div></div></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-l">B02 / 06 · COPYWRITING RESPUESTA DIRECTA · OGILVY · SCHWARTZ · HALBERT · 2026</div>
+  <div class="footer-nav">
+    <a href="bonus-01-psicologia-conversion.html">← B01</a>
+    <a href="index.html">Índice</a>
+    <a href="bonus-02-copywriting-respuesta-directa.html" class="cur-page">B02</a>
+    <a href="bonus-03-paid-traffic.html">B03 →</a>
+  </div>
+  <div class="footer-r">SIGUIENTE → B03: PAID TRAFFIC ›</div>
+</footer>
+
+<script>
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();window.addEventListener('resize',rsz);
+const C=['#FBBF24','#F59E0B','#FDE68A','#FCD34D','#F97316'];
+const pts=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],a:Math.random()*.25+.06}));
+function draw(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();});cx.globalAlpha=1;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle=`rgba(251,191,36,${.016*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}}requestAnimationFrame(draw);}draw();
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*55);});},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

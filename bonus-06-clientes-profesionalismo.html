@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B06 — Clientes y Profesionalismo · Landing Pages Pro 2026</title>
+<meta name="description" content="Los 5 arquetipos de clientes difíciles, contratos profesionales, gestión de revisiones ilimitadas y pricing basado en valor.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{--bg:#04050A;--bg2:#080B12;--surface:#0D1017;--surface2:#121720;--border:rgba(255,255,255,.055);--border-hi:rgba(255,255,255,.13);--text:#EEF0F8;--text2:#8B93A8;--text3:#3E4558;--a:#F43F5E;--font-d:'Bebas Neue',sans-serif;--font-b:'Manrope',sans-serif;--font-m:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(244,63,94,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(120px);}
+.ph-g1{width:600px;height:600px;background:radial-gradient(circle,rgba(244,63,94,.09),transparent 70%);top:-150px;right:-80px;}
+.ph-g2{width:350px;height:350px;background:radial-gradient(circle,rgba(251,113,133,.06),transparent 70%);bottom:-80px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(244,63,94,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(244,63,94,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+.ph-title{font-family:var(--font-d);font-size:clamp(3rem,8vw,7rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#F43F5E,#FB7185,#FECDD3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:28px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;flex:1;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.2rem,5vw,4rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:380px;line-height:1.75;font-weight:300;text-align:right;}
+/* Archetype cards */
+.arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.arch-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;transition:border-color .25s;}
+.arch-card:hover{border-color:rgba(244,63,94,.2);}
+.arch-tag{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;padding:3px 10px;border-radius:100px;width:fit-content;}
+.arch-tag.danger{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.25);color:#F43F5E;}
+.arch-tag.warning{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#F59E0B;}
+.arch-tag.ok{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#10B981;}
+.arch-name{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;margin-bottom:6px;}
+.arch-desc{font-size:.73rem;color:var(--text2);line-height:1.6;margin-bottom:10px;}
+.arch-signs{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.arch-sign{font-size:.68rem;display:flex;gap:6px;align-items:flex-start;color:var(--text2);}
+.arch-sign::before{content:'⚑';font-size:.6rem;flex-shrink:0;}
+.arch-approach{background:rgba(244,63,94,.06);border-left:2px solid rgba(244,63,94,.3);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.72rem;line-height:1.6;}
+/* Contract clauses */
+.contract-list{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;}
+.contract-head{padding:16px 22px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;}
+.contract-item{padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.025);display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;transition:background .15s;}
+.contract-item:last-child{border-bottom:none;}
+.contract-item:hover{background:rgba(255,255,255,.02);}
+.contract-n{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;color:rgba(244,63,94,.3);}
+.contract-text{}
+.contract-name{font-weight:700;font-size:.8rem;margin-bottom:4px;}
+.contract-clause{font-size:.7rem;color:var(--a);font-family:var(--font-m);margin-bottom:4px;line-height:1.6;}
+.contract-why{font-size:.68rem;color:var(--text2);line-height:1.5;}
+/* Pricing table */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:28px;}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .25s;}
+.price-card:hover{border-color:rgba(244,63,94,.2);}
+.price-model{font-family:var(--font-m);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.price-name{font-family:var(--font-d);font-size:1.2rem;letter-spacing:.04em;margin-bottom:8px;}
+.price-desc{font-size:.73rem;color:var(--text2);line-height:1.6;margin-bottom:12px;}
+.price-pros-cons{display:flex;flex-direction:column;gap:5px;}
+.price-pro,.price-con{font-size:.69rem;display:flex;gap:6px;line-height:1.4;}
+.price-pro::before{content:'✓';color:#10B981;flex-shrink:0;}
+.price-con::before{content:'✗';color:#F43F5E;flex-shrink:0;}
+/* Response scripts */
+.scripts{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.script-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s;}
+.script-item:hover{border-color:rgba(244,63,94,.15);}
+.script-situation{font-family:var(--font-d);font-size:.9rem;letter-spacing:.04em;color:var(--a);margin-bottom:6px;}
+.script-problem{font-size:.72rem;color:var(--text3);font-style:italic;margin-bottom:10px;}
+.script-response{font-size:.77rem;color:var(--text);line-height:1.7;background:rgba(244,63,94,.04);border-left:2px solid rgba(244,63,94,.25);padding:10px 14px;border-radius:0 6px 6px 0;}
+/* Checklist */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.ckl-head{padding:18px 24px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-items{padding:8px 0;}
+.ckl-item{display:flex;align-items:flex-start;gap:14px;padding:10px 24px;border-bottom:1px solid rgba(255,255,255,.025);}
+.ckl-item:last-child{border-bottom:none;}
+.ckl-check{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;margin-top:2px;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.25);color:var(--a);}
+.ckl-text{font-size:.78rem;font-weight:600;margin-bottom:2px;}
+.ckl-sub{font-size:.68rem;color:var(--text2);line-height:1.5;}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.footer{position:relative;z-index:10;padding:20px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.footer-l{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.footer-nav{display:flex;gap:4px;}
+.footer-nav a{font-family:var(--font-m);font-size:.57rem;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--text2);text-decoration:none;transition:all .2s;}
+.footer-nav a:hover{color:var(--text);border-color:var(--border-hi);}
+.footer-nav a.cur-page{background:rgba(244,63,94,.1);border-color:rgba(244,63,94,.3);color:var(--a);}
+.footer-r{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+@media(max-width:1100px){.ph,.main,.footer{padding-left:24px;padding-right:24px;}.arch-grid{grid-template-columns:1fr 1fr;}.pricing-grid{grid-template-columns:1fr;}}
+@media(max-width:680px){.arch-grid{grid-template-columns:1fr;}.ph-metrics{flex-wrap:wrap;}.pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill is-active">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>AVANZADO B06 · CLIENTES Y PROFESIONALISMO</div>
+    <h1 class="ph-title">
+      <div class="ph-t1">CLIENTES</div>
+      <div class="ph-t2">PROFESIONALISMO</div>
+      <div class="ph-t3">CONTRATOS · PRICING · LÍMITES</div>
+    </h1>
+    <p class="ph-sub">
+      Puedes crear la mejor landing page del mundo y aún así arruinar el proyecto con un cliente difícil, un contrato mal redactado o un precio que no refleja tu valor. Este módulo es el que nadie enseña en diseño web, pero el que más impacto tiene en tu negocio.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><span class="d" style="background:#F43F5E"></span>5 Arquetipos de Clientes</div>
+      <div class="pp"><span class="d" style="background:#F97316"></span>Contratos Pro</div>
+      <div class="pp"><span class="d" style="background:#FBBF24"></span>Scope Creep</div>
+      <div class="pp"><span class="d" style="background:#10B981"></span>Value-Based Pricing</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#F43F5E">5</div><div class="pm-l">Arquetipos difíciles</div></div>
+      <div class="pm"><div class="pm-v" style="color:#F97316">2</div><div class="pm-l">Revisiones incluidas</div></div>
+      <div class="pm"><div class="pm-v" style="color:#FBBF24">50%</div><div class="pm-l">Adelanto mínimo</div></div>
+      <div class="pm"><div class="pm-v" style="color:#10B981">×3</div><div class="pm-l">Precio vs value generado</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- LOS 5 ARQUETIPOS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Reconócelos Antes de Firmar</div>
+    <div class="si-title">5 ARQUETIPOS<br>DE CLIENTES</div>
+  </div>
+  <div class="si-desc">Aprender a identificar estos arquetipos antes de firmar el contrato puede ahorrarte semanas de revisiones infinitas, pagos retrasados y discusiones sobre el alcance.</div>
+</div>
+
+<div class="arch-grid reveal">
+  <div class="arch-card">
+    <div class="arch-tag danger">⚠ Nivel: Peligroso</div>
+    <div class="arch-name">EL INDEFINIDO</div>
+    <div class="arch-desc">Dice "quiero algo moderno y elegante pero diferente". No puede describir lo que quiere, pero sabe cuando NO le gusta.</div>
+    <div class="arch-signs">
+      <div class="arch-sign">"Hazlo como sientes tú que debe ser"</div>
+      <div class="arch-sign">"No tengo referencias pero confío en tu criterio"</div>
+      <div class="arch-sign">Rechaza las primeras 3 propuestas sin feedback claro</div>
+    </div>
+    <div class="arch-approach"><b>Protocolo:</b> Briefing obligatorio de 20 preguntas antes de cotizar. Sin brief detallado aprobado por escrito, no empiezas. Las revisiones cuestan extra.</div>
+  </div>
+  <div class="arch-card">
+    <div class="arch-tag danger">⚠ Nivel: Peligroso</div>
+    <div class="arch-name">EL BARATO-EXPERTO</div>
+    <div class="arch-desc">Negocia el precio agresivamente, menciona que "su sobrino lo hace más barato" y después pide más de lo acordado.</div>
+    <div class="arch-signs">
+      <div class="arch-sign">"¿Puedes hacerlo por S/200 menos?"</div>
+      <div class="arch-sign">"Solo agrega esta pequeña cosa más..."</div>
+      <div class="arch-sign">Compara tu precio con Fiverr o freelancers sin experiencia</div>
+    </div>
+    <div class="arch-approach"><b>Protocolo:</b> Precio fijo no negociable. Si negocia, ofrece quitar funcionalidades en vez de bajar precio. Si insiste, es la señal para no trabajar con él.</div>
+  </div>
+  <div class="arch-card">
+    <div class="arch-tag danger">⚠ Nivel: Peligroso</div>
+    <div class="arch-name">EL URGENTE</div>
+    <div class="arch-desc">Necesitaba la landing ayer. Presiona constantemente y no entiende por qué toma tiempo. Paga más tarde aunque prometió pagar pronto.</div>
+    <div class="arch-signs">
+      <div class="arch-sign">"Para el lunes SÍ o SÍ" (es martes)</div>
+      <div class="arch-sign">Escribe a las 11pm esperando respuesta inmediata</div>
+      <div class="arch-sign">Si tardas 2 días en responder se molesta</div>
+    </div>
+    <div class="arch-approach"><b>Protocolo:</b> Tarifa de urgencia (+30–50% sobre precio normal). Horario de comunicación definido en contrato (9am-6pm, lunes-viernes). Sin adelanto, sin inicio.</div>
+  </div>
+  <div class="arch-card">
+    <div class="arch-tag warning">⚡ Nivel: Difícil</div>
+    <div class="arch-name">EL COMITÉ</div>
+    <div class="arch-desc">Tiene que "consultar con su socio / su esposa / el médico / el contador" antes de aprobar cada cosa. Las decisiones nunca son finales.</div>
+    <div class="arch-signs">
+      <div class="arch-sign">La aprobación tarda semanas en cada etapa</div>
+      <div class="arch-sign">Cada stakeholder tiene una opinión diferente</div>
+      <div class="arch-sign">Lo que aprobaron ayer ya no les gusta hoy</div>
+    </div>
+    <div class="arch-approach"><b>Protocolo:</b> Define en contrato quién es el ÚNICO punto de contacto y decisor. Las aprobaciones escritas son vinculantes. Cambios posteriores tienen costo.</div>
+  </div>
+  <div class="arch-card">
+    <div class="arch-tag ok">✓ Nivel: Manejable</div>
+    <div class="arch-name">EL PERFECCIONISTA</div>
+    <div class="arch-desc">Alta atención al detalle, nota cada pixel fuera de lugar, quiere múltiples revisiones. Pero puede ser un excelente cliente si el proceso está bien definido.</div>
+    <div class="arch-signs">
+      <div class="arch-sign">Feedback muy específico y detallado</div>
+      <div class="arch-sign">Múltiples rondas de revisión</div>
+      <div class="arch-sign">Generalmente paga bien y aprecia el trabajo de calidad</div>
+    </div>
+    <div class="arch-approach"><b>Protocolo:</b> Cobrar más (+20%) desde el inicio, 2 revisiones incluidas claramente definidas en contrato, tercera revisión con costo adicional. Proceso hace al perfeccionista disfrutable.</div>
+  </div>
+</div>
+
+<!-- CONTRATOS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Protección Legal y Profesional</div>
+    <div class="si-title">CLÁUSULAS<br>ESENCIALES</div>
+  </div>
+  <div class="si-desc">Un contrato no es desconfianza — es profesionalismo. Los clientes buenos no les molesta firmar. Los que se molestan por el contrato son exactamente los que lo necesitan.</div>
+</div>
+
+<div class="contract-list reveal">
+  <div class="contract-head">8 Cláusulas que no pueden faltar en ningún contrato</div>
+  <div class="contract-item">
+    <div class="contract-n">1</div>
+    <div><div class="contract-name">Alcance del trabajo (Scope of Work)</div><div class="contract-clause">"El presente acuerdo incluye: 1 landing page de hasta 7 secciones, integración de formulario, optimización básica de velocidad. NO incluye: mantenimiento mensual, SEO continuo, campañas de Ads."</div><div class="contract-why">Sin scope definido, el cliente puede pedir "solo agrega esto" indefinidamente. Todo lo no definido es técnicamente scope creep.</div></div>
+  </div>
+  <div class="contract-item">
+    <div class="contract-n">2</div>
+    <div><div class="contract-name">Revisiones incluidas y costo adicional</div><div class="contract-clause">"El proyecto incluye 2 rondas de revisión. Cada ronda adicional tiene un costo de S/[X] y se factura antes de ser ejecutada."</div><div class="contract-why">Sin este límite, el perfeccionista o el indefinido pueden llevarte a 8 rondas de revisión sin costo adicional.</div></div>
+  </div>
+  <div class="contract-item">
+    <div class="contract-n">3</div>
+    <div><div class="contract-name">Estructura de pago (50/50 mínimo)</div><div class="contract-clause">"50% de adelanto para inicio del proyecto. 50% al entregar los archivos finales. El inicio del trabajo está condicionado al recibo del adelanto."</div><div class="contract-why">Sin adelanto, estás financiando el proyecto del cliente. Sin pago final antes de entregar, pierdes el leverage para cobrar.</div></div>
+  </div>
+  <div class="contract-item">
+    <div class="contract-n">4</div>
+    <div><div class="contract-name">Propiedad intelectual</div><div class="contract-clause">"La propiedad intelectual del diseño se transfiere al cliente una vez completado el pago total. Hasta entonces, el diseñador retiene todos los derechos."</div><div class="contract-why">Evita que usen el diseño parcialmente completado antes de pagar el saldo final.</div></div>
+  </div>
+  <div class="contract-item">
+    <div class="contract-n">5</div>
+    <div><div class="contract-name">Tiempos de respuesta del cliente</div><div class="contract-clause">"Si el cliente no responde al feedback solicitado en 5 días hábiles, el proyecto se pausa. La reactivación tiene un costo de S/[X] o podría generar retrasos en la entrega."</div><div class="contract-why">Previene proyectos "congelados" donde el cliente no responde por semanas y después te culpa por el retraso.</div></div>
+  </div>
+  <div class="contract-item">
+    <div class="contract-n">6</div>
+    <div><div class="contract-name">Contenidos a proveer por el cliente</div><div class="contract-clause">"El cliente deberá proveer: textos, fotos, logo en alta resolución, y credenciales necesarias en no más de 7 días desde el inicio. Retrasos en la provisión de materiales extienden la fecha de entrega proporcionalmente."</div><div class="contract-why">Sin esto, el proyecto se paraliza esperando fotos del cliente para siempre.</div></div>
+  </div>
+  <div class="contract-item">
+    <div class="contract-n">7</div>
+    <div><div class="contract-name">Aprobación escrita vinculante</div><div class="contract-clause">"Las aprobaciones vía email o WhatsApp son vinculantes. Una vez aprobada una sección por escrito, cambios adicionales en esa sección tienen costo."</div><div class="contract-why">Sin esto, el cliente puede aprobar y luego decir "pensé en algo mejor" gratuitamente.</div></div>
+  </div>
+  <div class="contract-item">
+    <div class="contract-n">8</div>
+    <div><div class="contract-name">Cláusula de rescisión</div><div class="contract-clause">"Si el cliente cancela el proyecto después del inicio, el adelanto no es reembolsable. Se factura trabajo proporcional completado hasta la fecha de cancelación."</div><div class="contract-why">Sin esto, el cliente puede cancelar en la mitad y esperar recuperar el adelanto.</div></div>
+  </div>
+</div>
+
+<!-- PRICING MODELS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Escapa de la Guerra de Precios</div>
+    <div class="si-title">MODELOS DE<br>PRICING</div>
+  </div>
+  <div class="si-desc">Cobrar por hora te conviciona a ser lento. Cobrar por proyecto fijo te conviciona a ser rápido pero sin upside. El value-based pricing es el único modelo que escala.</div>
+</div>
+
+<div class="pricing-grid reveal">
+  <div class="price-card">
+    <div class="price-model">Modelo 1</div>
+    <div class="price-name">POR HORA</div>
+    <div class="price-desc">Cobras X soles/hora. El cliente ve el contador. Cuanto más eficiente seas, menos cobras.</div>
+    <div class="price-pros-cons">
+      <div class="price-pro">Simple de calcular</div>
+      <div class="price-pro">Sin riesgo de subestimar trabajo</div>
+      <div class="price-con">Te penaliza por ser rápido</div>
+      <div class="price-con">El cliente monitorea cada hora</div>
+      <div class="price-con">No hay upside por excelente trabajo</div>
+    </div>
+  </div>
+  <div class="price-card">
+    <div class="price-model">Modelo 2</div>
+    <div class="price-name">PRECIO FIJO</div>
+    <div class="price-desc">Precio definido por proyecto. Simple para el cliente. Tus errores de estimación van de tu bolsillo.</div>
+    <div class="price-pros-cons">
+      <div class="price-pro">Claridad para ambas partes</div>
+      <div class="price-pro">Incentiva eficiencia</div>
+      <div class="price-con">Si subestimas, pierdes dinero</div>
+      <div class="price-con">Scope creep te destruye</div>
+      <div class="price-con">Precio igual para todos los clientes</div>
+    </div>
+  </div>
+  <div class="price-card" style="border-color:rgba(244,63,94,.3);">
+    <div class="price-model" style="color:var(--a);">Modelo 3 ★ Recomendado</div>
+    <div class="price-name">VALUE-BASED</div>
+    <div class="price-desc">Cobras según el valor que genera tu trabajo. Una landing que trae S/20,000/mes al cliente vale S/5,000 — no S/800.</div>
+    <div class="price-pros-cons">
+      <div class="price-pro">Precio alineado al valor real</div>
+      <div class="price-pro">Los mejores clientes no negocian</div>
+      <div class="price-pro">Incentiva resultados, no horas</div>
+      <div class="price-con">Requiere saber calcular el ROI</div>
+      <div class="price-con">Más difícil de justificar inicialmente</div>
+    </div>
+  </div>
+</div>
+
+<div style="background:rgba(244,63,94,.04);border:1px solid rgba(244,63,94,.15);border-radius:12px;padding:18px 22px;margin-bottom:28px;" class="reveal">
+  <div style="font-family:var(--font-d);font-size:.95rem;letter-spacing:.04em;margin-bottom:8px;color:var(--a);">CÓMO COTIZAR CON VALUE-BASED PRICING</div>
+  <div style="font-size:.79rem;color:var(--text2);line-height:1.8;">
+    <b style="color:var(--text);">Paso 1:</b> Pregunta: "¿Cuántos pacientes nuevos necesitas al mes para considerar este proyecto exitoso?" → Respuesta: 10 pacientes nuevos/mes<br>
+    <b style="color:var(--text);">Paso 2:</b> Calcula el valor: 10 pacientes × S/800 ticket promedio = S/8,000/mes<br>
+    <b style="color:var(--text);">Paso 3:</b> Tu precio debería ser entre 1/4 y 1/3 del valor generado en el primer mes: S/2,000–2,700<br>
+    <b style="color:var(--text);">Resultado:</b> El cliente ve claramente que invertir S/2,500 para conseguir S/8,000/mes es un ROI del 320% mensual. El precio ya no es "caro" — es obviamente razonable.
+  </div>
+</div>
+
+<!-- RESPUESTAS TIPO -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Comunicación Profesional</div>
+    <div class="si-title">RESPUESTAS<br>PARA SITUACIONES</div>
+  </div>
+  <div class="si-desc">Las situaciones difíciles con clientes se resuelven con calma, claridad y límites bien definidos. Estas respuestas tipo te ayudan a manejarlas sin perder la compostura.</div>
+</div>
+
+<div class="scripts reveal">
+  <div class="script-item">
+    <div class="script-situation">Cuando el cliente pide "solo una cosita más" fuera del alcance</div>
+    <div class="script-problem">Situación: El scope está definido pero el cliente agrega pequeñas solicitudes continuamente.</div>
+    <div class="script-response">"Con gusto lo incluimos. Eso está fuera del alcance original, así que tiene un costo adicional de S/[X]. ¿Deseas que lo incluyamos en el proyecto actual o prefieres manejarlo en una fase 2?"</div>
+  </div>
+  <div class="script-item">
+    <div class="script-situation">Cuando el cliente propone bajar el precio</div>
+    <div class="script-problem">Situación: "Tengo otro presupuesto más bajo. ¿Puedes igualar ese precio?"</div>
+    <div class="script-response">"Entiendo que el presupuesto es una consideración importante. No puedo bajar el precio de este paquete, pero puedo ofrecerte una versión con menos páginas/funcionalidades que se ajuste a ese presupuesto. ¿Te gustaría que te detalle qué incluiría esa versión?"</div>
+  </div>
+  <div class="script-item">
+    <div class="script-situation">Cuando el cliente quiere una cuarta ronda de revisión</div>
+    <div class="script-problem">Situación: Ya consumiste las 2 revisiones incluidas y el cliente pide más cambios.</div>
+    <div class="script-response">"Ya hemos completado las 2 rondas de revisión incluidas en el proyecto. Con mucho gusto continúo haciendo ajustes — el costo por una ronda adicional es S/[X]. ¿Procedo con la factura para esta siguiente ronda?"</div>
+  </div>
+  <div class="script-item">
+    <div class="script-situation">Cuando el cliente no paga el saldo final</div>
+    <div class="script-problem">Situación: El trabajo está entregado, el cliente dice "en unos días te pago" hace 2 semanas.</div>
+    <div class="script-response">"[Nombre], el proyecto lleva [X] días completado y el saldo de S/[X] está vencido. Necesito que lo regularices antes del [fecha]. Hasta esa fecha no puedo hacer el transfer de archivos ni activar el dominio. ¿Puedes confirmarme el pago para esta semana?"</div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="ckl reveal">
+  <div class="ckl-head">☑ Checklist B06 — Profesionalismo y Protección</div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Contrato firmado ANTES de cualquier trabajo incluidas las 8 cláusulas</div><div class="ckl-sub">No hay excepciones. "Confío en él" es el inicio de la mayoría de problemas.</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Brief de 20 preguntas completado antes de cotizar</div><div class="ckl-sub">Sin brief, el precio final será incorrecto — demasiado bajo o desproporcionado</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Adelanto del 50% recibido antes de empezar</div><div class="ckl-sub">Sin excepciones — ni para "clientes de confianza" ni para "urgencias"</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Revisiones claramente limitadas en el contrato (máx 2 incluidas)</div><div class="ckl-sub">Y el costo de revisiones adicionales también definido</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Precio calculado con value-based (ROI para el cliente)</div><div class="ckl-sub">La conversación debe ser de retorno de inversión, no de "cuánto cuesta"</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Archivos finales NUNCA entregados antes del pago total</div><div class="ckl-sub">Eso es tu único leverage para el pago final — úsalo bien</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Red flags identificadas en la primera llamada → derecho a no tomar el proyecto</div><div class="ckl-sub">Un cliente difícil no es un cliente que paga bien si cuesta 3× el estrés manejable</div></div></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-l">B06 / 06 · CLIENTES + PROFESIONALISMO · CONTRATOS · PRICING · 2026</div>
+  <div class="footer-nav">
+    <a href="bonus-05-crm-seguimiento.html">← B05</a>
+    <a href="index.html">Índice</a>
+    <a href="bonus-06-clientes-profesionalismo.html" class="cur-page">B06</a>
+    <a href="index.html">Volver al inicio →</a>
+  </div>
+  <div class="footer-r">FIN DEL MÓDULO AVANZADO · GUÍA COMPLETA ✓</div>
+</footer>
+
+<script>
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();window.addEventListener('resize',rsz);
+const C=['#F43F5E','#FB7185','#FECDD3','#E11D48','#BE123C'];
+const pts=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],a:Math.random()*.25+.06}));
+function draw(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();});cx.globalAlpha=1;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle=`rgba(244,63,94,${.016*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}}requestAnimationFrame(draw);}draw();
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*55);});},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

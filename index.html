@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Definitiva Landing Pages Pro 2026 — Del Briefing al Deploy</title>
+<meta name="description" content="Sistema completo de 10 fases para crear Landing Pages que posicionan en Google, cargan en 1 segundo y convierten visitantes en clientes. Stack: Next.js 15, GSAP, Cursor AI, Vercel.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">`r`n<link rel="stylesheet" href="nav-unified.css">
+<style>
+/* ══════════════════════════════════════
+   TOKENS
+══════════════════════════════════════ */
+:root {
+  --bg:        #04050A;
+  --bg2:       #080B12;
+  --surface:   #0D1017;
+  --surface2:  #121720;
+  --border:    rgba(255,255,255,0.055);
+  --border-hi: rgba(255,255,255,0.13);
+  --text:      #EEF0F8;
+  --text2:     #8B93A8;
+  --text3:     #3E4558;
+
+  --c1:#00C2FF; --c2:#7C3AED; --c3:#F59E0B;
+  --c4:#10B981; --c5:#F43F5E; --c6:#3B82F6;
+  --c7:#F97316; --c8:#A855F7; --c9:#22D3EE; --c10:#34D399;
+
+  --font-d:'Bebas Neue',sans-serif;
+  --font-b:'Manrope',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+
+/* ── CURSOR ── */
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:#00C2FF;transition:width .15s,height .15s,background .2s;mix-blend-mode:screen;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(0,194,255,.35);z-index:9998;transition:width .2s,height .2s,border-color .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+
+/* ── CANVAS ── */
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;}
+
+/* ── GRAIN ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.02) 2px,rgba(0,0,0,.02) 4px);
+  pointer-events:none;z-index:1;
+}
+
+/* ══ NAV ══ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:0 48px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(4,5,10,.8);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:var(--font-d);font-size:1.3rem;letter-spacing:.12em;
+  background:linear-gradient(90deg,#00C2FF,#7C3AED);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-decoration:none;
+}
+.nav-links{display:flex;gap:3px;list-style:none;}
+.nav-links a{
+  text-decoration:none;font-family:var(--font-m);font-size:.59rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text2);padding:5px 11px;border-radius:6px;
+  border:1px solid transparent;transition:all .2s;
+}
+.nav-links a:hover{color:var(--text);border-color:var(--border-hi);}
+.nav-links a.pill{
+  background:rgba(255,255,255,.03);border-color:var(--border);
+  font-size:.55rem;
+}
+.nav-links a.pill:hover{background:rgba(255,255,255,.06);border-color:var(--border-hi);color:var(--text);}
+.nav-links a.pill.active-pill{background:rgba(0,194,255,.1);border-color:rgba(0,194,255,.3);color:#00C2FF;}
+.nav-links .nav-item-dropdown{position:relative;}
+.nav-trigger{display:inline-flex;align-items:center;gap:6px;}
+.nav-trigger::after{content:'▾';font-size:.56rem;line-height:1;opacity:.8;transition:transform .2s;}
+.nav-submenu{
+  position:absolute;top:calc(100% + 8px);left:0;min-width:170px;
+  padding:7px;background:rgba(4,5,10,.96);border:1px solid var(--border-hi);
+  border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;gap:2px;list-style:none;
+  opacity:0;pointer-events:none;transform:translateY(6px);transition:all .2s;
+}
+.nav-submenu a{
+  width:100%;font-size:.53rem;letter-spacing:.08em;padding:7px 9px;border-radius:6px;
+}
+.nav-item-dropdown:hover .nav-submenu,
+.nav-item-dropdown:focus-within .nav-submenu{opacity:1;pointer-events:auto;transform:translateY(0);}
+.nav-item-dropdown:hover .nav-trigger::after,
+.nav-item-dropdown:focus-within .nav-trigger::after{transform:rotate(180deg);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-dot-wrap{display:flex;align-items:center;gap:5px;font-family:var(--font-m);font-size:.57rem;color:var(--text3);}
+.ndot{width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 7px #10B981;animation:blk 2s ease infinite;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ══ HERO ══ */
+.hero{
+  position:relative;z-index:10;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:80px 48px 60px;overflow:hidden;
+}
+.hero-glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(110px);}
+.hg1{width:700px;height:700px;background:radial-gradient(circle,rgba(0,194,255,.09),transparent 70%);top:-180px;left:50%;transform:translateX(-50%);}
+.hg2{width:480px;height:480px;background:radial-gradient(circle,rgba(124,58,237,.08),transparent 70%);bottom:-80px;right:-80px;}
+.hg3{width:380px;height:380px;background:radial-gradient(circle,rgba(244,63,94,.06),transparent 70%);bottom:0;left:-40px;}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,194,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,.028) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse at 50% 50%,black 35%,transparent 80%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(0,194,255,.07);border:1px solid rgba(0,194,255,.22);
+  padding:6px 18px;border-radius:100px;
+  font-family:var(--font-m);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#00C2FF;
+  margin-bottom:28px;animation:fadeUp .6s ease both;
+}
+.badge-pulse{width:5px;height:5px;border-radius:50%;background:#00C2FF;animation:blk 1.4s ease infinite;}
+.hero-title{
+  font-family:var(--font-d);
+  font-size:clamp(4.5rem,13vw,12rem);
+  line-height:.9;letter-spacing:.04em;
+  margin-bottom:10px;animation:fadeUp .7s .1s ease both;
+}
+.t-w{color:var(--text);}
+.t-g{
+  background:linear-gradient(135deg,#00C2FF 0%,#7C3AED 50%,#F43F5E 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.t-o{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);}
+.hero-sub{
+  font-size:.96rem;color:var(--text2);font-weight:300;
+  max-width:500px;line-height:1.8;margin:0 auto 36px;
+  animation:fadeUp .7s .2s ease both;
+}
+.hero-sub b{color:var(--text);font-weight:700;}
+
+/* stack pills */
+.hero-pills{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:7px;
+  margin-bottom:40px;animation:fadeUp .7s .3s ease both;
+}
+.hp{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 13px;background:rgba(255,255,255,.03);
+  border:1px solid var(--border);border-radius:100px;
+  font-family:var(--font-m);font-size:.58rem;letter-spacing:.05em;color:var(--text2);
+  transition:all .2s;
+}
+.hp:hover{border-color:var(--border-hi);color:var(--text);}
+.hp .dot{width:4px;height:4px;border-radius:50%;}
+
+/* metrics bar */
+.hero-metrics{
+  display:flex;gap:0;border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02);
+  animation:fadeUp .7s .4s ease both;
+}
+.hm{padding:16px 28px;border-right:1px solid var(--border);text-align:center;}
+.hm:last-child{border-right:none;}
+.hm-v{font-family:var(--font-d);font-size:2.2rem;line-height:1;letter-spacing:.04em;}
+.hm-l{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+
+/* ctas */
+.hero-ctas{display:flex;gap:10px;justify-content:center;margin-top:36px;animation:fadeUp .7s .5s ease both;}
+.btn-p{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#00C2FF,#0080AA);
+  color:#fff;font-weight:700;font-size:.85rem;
+  padding:13px 28px;border-radius:10px;border:none;
+  text-decoration:none;cursor:none;
+  box-shadow:0 4px 24px rgba(0,194,255,.3);
+  transition:all .25s;
+}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,194,255,.4);}
+.btn-s{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border-hi);
+  color:var(--text);font-weight:600;font-size:.85rem;
+  padding:13px 28px;border-radius:10px;
+  text-decoration:none;cursor:none;
+  transition:all .25s;
+}
+.btn-s:hover{background:rgba(255,255,255,.07);transform:translateY(-2px);}
+
+/* scroll hint */
+.scroll-hint{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeUp 1s .9s ease both;
+}
+.sl{width:1px;height:48px;background:linear-gradient(to bottom,#00C2FF,transparent);animation:sa 2s ease infinite;}
+.sl-t{font-family:var(--font-m);font-size:.52rem;letter-spacing:.14em;color:var(--text3);}
+@keyframes sa{0%{transform:scaleY(0);transform-origin:top;opacity:1}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom;opacity:0}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ MARQUEE ══ */
+.marquee-wrap{
+  position:relative;z-index:10;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--bg2);overflow:hidden;padding:14px 0;
+}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marqueeRun 28s linear infinite;}
+.marquee-track:hover{animation-play-state:paused;}
+.mi{
+  display:flex;align-items:center;gap:10px;padding:0 40px;
+  font-family:var(--font-m);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text3);white-space:nowrap;
+}
+.mi span{color:#00C2FF;font-size:.55rem;}
+@keyframes marqueeRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ SHARED SECTION ══ */
+.sec{position:relative;z-index:10;padding:0 48px 80px;}
+.sec-intro{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  padding:80px 0 44px;border-top:1px solid var(--border);
+}
+.si-tag{
+  font-family:var(--font-m);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.8rem,5.5vw,4.8rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.87rem;color:var(--text2);max-width:440px;line-height:1.75;font-weight:300;text-align:right;}
+
+/* ══ PHASES GRID ══ */
+.phases-wrap{display:flex;flex-direction:column;gap:16px;}
+.pg{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:20px;overflow:hidden;
+}
+
+.pc{
+  position:relative;background:var(--surface);
+  padding:26px 22px 22px;
+  display:flex;flex-direction:column;min-height:360px;
+  transition:background .3s;overflow:hidden;cursor:none;
+}
+.pc::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .35s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--ag) 0%,transparent 65%);
+}
+.pc:hover{background:var(--surface2);}
+.pc:hover::before{opacity:1;}
+.pc::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--a);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.pc:hover::after{transform:scaleX(1);}
+
+.pc-bg{
+  position:absolute;bottom:-18px;right:-8px;
+  font-family:var(--font-d);font-size:7rem;line-height:1;letter-spacing:.02em;
+  color:var(--a);opacity:.04;pointer-events:none;
+  transition:opacity .35s,transform .35s;
+}
+.pc:hover .pc-bg{opacity:.09;transform:translateY(-5px) scale(1.04);}
+
+.pc-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;}
+.pc-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  transition:background .3s,border-color .3s;
+}
+.pc:hover .pc-icon{
+  background:color-mix(in srgb,var(--a) 10%,transparent);
+  border-color:color-mix(in srgb,var(--a) 25%,transparent);
+}
+.pc-tag{
+  font-family:var(--font-m);font-size:.54rem;letter-spacing:.1em;
+  padding:2px 9px;border-radius:100px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  color:var(--text3);transition:all .3s;
+}
+.pc:hover .pc-tag{
+  background:color-mix(in srgb,var(--a) 12%,transparent);
+  border-color:color-mix(in srgb,var(--a) 28%,transparent);
+  color:var(--a);
+}
+.pc-title{
+  font-family:var(--font-d);font-size:1.4rem;letter-spacing:.03em;
+  line-height:1.1;color:var(--text);margin-bottom:10px;
+  transition:color .3s;
+}
+.pc:hover .pc-title{color:var(--a);}
+.pc-tasks{list-style:none;display:flex;flex-direction:column;gap:5px;flex:1;}
+.pt{display:flex;align-items:flex-start;gap:7px;font-size:.72rem;color:var(--text2);line-height:1.5;}
+.pt::before{
+  content:'';width:3px;height:3px;border-radius:50%;
+  background:var(--text3);flex-shrink:0;margin-top:5px;transition:background .3s;
+}
+.pc:hover .pt::before{background:var(--a);}
+.pc-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.pchip{
+  font-family:var(--font-m);font-size:.5rem;letter-spacing:.03em;
+  padding:2px 7px;border-radius:4px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  color:var(--text3);white-space:nowrap;transition:all .22s;
+}
+.pc:hover .pchip{
+  border-color:color-mix(in srgb,var(--a) 18%,transparent);
+  color:color-mix(in srgb,var(--a) 65%,var(--text2));
+}
+.pc-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:18px;padding-top:14px;border-top:1px solid var(--border);
+}
+.pc-days{
+  font-family:var(--font-m);font-size:.56rem;letter-spacing:.06em;font-weight:600;
+  padding:3px 10px;border-radius:5px;
+  background:color-mix(in srgb,var(--a) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--a) 20%,transparent);
+  color:var(--a);
+}
+.pc-link{
+  font-family:var(--font-m);font-size:.56rem;letter-spacing:.06em;
+  color:var(--text3);display:flex;align-items:center;gap:4px;
+  text-decoration:none;transition:color .2s;
+}
+.pc-link:hover{color:var(--a);}
+.pc-arrow{transition:transform .2s;}
+.pc-link:hover .pc-arrow{transform:translateX(3px);}
+
+/* ══ 4-STEP QUICK GUIDE ══ */
+.qg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.qg-item{
+  background:var(--surface);padding:28px 24px;
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.qg-item:hover{background:var(--surface2);}
+.qg-num{font-family:var(--font-d);font-size:4rem;line-height:1;letter-spacing:.04em;opacity:.04;margin-bottom:-8px;}
+.qg-title{font-family:var(--font-d);font-size:1.25rem;letter-spacing:.04em;margin-bottom:8px;color:var(--text);}
+.qg-desc{font-size:.78rem;color:var(--text2);line-height:1.65;}
+.qg-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:16px;font-family:var(--font-m);font-size:.58rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);text-decoration:none;
+  border-bottom:1px solid var(--border);padding-bottom:2px;
+  transition:color .2s,border-color .2s;
+}
+.qg-btn:hover{color:var(--text);border-color:var(--border-hi);}
+
+/* ══ BENTO GRID (temario) ══ */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:8px;}
+.bc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px 24px;transition:border-color .3s;}
+.bc:hover{border-color:var(--border-hi);}
+.bc.c8{grid-column:span 8;}
+.bc.c4{grid-column:span 4;}
+.bc.c6{grid-column:span 6;}
+.bc.c3{grid-column:span 3;}
+.bc.dark{background:var(--bg2);}
+.bc-icon{font-size:1.6rem;margin-bottom:12px;display:block;}
+.bc-title{font-family:var(--font-d);font-size:1.15rem;letter-spacing:.04em;margin-bottom:8px;color:var(--text);}
+.bc-body{font-size:.78rem;color:var(--text2);line-height:1.65;margin-bottom:12px;}
+.bc-accent{width:32px;height:2px;border-radius:2px;margin-bottom:14px;}
+.bc-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.bc-list li{font-size:.74rem;color:var(--text2);display:flex;align-items:flex-start;gap:7px;line-height:1.5;}
+.bc-list li::before{content:'→';color:var(--text3);font-size:.6rem;flex-shrink:0;margin-top:2px;}
+.bc-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;}
+.bc-tag{
+  display:inline-block;margin-top:14px;font-family:var(--font-m);font-size:.56rem;
+  letter-spacing:.07em;padding:3px 10px;border-radius:4px;font-weight:700;
+}
+
+/* ══ SEO SECTION ══ */
+.seo-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;}
+.seo-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px;}
+.seo-card-h{padding:16px 22px;display:flex;align-items:center;gap:10px;}
+.seo-card-h h3{font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;}
+.seo-card-b{padding:18px 22px;display:flex;flex-direction:column;gap:14px;}
+.seo-item{display:flex;gap:12px;align-items:flex-start;}
+.seo-i-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.seo-i-text h4{font-size:.8rem;font-weight:700;margin-bottom:3px;}
+.seo-i-text p{font-size:.72rem;color:var(--text2);line-height:1.55;}
+
+/* skill bars */
+.skill-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 22px;}
+.skill-title{font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;margin-bottom:18px;}
+.sbar{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.sbar-top{display:flex;justify-content:space-between;font-size:.72rem;}
+.sbar-name{color:var(--text2);}
+.sbar-pct{font-family:var(--font-m);font-size:.65rem;color:var(--c1);}
+.sbar-track{height:5px;background:rgba(255,255,255,.05);border-radius:3px;}
+.sbar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#0080AA,#00C2FF);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1);}
+
+/* ══ PRICING ══ */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;}
+.price-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:28px 26px;position:relative;transition:all .3s;overflow:hidden;
+}
+.price-card:hover{border-color:var(--border-hi);transform:translateY(-3px);}
+.price-card.featured{
+  background:linear-gradient(135deg,rgba(0,194,255,.06),rgba(124,58,237,.04));
+  border-color:rgba(0,194,255,.22);
+}
+.price-card.featured::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#00C2FF,#7C3AED);
+}
+.price-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-m);font-size:.58rem;letter-spacing:.1em;font-weight:700;
+  padding:4px 12px;border-radius:100px;margin-bottom:18px;
+  background:rgba(0,194,255,.1);border:1px solid rgba(0,194,255,.25);color:#00C2FF;
+}
+.price-type{font-family:var(--font-m);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.price-name{font-family:var(--font-d);font-size:1.4rem;letter-spacing:.04em;margin-bottom:8px;}
+.price-amount{display:flex;align-items:flex-end;gap:4px;margin-bottom:4px;}
+.pa-cur{font-family:var(--font-m);font-size:.85rem;color:var(--text3);margin-bottom:6px;}
+.pa-num{font-family:var(--font-d);font-size:3.2rem;line-height:1;letter-spacing:.02em;}
+.price-range{font-family:var(--font-m);font-size:.6rem;color:var(--text3);margin-bottom:20px;}
+.price-div{height:1px;background:var(--border);margin-bottom:18px;}
+.price-feats{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.pf{font-size:.77rem;color:var(--text2);display:flex;align-items:flex-start;gap:8px;}
+.pf-check{color:#10B981;flex-shrink:0;font-size:.8rem;}
+.price-btn-g{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;padding:11px 20px;border-radius:9px;
+  font-family:var(--font-m);font-size:.65rem;letter-spacing:.08em;font-weight:700;
+  background:rgba(255,255,255,.05);border:1px solid var(--border-hi);
+  color:var(--text);cursor:none;transition:all .2s;text-transform:uppercase;
+}
+.price-btn-g:hover{background:rgba(255,255,255,.08);}
+.price-card.featured .price-btn-g{
+  background:linear-gradient(135deg,#00C2FF,#0080AA);
+  border-color:transparent;color:#fff;
+  box-shadow:0 4px 20px rgba(0,194,255,.3);
+}
+.price-card.featured .price-btn-g:hover{box-shadow:0 8px 32px rgba(0,194,255,.4);}
+
+/* pricing table */
+.ptable-wrap{margin-top:56px;}
+.ptable-title{font-family:var(--font-d);font-size:1.3rem;letter-spacing:.04em;margin-bottom:6px;}
+.ptable-sub{font-size:.78rem;color:var(--text2);margin-bottom:22px;}
+.ptable{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.ptable th{padding:12px 18px;font-family:var(--font-m);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);text-align:left;background:rgba(255,255,255,.025);border-bottom:1px solid var(--border);}
+.ptable td{padding:12px 18px;font-size:.78rem;border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle;}
+.ptable tr:last-child td{border-bottom:none;}
+.ptable tr:hover td{background:rgba(255,255,255,.015);}
+.ptable td:first-child{font-weight:600;}
+.tag-pill{font-family:var(--font-m);font-size:.54rem;padding:2px 9px;border-radius:100px;font-weight:700;}
+.tph{background:rgba(244,63,94,.1);color:#F43F5E;border:1px solid rgba(244,63,94,.2);}
+.tpm{background:rgba(245,158,11,.1);color:#F59E0B;border:1px solid rgba(245,158,11,.2);}
+.tpl{background:rgba(16,185,129,.1);color:#10B981;border:1px solid rgba(16,185,129,.2);}
+
+/* ══ TOOLS ══ */
+.tools-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px;}
+.tool-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 16px;background:var(--surface);
+  border:1px solid var(--border);border-radius:11px;
+  transition:all .25s;
+}
+.tool-chip:hover{border-color:var(--border-hi);transform:translateY(-2px);}
+.tc-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.tc-name{font-weight:700;font-size:.78rem;}
+.tc-cat{font-family:var(--font-m);font-size:.56rem;color:var(--text3);}
+
+/* ══ METRICS ══ */
+.metrics-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px;}
+.mcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px;}
+.mcard-title{font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;margin-bottom:16px;}
+.mrow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.03);}
+.mrow:last-child{border-bottom:none;}
+.mrow-l{font-size:.76rem;color:var(--text2);}
+.mrow-v{font-family:var(--font-m);font-size:.7rem;color:#00C2FF;font-weight:600;}
+
+/* ══ COMPARE ══ */
+.compare-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:8px;}
+.compare-table th{padding:13px 18px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);text-align:left;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);}
+.compare-table td{padding:12px 18px;font-size:.79rem;border-bottom:1px solid rgba(255,255,255,.025);vertical-align:middle;}
+.compare-table tr:last-child td{border-bottom:none;}
+.compare-table tr:hover td{background:rgba(255,255,255,.012);}
+.compare-table td:first-child{font-weight:600;}
+.ct-g{color:#10B981;} .ct-b{color:#ef4444;} .ct-m{color:#F59E0B;} .ct-a{color:#00C2FF;font-weight:700;}
+
+/* ══ ERRORS ══ */
+.err-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;}
+.err-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c5);border-radius:12px;padding:22px 20px;transition:border-color .3s;}
+.err-card:hover{border-left-color:var(--c4);}
+.err-num{font-family:var(--font-m);font-size:.56rem;letter-spacing:.12em;color:var(--text3);margin-bottom:8px;}
+.err-title{font-weight:700;font-size:.85rem;margin-bottom:6px;color:var(--text);}
+.err-body{font-size:.73rem;color:var(--text2);line-height:1.55;margin-bottom:10px;}
+.err-fix{font-size:.72rem;color:#10B981;font-weight:600;}
+
+/* ══ PIPELINE ══ */
+.pipe{display:flex;gap:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:8px;}
+.ps{flex:1;padding:26px 20px;border-right:1px solid var(--border);position:relative;transition:background .25s;}
+.ps:last-child{border-right:none;}
+.ps:hover{background:rgba(255,255,255,.015);}
+.ps-num{font-family:var(--font-d);font-size:4rem;line-height:1;opacity:.04;margin-bottom:-10px;letter-spacing:.04em;}
+.ps-icon{font-size:1.5rem;margin-bottom:10px;}
+.ps-label{font-family:var(--font-m);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:5px;}
+.ps-title{font-weight:700;font-size:.85rem;margin-bottom:10px;line-height:1.3;}
+.ps-tools{display:flex;flex-direction:column;gap:4px;}
+.ps-tool{font-family:var(--font-m);font-size:.58rem;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.03);border:1px solid var(--border);width:fit-content;color:var(--text2);}
+.ps-arrow{position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.52rem;color:var(--text3);z-index:1;}
+
+/* ══ COSTS ══ */
+.costs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;}
+.cost-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.cc-h{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cc-label{font-family:var(--font-m);font-size:.62rem;letter-spacing:.1em;font-weight:700;}
+.cc-total{font-family:var(--font-d);font-size:1.6rem;letter-spacing:.04em;}
+.cc-items{padding:14px 22px;display:flex;flex-direction:column;gap:8px;}
+.ci{display:flex;align-items:center;justify-content:space-between;font-size:.77rem;}
+.ci-n{color:var(--text2);}
+.ci-p{font-family:var(--font-m);font-size:.66rem;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.04);}
+
+/* ══ REVEAL ══ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ══ FOOTER ══ */
+.footer{
+  position:relative;z-index:10;
+  border-top:1px solid var(--border);
+  padding:0 48px;
+}
+.footer-top{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1.4fr;
+  gap:40px;padding:48px 0 36px;
+  border-bottom:1px solid var(--border);
+}
+.f-brand-name{font-family:var(--font-d);font-size:1.5rem;letter-spacing:.08em;margin-bottom:10px;}
+.f-brand-desc{font-size:.78rem;color:var(--text2);line-height:1.65;max-width:280px;}
+.f-col-title{font-family:var(--font-m);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.f-links a{font-size:.78rem;color:var(--text2);text-decoration:none;transition:color .2s;}
+.f-links a:hover{color:var(--text);}
+.footer-bot{display:flex;align-items:center;justify-content:space-between;padding:20px 0;}
+.fb-txt{font-family:var(--font-m);font-size:.57rem;letter-spacing:.08em;color:var(--text3);}
+.fb-badge{display:flex;align-items:center;gap:6px;font-family:var(--font-m);font-size:.58rem;color:#10B981;}
+.fb-dot{width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 7px #10B981;animation:blk 2s infinite;}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1200px){
+  .pg{grid-template-columns:repeat(3,1fr);}
+  .pipe{flex-direction:column;}
+  .ps{border-right:none;border-bottom:1px solid var(--border);}
+  .ps-arrow{display:none;}
+  .bento .bc.c8{grid-column:span 12;}
+  .bento .bc.c4{grid-column:span 6;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:900px){
+  .nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hero,.sec{padding-left:20px;padding-right:20px;}
+  .pg{grid-template-columns:1fr 1fr;}
+  .qg-grid{grid-template-columns:1fr 1fr;}
+  .seo-layout,.metrics-layout,.costs-grid{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .err-grid{grid-template-columns:1fr 1fr;}
+  .bento .bc.c3,.bento .bc.c4{grid-column:span 6;}
+  .hero-metrics{flex-wrap:wrap;}
+  .hm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}
+  .footer-top{grid-template-columns:1fr;}
+  .footer,.footer-bot{padding-left:20px;padding-right:20px;}
+  .hero-pills{gap:5px;}
+}
+@media(max-width:600px){
+  .pg{grid-template-columns:1fr;}
+  .qg-grid{grid-template-columns:1fr;}
+  .err-grid{grid-template-columns:1fr;}
+  .bento .bc.c8,.bento .bc.c4,.bento .bc.c6,.bento .bc.c3{grid-column:span 12;}
+  .bc-2col{grid-template-columns:1fr;}
+  .hero-ctas{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+<canvas id="bgc"></canvas>
+
+<!-- ══ NAV ══ -->
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="inicio">
+  <div class="hero-glow hg1"></div><div class="hero-glow hg2"></div><div class="hero-glow hg3"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge"><div class="badge-pulse"></div>Sistema Completo · Del Briefing al Deploy · 2026</div>
+
+  <div class="hero-title">
+    <div class="t-w">LANDING</div>
+    <div class="t-g">PAGES</div>
+    <div class="t-o">PRO 2026</div>
+  </div>
+
+  <p class="hero-sub">
+    <b>10 fases</b>, <b>38+ herramientas</b> y el stack más moderno del mercado.<br>
+    De la estrategia al deploy en producción. Sin atajos, sin omisiones.
+  </p>
+
+  <div class="hero-pills">
+    <div class="hp"><div class="dot" style="background:#00C2FF"></div>Next.js 15</div>
+    <div class="hp"><div class="dot" style="background:#38BDF8"></div>Tailwind v4</div>
+    <div class="hp"><div class="dot" style="background:#F59E0B"></div>GSAP + ScrollTrigger</div>
+    <div class="hp"><div class="dot" style="background:#A855F7"></div>Cursor AI</div>
+    <div class="hp"><div class="dot" style="background:#7C3AED"></div>v0.dev</div>
+    <div class="hp"><div class="dot" style="background:#F43F5E"></div>Framer Motion</div>
+    <div class="hp"><div class="dot" style="background:#10B981"></div>Vercel</div>
+    <div class="hp"><div class="dot" style="background:#22D3EE"></div>Three.js</div>
+    <div class="hp"><div class="dot" style="background:#F97316"></div>Supabase</div>
+    <div class="hp"><div class="dot" style="background:#34D399"></div>GA4 + Clarity</div>
+  </div>
+
+  <div class="hero-metrics">
+    <div class="hm"><div class="hm-v" style="color:#00C2FF">10</div><div class="hm-l">Fases</div></div>
+    <div class="hm"><div class="hm-v" style="color:#7C3AED">38+</div><div class="hm-l">Herramientas</div></div>
+    <div class="hm"><div class="hm-v" style="color:#10B981">&gt;90</div><div class="hm-l">PageSpeed</div></div>
+    <div class="hm"><div class="hm-v" style="color:#F43F5E">$20</div><div class="hm-l">Stack/mes</div></div>
+    <div class="hm"><div class="hm-v" style="color:#F59E0B">20x</div><div class="hm-l">ROI</div></div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#fases" class="btn-p">Explorar las 10 fases →</a>
+    <a href="#precios" class="btn-s">Ver precios de mercado</a>
+  </div>
+
+  <div class="scroll-hint"><div class="sl"></div><div class="sl-t">SCROLL</div></div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mtrack"></div>
+</div>
+
+<!-- ════════════════════════════════════
+     RUTA RÁPIDA
+══════════════════════════════════════ -->
+<section class="sec">
+  <div class="sec-intro reveal">
+    <div>
+      <div class="si-tag">Ruta de aprendizaje</div>
+      <div class="si-title">ENTIENDE LA GUÍA EN 4 PASOS</div>
+    </div>
+    <div class="si-desc">Si es tu primera vez, sigue este orden para aprovechar mejor todo el material.</div>
+  </div>
+  <div class="qg-grid reveal">
+    <a class="qg-item" href="#fases" style="text-decoration:none;color:inherit;">
+      <div class="qg-num">01</div>
+      <div class="qg-title">PROCESO COMPLETO</div>
+      <div class="qg-desc">Revisa las 10 fases y entiende en qué orden construir la landing para no desperdiciar tiempo.</div>
+      <div class="qg-btn">Ir a las fases <span>→</span></div>
+    </a>
+    <a class="qg-item" href="#temario" style="text-decoration:none;color:inherit;">
+      <div class="qg-num">02</div>
+      <div class="qg-title">TEMARIO CLAVE</div>
+      <div class="qg-desc">Aprende qué bloques necesita una landing page para convertir mejor y cuáles omitir.</div>
+      <div class="qg-btn">Ver temario <span>→</span></div>
+    </a>
+    <a class="qg-item" href="#precios" style="text-decoration:none;color:inherit;">
+      <div class="qg-num">03</div>
+      <div class="qg-title">PRESUPUESTO REAL</div>
+      <div class="qg-desc">Consulta rangos de inversión por nivel y tipo de proveedor. Precios actualizados para LATAM.</div>
+      <div class="qg-btn">Ver precios <span>→</span></div>
+    </a>
+    <a class="qg-item" href="#herramientas" style="text-decoration:none;color:inherit;">
+      <div class="qg-num">04</div>
+      <div class="qg-title">STACK RECOMENDADO</div>
+      <div class="qg-desc">Elige las mejores herramientas de diseño, desarrollo, SEO y analytics del mercado 2026.</div>
+      <div class="qg-btn">Ver herramientas <span>→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     10 FASES
+══════════════════════════════════════ -->
+<section class="sec" id="fases">
+  <div class="sec-intro reveal">
+    <div>
+      <div class="si-tag">01 — Proceso de trabajo</div>
+      <div class="si-title">LAS 10 FASES</div>
+    </div>
+    <div class="si-desc">Cada fase tiene entregables concretos, stack específico y checklist de cierre. Saltarte una fase es perder dinero después.</div>
+  </div>
+
+  <div class="phases-wrap">
+    <!-- ROW 1 — Fases 01→05 -->
+    <div class="pg">
+
+      <div class="pc reveal" style="--a:var(--c1);--ag:rgba(0,194,255,.1);" data-href="fase-01-briefing-estrategia.html">
+        <div class="pc-bg">01</div>
+        <div class="pc-hd"><div class="pc-icon">🎯</div><div class="pc-tag">FASE 01</div></div>
+        <div class="pc-title">Briefing y Estrategia</div>
+        <ul class="pc-tasks">
+          <li class="pt">Definir objetivo único de la página</li>
+          <li class="pt">Identificar buyer persona detallado</li>
+          <li class="pt">Analizar la competencia directa</li>
+          <li class="pt">Establecer propuesta de valor (USP)</li>
+          <li class="pt">Definir CTA principal y KPIs de éxito</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">Notion</span><span class="pchip">AnswerThePublic</span><span class="pchip">Claude AI</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">3–5 días</div>
+          <a class="pc-link" href="fase-01-briefing-estrategia.html">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="pc reveal" style="--a:var(--c2);--ag:rgba(124,58,237,.1);" data-href="fase-02-investigacion-seo-keywords.html">
+        <div class="pc-bg">02</div>
+        <div class="pc-hd"><div class="pc-icon">🔍</div><div class="pc-tag">FASE 02</div></div>
+        <div class="pc-title">Investigación SEO</div>
+        <ul class="pc-tasks">
+          <li class="pt">Keyword research (palabras clave objetivo)</li>
+          <li class="pt">Análisis de intención de búsqueda</li>
+          <li class="pt">Estudio de competencia orgánica</li>
+          <li class="pt">Definir URL slug y meta datos</li>
+          <li class="pt">Mapeo de estructura de la página</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">Ahrefs</span><span class="pchip">SEMrush</span><span class="pchip">GSC</span><span class="pchip">Surfer SEO</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">2–3 días</div>
+          <a class="pc-link" href="fase-02-investigacion-seo-keywords.html">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="pc reveal" style="--a:var(--c3);--ag:rgba(245,158,11,.1);" data-href="fase-03-copywriting-contenido.html">
+        <div class="pc-bg">03</div>
+        <div class="pc-hd"><div class="pc-icon">✍️</div><div class="pc-tag">FASE 03</div></div>
+        <div class="pc-title">Copywriting y Contenido</div>
+        <ul class="pc-tasks">
+          <li class="pt">Headline principal + subheadline</li>
+          <li class="pt">Redacción con fórmula AIDA / PAS</li>
+          <li class="pt">Beneficios vs características</li>
+          <li class="pt">Social proof: testimonios, logos, cifras</li>
+          <li class="pt">CTA y FAQ estratégico</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">Claude AI</span><span class="pchip">ChatGPT</span><span class="pchip">Hemingway</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">3–5 días</div>
+          <a class="pc-link" href="fase-03-copywriting-contenido.html">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="pc reveal" style="--a:var(--c4);--ag:rgba(16,185,129,.1);" data-href="fase-04-wireframe-arquitectura-visual.html">
+        <div class="pc-bg">04</div>
+        <div class="pc-hd"><div class="pc-icon">🗂️</div><div class="pc-tag">FASE 04</div></div>
+        <div class="pc-title">Wireframe & Arquitectura</div>
+        <ul class="pc-tasks">
+          <li class="pt">Wireframe de baja fidelidad</li>
+          <li class="pt">Jerarquía visual F-pattern / Z-pattern</li>
+          <li class="pt">Definir flujo de lectura del usuario</li>
+          <li class="pt">Estructura de secciones y orden</li>
+          <li class="pt">Validación del wireframe con el cliente</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">Figma</span><span class="pchip">v0.dev</span><span class="pchip">FigJam</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">2–3 días</div>
+          <a class="pc-link" href="fase-04-wireframe-arquitectura-visual.html">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="pc reveal" style="--a:var(--c5);--ag:rgba(244,63,94,.1);" data-href="fase-05-diseno-ui-alta-fidelidad.html">
+        <div class="pc-bg">05</div>
+        <div class="pc-hd"><div class="pc-icon">🎨</div><div class="pc-tag">FASE 05</div></div>
+        <div class="pc-title">Diseño UI Alta Fidelidad</div>
+        <ul class="pc-tasks">
+          <li class="pt">Sistema de diseño completo (colores, tipografía)</li>
+          <li class="pt">Diseño desktop + mobile en Figma</li>
+          <li class="pt">Microinteracciones y animaciones</li>
+          <li class="pt">Assets: imágenes, iconos, ilustraciones</li>
+          <li class="pt">Revisión y aprobación del cliente</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">Figma</span><span class="pchip">Framer AI</span><span class="pchip">v0.dev</span><span class="pchip">Midjourney</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">5–8 días</div>
+          <a class="pc-link" href="fase-05-diseno-ui-alta-fidelidad.html">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2 — Fases 06→10 -->
+    <div class="pg">
+
+      <div class="pc reveal" style="--a:var(--c6);--ag:rgba(59,130,246,.1);" data-href="fase-06-desarrollo-frontend.html">
+        <div class="pc-bg">06</div>
+        <div class="pc-hd"><div class="pc-icon">💻</div><div class="pc-tag">FASE 06</div></div>
+        <div class="pc-title">Desarrollo Frontend</div>
+        <ul class="pc-tasks">
+          <li class="pt">Next.js 15 + App Router + SSR nativo</li>
+          <li class="pt">Tailwind v4 · shadcn/ui · Aceternity UI</li>
+          <li class="pt">GSAP + ScrollTrigger (animaciones)</li>
+          <li class="pt">Formulario → WhatsApp + Resend emails</li>
+          <li class="pt">WebP + lazy load · Core Web Vitals &gt;90</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">Next.js 15</span><span class="pchip">Tailwind v4</span><span class="pchip">GSAP</span><span class="pchip">Cursor AI</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">5–10 días</div>
+          <a class="pc-link" href="fase-06-desarrollo-frontend.html">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="pc reveal" style="--a:var(--c7);--ag:rgba(249,115,22,.1);">
+        <div class="pc-bg">07</div>
+        <div class="pc-hd"><div class="pc-icon">🔎</div><div class="pc-tag">FASE 07</div></div>
+        <div class="pc-title">SEO On-Page Técnico</div>
+        <ul class="pc-tasks">
+          <li class="pt">Title tag y meta description optimizados</li>
+          <li class="pt">Estructura H1→H2→H3 correcta</li>
+          <li class="pt">Schema markup JSON-LD (LocalBusiness)</li>
+          <li class="pt">Open Graph y Twitter Cards</li>
+          <li class="pt">Sitemap.xml · robots.txt · CDN</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">next-seo</span><span class="pchip">next-sitemap</span><span class="pchip">Cloudflare</span><span class="pchip">Schema.org</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">2–3 días</div>
+          <a class="pc-link" href="#">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="pc reveal" style="--a:var(--c8);--ag:rgba(168,85,247,.1);">
+        <div class="pc-bg">08</div>
+        <div class="pc-hd"><div class="pc-icon">📊</div><div class="pc-tag">FASE 08</div></div>
+        <div class="pc-title">Analytics y Tracking</div>
+        <ul class="pc-tasks">
+          <li class="pt">Google Analytics 4 configurado</li>
+          <li class="pt">Google Search Console verificado</li>
+          <li class="pt">Eventos: clics CTA, scroll, formularios</li>
+          <li class="pt">Microsoft Clarity (mapas de calor)</li>
+          <li class="pt">Facebook Pixel · Google Tag Manager</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">GA4</span><span class="pchip">Clarity</span><span class="pchip">GTM</span><span class="pchip">PostHog</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">1–2 días</div>
+          <a class="pc-link" href="#">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="pc reveal" style="--a:var(--c9);--ag:rgba(34,211,238,.1);">
+        <div class="pc-bg">09</div>
+        <div class="pc-hd"><div class="pc-icon">🚀</div><div class="pc-tag">FASE 09</div></div>
+        <div class="pc-title">Lanzamiento y Deploy</div>
+        <ul class="pc-tasks">
+          <li class="pt">Configurar dominio y SSL (HTTPS)</li>
+          <li class="pt">Deploy en Vercel (auto-deploy CI/CD)</li>
+          <li class="pt">Test final en móvil y escritorio</li>
+          <li class="pt">Verificar PageSpeed &gt;90</li>
+          <li class="pt">Entrega de accesos al cliente</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">Vercel</span><span class="pchip">Cloudflare</span><span class="pchip">GitHub CI</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">1–2 días</div>
+          <a class="pc-link" href="#">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="pc reveal" style="--a:var(--c10);--ag:rgba(52,211,153,.1);">
+        <div class="pc-bg">10</div>
+        <div class="pc-hd"><div class="pc-icon">⚡</div><div class="pc-tag">FASE 10</div></div>
+        <div class="pc-title">Optimización Post-Lanzamiento</div>
+        <ul class="pc-tasks">
+          <li class="pt">Revisión de métricas a los 7 y 30 días</li>
+          <li class="pt">A/B Testing de headlines y CTAs</li>
+          <li class="pt">Análisis de mapas de calor Clarity</li>
+          <li class="pt">Ajuste de copy según datos reales</li>
+          <li class="pt">Informe de rendimiento al cliente</li>
+        </ul>
+        <div class="pc-chips"><span class="pchip">PostHog A/B</span><span class="pchip">Clarity</span><span class="pchip">GA4 Reports</span></div>
+        <div class="pc-foot">
+          <div class="pc-days">Continuo</div>
+          <a class="pc-link" href="#">Ver fase <span class="pc-arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TEMARIO
+══════════════════════════════════════ -->
+<section class="sec" id="temario" style="background:var(--bg2);">
+  <div class="sec-intro reveal" style="border-top-color:rgba(255,255,255,.04);">
+    <div>
+      <div class="si-tag">02 — Temario completo</div>
+      <div class="si-title">TODO LO QUE DEBE<br>TENER UNA LANDING</div>
+    </div>
+    <div class="si-desc">Cada sección tiene su propósito. Estos son todos los bloques constructivos de una landing page que vende de verdad.</div>
+  </div>
+
+  <div class="bento reveal">
+    <div class="bc c8 dark">
+      <div class="bc-accent" style="background:#00C2FF;"></div>
+      <span class="bc-icon">🎯</span>
+      <div class="bc-title">Estrategia: El Fundamento</div>
+      <div class="bc-body">Antes de diseñar o programar, necesitas claridad estratégica total. Una landing sin estrategia es una página bonita que no convierte.</div>
+      <div class="bc-2col">
+        <ul class="bc-list">
+          <li>Objetivo único y medible de la página</li>
+          <li>Buyer persona detallado y validado</li>
+          <li>Propuesta de valor diferencial (USP)</li>
+          <li>Análisis de la competencia directa</li>
+          <li>Mapeo del customer journey completo</li>
+        </ul>
+        <ul class="bc-list">
+          <li>CTA principal y secundario definidos</li>
+          <li>Estrategia de tráfico (orgánico / pago)</li>
+          <li>Integración con embudo de ventas</li>
+          <li>KPIs: conversión, bounce rate, tiempo</li>
+          <li>Presupuesto y ROI esperado calculado</li>
+        </ul>
+      </div>
+      <span class="bc-tag" style="background:rgba(0,194,255,.08);color:#00C2FF;border:1px solid rgba(0,194,255,.18);">PRIORIDAD MÁXIMA — Sin esto no hay landing</span>
+    </div>
+
+    <div class="bc c4" style="background:rgba(245,158,11,.04);border-color:rgba(245,158,11,.12);">
+      <span class="bc-icon">✍️</span>
+      <div class="bc-title">Copywriting que Convierte</div>
+      <ul class="bc-list">
+        <li>Fórmula AIDA (Atención, Interés, Deseo, Acción)</li>
+        <li>Fórmula PAS (Problema, Agitación, Solución)</li>
+        <li>Headline que detiene el scroll en 3 segundos</li>
+        <li>Subheadline que clarifica el beneficio real</li>
+        <li>Bullets de beneficios, nunca características</li>
+        <li>CTA con verbo de acción + beneficio claro</li>
+        <li>Micro-copy de confianza cerca del botón</li>
+      </ul>
+    </div>
+
+    <div class="bc c4">
+      <div class="bc-accent" style="background:#7C3AED;"></div>
+      <span class="bc-icon">🎨</span>
+      <div class="bc-title">Principios UI/UX</div>
+      <ul class="bc-list">
+        <li>Above the fold: propuesta de valor clara</li>
+        <li>Jerarquía visual con tipografía</li>
+        <li>Contraste y legibilidad WCAG AA</li>
+        <li>Espaciado consistente (sistema 8pt)</li>
+        <li>Paleta con psicología del color aplicada</li>
+        <li>Responsive: mobile-first desde el inicio</li>
+        <li>Botones con tamaño mínimo táctil 44px</li>
+      </ul>
+    </div>
+
+    <div class="bc c4" style="background:rgba(244,63,94,.04);border-color:rgba(244,63,94,.12);">
+      <span class="bc-icon">📱</span>
+      <div class="bc-title">Estructura de Secciones</div>
+      <ul class="bc-list">
+        <li>Hero: titular + subtítulo + CTA + imagen</li>
+        <li>Logos de clientes / "como visto en"</li>
+        <li>Problema que resuelves claramente</li>
+        <li>Cómo funciona (3 pasos simples max.)</li>
+        <li>Beneficios con iconos descriptivos</li>
+        <li>Testimonios reales con foto y nombre</li>
+        <li>Precios o formulario de contacto</li>
+        <li>FAQ que responde objeciones + CTA final</li>
+      </ul>
+    </div>
+
+    <div class="bc c4" style="background:rgba(16,185,129,.04);border-color:rgba(16,185,129,.12);">
+      <span class="bc-icon">⚡</span>
+      <div class="bc-title">Performance Web</div>
+      <ul class="bc-list">
+        <li>LCP menor a 2.5 segundos (Google Core)</li>
+        <li>CLS menor a 0.1 (sin saltos visuales)</li>
+        <li>INP menor a 200ms (interactividad)</li>
+        <li>Imágenes en WebP + lazy loading nativo</li>
+        <li>Fuentes: preload + font-display: swap</li>
+        <li>Minificación CSS/JS · CDN para assets</li>
+        <li>PageSpeed &gt;90 mobile · &gt;95 desktop</li>
+      </ul>
+    </div>
+
+    <div class="bc c6">
+      <div class="bc-accent" style="background:#10B981;"></div>
+      <span class="bc-icon">📝</span>
+      <div class="bc-title">Formularios de Alta Conversión</div>
+      <div class="bc-body">Cada campo adicional reduce la conversión un 10–15%. Menos es más siempre.</div>
+      <ul class="bc-list">
+        <li>Mínimo de campos: solo nombre + email</li>
+        <li>Placeholder descriptivo y label visible</li>
+        <li>Validación en tiempo real con mensajes claros</li>
+        <li>Mensaje de privacidad justo debajo del botón</li>
+        <li>Estado de carga visible en el botón de envío</li>
+        <li>Página de "gracias" con siguiente paso claro</li>
+        <li>Confirmación por email automática (Resend)</li>
+        <li>Integración con CRM o email marketing (Supabase)</li>
+      </ul>
+    </div>
+
+    <div class="bc c6 dark">
+      <div class="bc-accent" style="background:#F59E0B;"></div>
+      <span class="bc-icon">🏆</span>
+      <div class="bc-title">Social Proof — Prueba Social</div>
+      <div class="bc-body">El 92% de personas confía más en recomendaciones que en publicidad directa. Úsalo estratégicamente.</div>
+      <ul class="bc-list">
+        <li>Testimonios con foto real, nombre y empresa</li>
+        <li>Logos de clientes o marcas reconocidas</li>
+        <li>Números concretos: "500+ clientes satisfechos"</li>
+        <li>Reseñas de Google (schema AggregateRating)</li>
+        <li>Casos de estudio con métricas específicas</li>
+        <li>Premios, certificaciones y menciones en prensa</li>
+        <li>Contador animado de clientes en tiempo real</li>
+      </ul>
+    </div>
+
+    <div class="bc c3">
+      <span class="bc-icon">♿</span>
+      <div class="bc-title">Accesibilidad Web</div>
+      <ul class="bc-list">
+        <li>WCAG 2.1 nivel AA mínimo</li>
+        <li>Alt text descriptivo en todas las imágenes</li>
+        <li>Navegación completa por teclado</li>
+        <li>Contraste 4.5:1 en todo texto</li>
+        <li>Focus visible en todos los elementos</li>
+      </ul>
+    </div>
+
+    <div class="bc c3">
+      <span class="bc-icon">🔐</span>
+      <div class="bc-title">Confianza y Seguridad</div>
+      <ul class="bc-list">
+        <li>SSL certificado activo (HTTPS)</li>
+        <li>Política de privacidad visible</li>
+        <li>Sello de pago seguro si aplica</li>
+        <li>Garantía o política de devolución</li>
+        <li>Datos de contacto visibles en el footer</li>
+      </ul>
+    </div>
+
+    <div class="bc c3">
+      <span class="bc-icon">🧪</span>
+      <div class="bc-title">A/B Testing</div>
+      <ul class="bc-list">
+        <li>Probar headlines primero siempre</li>
+        <li>Variantes de texto en CTA button</li>
+        <li>Colores y tamaño del botón</li>
+        <li>Posición y longitud del formulario</li>
+        <li>Con PostHog (gratis, open source)</li>
+      </ul>
+    </div>
+
+    <div class="bc c3">
+      <span class="bc-icon">📧</span>
+      <div class="bc-title">Email Marketing</div>
+      <ul class="bc-list">
+        <li>Integrar Resend · Mailchimp · ActiveCampaign</li>
+        <li>Secuencia de bienvenida automatizada</li>
+        <li>Lead magnet de valor para el usuario</li>
+        <li>Doble opt-in para calidad de lista</li>
+        <li>Segmentación por fuente de tráfico</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SEO
+══════════════════════════════════════ -->
+<section class="sec" id="seo">
+  <div class="sec-intro reveal">
+    <div>
+      <div class="si-tag">03 — Posicionamiento</div>
+      <div class="si-title">SEO PARA<br>LANDING PAGES</div>
+    </div>
+    <div class="si-desc">El tráfico orgánico es el más valioso a largo plazo. Así se optimiza correctamente una landing page con el stack moderno.</div>
+  </div>
+
+  <div class="seo-layout reveal">
+    <div>
+      <div class="seo-card">
+        <div class="seo-card-h" style="background:rgba(0,194,255,.08);border-bottom:1px solid rgba(0,194,255,.12);">
+          <span>🔑</span>
+          <h3 style="font-size:.95rem;letter-spacing:.04em;">SEO On-Page — Elementos Técnicos</h3>
+        </div>
+        <div class="seo-card-b">
+          <div class="seo-item"><div class="seo-i-icon" style="background:rgba(0,194,255,.08);">📌</div><div class="seo-i-text"><h4>Title Tag optimizado</h4><p>Máximo 60 caracteres. Keyword principal al inicio. Marca al final.</p></div></div>
+          <div class="seo-item"><div class="seo-i-icon" style="background:rgba(124,58,237,.08);">📝</div><div class="seo-i-text"><h4>Meta Description persuasiva</h4><p>Máximo 155 caracteres. CTA incluido para mejorar el CTR orgánico.</p></div></div>
+          <div class="seo-item"><div class="seo-i-icon" style="background:rgba(16,185,129,.08);">🏗️</div><div class="seo-i-text"><h4>Estructura de Headings</h4><p>Un solo H1 con keyword principal y jerarquía H2/H3 lógica.</p></div></div>
+          <div class="seo-item"><div class="seo-i-icon" style="background:rgba(245,158,11,.08);">🔗</div><div class="seo-i-text"><h4>URL amigable y corta</h4><p>Descriptiva con keyword. Sin parámetros ni números aleatorios.</p></div></div>
+          <div class="seo-item"><div class="seo-i-icon" style="background:rgba(244,63,94,.08);">⚡</div><div class="seo-i-text"><h4>Core Web Vitals &gt;90</h4><p>LCP, CLS e INP verificados con PageSpeed Insights y GSC.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="seo-card" style="margin-bottom:14px;">
+        <div class="seo-card-h" style="background:rgba(124,58,237,.08);border-bottom:1px solid rgba(124,58,237,.12);">
+          <span>📊</span>
+          <h3 style="font-size:.95rem;letter-spacing:.04em;">Schema.org — Datos Estructurados</h3>
+        </div>
+        <div class="seo-card-b">
+          <div class="seo-item"><div class="seo-i-icon" style="background:rgba(124,58,237,.08);">🏢</div><div class="seo-i-text"><h4>LocalBusiness / Dentist</h4><p>Muestra horarios, dirección y teléfono en resultados ricos de Google.</p></div></div>
+          <div class="seo-item"><div class="seo-i-icon" style="background:rgba(245,158,11,.08);">⭐</div><div class="seo-i-text"><h4>AggregateRating</h4><p>Estrellas visibles en resultados. Mejora el CTR hasta un 30%.</p></div></div>
+          <div class="seo-item"><div class="seo-i-icon" style="background:rgba(16,185,129,.08);">❓</div><div class="seo-i-text"><h4>FAQPage Schema</h4><p>Preguntas y respuestas expandibles directamente en Google.</p></div></div>
+          <div class="seo-item"><div class="seo-i-icon" style="background:rgba(0,194,255,.08);">🛍️</div><div class="seo-i-text"><h4>Product / Offer</h4><p>Precio y disponibilidad del servicio visible en resultados.</p></div></div>
+        </div>
+      </div>
+
+      <div class="skill-wrap reveal">
+        <div class="skill-title">IMPACTO EN CONVERSIÓN POR FACTOR</div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-name">Velocidad de carga</span><span class="sbar-pct">92%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:92%"></div></div></div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-name">Headline claro y orientado al beneficio</span><span class="sbar-pct">85%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:85%"></div></div></div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-name">Social proof visible (testimonios + stats)</span><span class="sbar-pct">78%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:78%"></div></div></div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-name">CTA visible above the fold</span><span class="sbar-pct">73%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:73%"></div></div></div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-name">Diseño mobile-first optimizado</span><span class="sbar-pct">68%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:68%"></div></div></div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-name">Formulario corto (máx. 3 campos)</span><span class="sbar-pct">60%</span></div><div class="sbar-track"><div class="sbar-fill" style="width:60%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PIPELINE
+══════════════════════════════════════ -->
+<section class="sec" style="background:var(--bg2);">
+  <div class="sec-intro reveal" style="border-top-color:rgba(255,255,255,.04);">
+    <div>
+      <div class="si-tag">Stack técnico</div>
+      <div class="si-title">FLUJO DEL BRIEF<br>AL DEPLOY</div>
+    </div>
+    <div class="si-desc">El stack moderno que diferencia una landing profesional de una landing común. Cada herramienta elegida por velocidad, calidad y ROI.</div>
+  </div>
+  <div class="pipe reveal">
+    <div class="ps"><div class="ps-num">01</div><div class="ps-icon">🎨</div><div class="ps-label">Diseño</div><div class="ps-title">Wireframe & UI</div><div class="ps-tools"><span class="ps-tool" style="border-color:rgba(0,194,255,.2);color:#00C2FF;">Figma</span><span class="ps-tool" style="border-color:rgba(124,58,237,.2);color:#7C3AED;">v0.dev</span><span class="ps-tool">Framer AI</span></div><div class="ps-arrow">›</div></div>
+    <div class="ps"><div class="ps-num">02</div><div class="ps-icon">⚛️</div><div class="ps-label">Framework</div><div class="ps-title">Código & Componentes</div><div class="ps-tools"><span class="ps-tool" style="border-color:rgba(59,130,246,.2);color:#3B82F6;">Next.js 15</span><span class="ps-tool" style="border-color:rgba(56,189,248,.2);color:#38BDF8;">Tailwind v4</span><span class="ps-tool">shadcn/ui</span><span class="ps-tool">Cursor AI</span></div><div class="ps-arrow">›</div></div>
+    <div class="ps"><div class="ps-num">03</div><div class="ps-icon">✨</div><div class="ps-label">Animaciones</div><div class="ps-title">Motion & 3D</div><div class="ps-tools"><span class="ps-tool" style="border-color:rgba(245,158,11,.2);color:#F59E0B;">GSAP</span><span class="ps-tool" style="border-color:rgba(244,63,94,.2);color:#F43F5E;">Three.js</span><span class="ps-tool">Lenis</span><span class="ps-tool">Aceternity</span></div><div class="ps-arrow">›</div></div>
+    <div class="ps"><div class="ps-num">04</div><div class="ps-icon">📋</div><div class="ps-label">Conversión</div><div class="ps-title">Leads & Forms</div><div class="ps-tools"><span class="ps-tool" style="border-color:rgba(16,185,129,.2);color:#10B981;">RHF + Zod</span><span class="ps-tool">Resend</span><span class="ps-tool">Supabase</span><span class="ps-tool">Cal.com</span></div><div class="ps-arrow">›</div></div>
+    <div class="ps"><div class="ps-num">05</div><div class="ps-icon">🔍</div><div class="ps-label">SEO</div><div class="ps-title">Posicionamiento</div><div class="ps-tools"><span class="ps-tool" style="border-color:rgba(249,115,22,.2);color:#F97316;">next-seo</span><span class="ps-tool">Schema.org</span><span class="ps-tool">next-sitemap</span><span class="ps-tool">GSC</span></div><div class="ps-arrow">›</div></div>
+    <div class="ps"><div class="ps-num">06</div><div class="ps-icon">📊</div><div class="ps-label">Analytics</div><div class="ps-title">Datos & Calor</div><div class="ps-tools"><span class="ps-tool" style="border-color:rgba(0,194,255,.2);color:#00C2FF;">GA4</span><span class="ps-tool">Clarity</span><span class="ps-tool">GTM</span><span class="ps-tool">PostHog</span></div><div class="ps-arrow">›</div></div>
+    <div class="ps"><div class="ps-num">07</div><div class="ps-icon">🚀</div><div class="ps-label">Deploy</div><div class="ps-title">Publicación Live</div><div class="ps-tools"><span class="ps-tool" style="border-color:rgba(16,185,129,.2);color:#10B981;">Vercel</span><span class="ps-tool">Cloudflare</span><span class="ps-tool">GitHub CI</span></div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PRECIOS
+══════════════════════════════════════ -->
+<section class="sec" id="precios">
+  <div class="sec-intro reveal">
+    <div>
+      <div class="si-tag">04 — Inversión</div>
+      <div class="si-title">PRECIOS REALES<br>DE MERCADO</div>
+    </div>
+    <div class="si-desc">Rangos actualizados para LATAM 2026. Varían según experiencia, complejidad y plazos de entrega.</div>
+  </div>
+
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <div class="price-type">PLAN BÁSICO</div>
+      <div class="price-name">Landing Esencial</div>
+      <div class="price-amount"><span class="pa-cur">$</span><span class="pa-num">300</span></div>
+      <div class="price-range">Rango: $200 – $600 USD</div>
+      <div class="price-div"></div>
+      <ul class="price-feats">
+        <li class="pf"><span class="pf-check">✓</span>Diseño de 1 plantilla personalizada</li>
+        <li class="pf"><span class="pf-check">✓</span>Hasta 5 secciones bien estructuradas</li>
+        <li class="pf"><span class="pf-check">✓</span>Responsive (mobile + desktop)</li>
+        <li class="pf"><span class="pf-check">✓</span>Formulario de contacto básico</li>
+        <li class="pf"><span class="pf-check">✓</span>SEO básico (title, meta, H1)</li>
+        <li class="pf"><span class="pf-check">✓</span>Entrega en 7–10 días hábiles</li>
+      </ul>
+      <button class="price-btn-g">Ideal para: emprendedores</button>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-badge">🔥 MÁS SOLICITADO 2026</div>
+      <div class="price-type">PLAN PROFESIONAL</div>
+      <div class="price-name">Landing Pro</div>
+      <div class="price-amount"><span class="pa-cur">$</span><span class="pa-num" style="color:#00C2FF">800</span></div>
+      <div class="price-range">Rango: $600 – $1,500 USD</div>
+      <div class="price-div"></div>
+      <ul class="price-feats">
+        <li class="pf"><span class="pf-check">✓</span>Diseño UI/UX personalizado en Figma</li>
+        <li class="pf"><span class="pf-check">✓</span>Hasta 10 secciones con Next.js 15</li>
+        <li class="pf"><span class="pf-check">✓</span>Copywriting profesional incluido</li>
+        <li class="pf"><span class="pf-check">✓</span>Animaciones GSAP + Framer Motion</li>
+        <li class="pf"><span class="pf-check">✓</span>SEO completo on-page + Schema</li>
+        <li class="pf"><span class="pf-check">✓</span>Deploy en Vercel + Cloudflare CDN</li>
+      </ul>
+      <button class="price-btn-g">Ideal para: PYMEs y startups</button>
+    </div>
+
+    <div class="price-card">
+      <div class="price-type">PLAN ENTERPRISE</div>
+      <div class="price-name">Landing Premium</div>
+      <div class="price-amount"><span class="pa-cur">$</span><span class="pa-num">2,500</span></div>
+      <div class="price-range">Rango: $1,500 – $5,000+ USD</div>
+      <div class="price-div"></div>
+      <ul class="price-feats">
+        <li class="pf"><span class="pf-check">✓</span>Estrategia completa y briefing</li>
+        <li class="pf"><span class="pf-check">✓</span>Copywriting + A/B testing inicial</li>
+        <li class="pf"><span class="pf-check">✓</span>Three.js · animaciones nivel Awwwards</li>
+        <li class="pf"><span class="pf-check">✓</span>Next.js 15 + Supabase + dashboard</li>
+        <li class="pf"><span class="pf-check">✓</span>SEO técnico avanzado + schema rich</li>
+        <li class="pf"><span class="pf-check">✓</span>Soporte 3 meses post-entrega</li>
+      </ul>
+      <button class="price-btn-g">Ideal para: empresas y corporativos</button>
+    </div>
+  </div>
+
+  <div class="ptable-wrap reveal">
+    <div class="ptable-title">Desglose de Costos por Servicio</div>
+    <div class="ptable-sub">Precios estimados en USD para el mercado latinoamericano · Actualizado 2026</div>
+    <table class="ptable">
+      <thead><tr><th>Servicio</th><th>Freelancer Junior</th><th>Freelancer Senior</th><th>Agencia</th><th>Prioridad</th></tr></thead>
+      <tbody>
+        <tr><td>Estrategia y briefing</td><td>Incluido</td><td>$100 – $300</td><td>$200 – $800</td><td><span class="tag-pill tph">Alta</span></td></tr>
+        <tr><td>Wireframe</td><td>$50 – $150</td><td>$150 – $400</td><td>$300 – $800</td><td><span class="tag-pill tph">Alta</span></td></tr>
+        <tr><td>Diseño UI en Figma</td><td>$100 – $300</td><td>$300 – $800</td><td>$500 – $2,000</td><td><span class="tag-pill tph">Alta</span></td></tr>
+        <tr><td>Copywriting</td><td>$80 – $200</td><td>$200 – $600</td><td>$400 – $1,500</td><td><span class="tag-pill tph">Alta</span></td></tr>
+        <tr><td>Desarrollo Frontend (Next.js)</td><td>$200 – $500</td><td>$500 – $1,500</td><td>$800 – $3,000</td><td><span class="tag-pill tph">Alta</span></td></tr>
+        <tr><td>SEO On-Page + Schema</td><td>$50 – $150</td><td>$150 – $400</td><td>$300 – $800</td><td><span class="tag-pill tph">Alta</span></td></tr>
+        <tr><td>Setup Analytics + GTM</td><td>$30 – $80</td><td>$80 – $200</td><td>$150 – $500</td><td><span class="tag-pill tpm">Media</span></td></tr>
+        <tr><td>A/B Testing (PostHog)</td><td>$50 – $150</td><td>$150 – $500</td><td>$300 – $1,000</td><td><span class="tag-pill tpm">Media</span></td></tr>
+        <tr><td>Hosting + Dominio / año</td><td>$20 – $60</td><td>$0 en Vercel Hobby</td><td>Incluido</td><td><span class="tag-pill tpl">Baja</span></td></tr>
+        <tr><td>Mantenimiento mensual</td><td>$30 – $100</td><td>$100 – $300</td><td>$200 – $800</td><td><span class="tag-pill tpl">Opcional</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     HERRAMIENTAS
+══════════════════════════════════════ -->
+<section class="sec" id="herramientas" style="background:var(--bg2);">
+  <div class="sec-intro reveal" style="border-top-color:rgba(255,255,255,.04);">
+    <div>
+      <div class="si-tag">05 — Stack tecnológico</div>
+      <div class="si-title">HERRAMIENTAS<br>PROFESIONALES</div>
+    </div>
+    <div class="si-desc">El stack completo de 38+ herramientas que usan los profesionales más exitosos en 2026.</div>
+  </div>
+
+  <div class="hero-ctas reveal" style="justify-content:flex-start;margin-bottom:28px;">
+    <a href="stack-ultimate.html" class="btn-p">Abrir Stack Ultimate completo →</a>
+    <a href="stack-ultimate.html" class="btn-s">Ver Stack Ultimate</a>
+  </div>
+
+  <div class="tools-chips reveal">
+    <div class="tool-chip"><div class="tc-icon" style="background:#7C3AED18;">🖱️</div><div><div class="tc-name">Cursor</div><div class="tc-cat">IA</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#A855F718;">🧩</div><div><div class="tc-name">v0 by Vercel</div><div class="tc-cat">IA</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#10B98118;">🤖</div><div><div class="tc-name">Framer AI</div><div class="tc-cat">IA</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#F9731618;">💬</div><div><div class="tc-name">Claude / ChatGPT</div><div class="tc-cat">IA</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#0004">▲</div><div><div class="tc-name">Next.js 15</div><div class="tc-cat">Framework</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#38BDF818;">🌊</div><div><div class="tc-name">Tailwind CSS v4</div><div class="tc-cat">Framework</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#FFFFFF14;">🧱</div><div><div class="tc-name">shadcn/ui</div><div class="tc-cat">Framework</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#0EA5E918;">⚡</div><div><div class="tc-name">Astro 5</div><div class="tc-cat">Framework</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#F59E0B18;">⚡</div><div><div class="tc-name">GSAP + ScrollTrigger</div><div class="tc-cat">Animacion</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#F43F5E18;">🌐</div><div><div class="tc-name">Three.js</div><div class="tc-cat">Animacion</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#10B98118;">🌀</div><div><div class="tc-name">Lenis</div><div class="tc-cat">Animacion</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#A855F718;">💜</div><div><div class="tc-name">Framer Motion</div><div class="tc-cat">Animacion</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#0EA5E918;">🎭</div><div><div class="tc-name">Aceternity UI</div><div class="tc-cat">Animacion</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#F9731618;">✨</div><div><div class="tc-name">Magic UI</div><div class="tc-cat">Animacion</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#10B98118;">📋</div><div><div class="tc-name">React Hook Form</div><div class="tc-cat">Leads</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#0EA5E918;">🛡️</div><div><div class="tc-name">Zod</div><div class="tc-cat">Leads</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#F9731618;">📧</div><div><div class="tc-name">Resend</div><div class="tc-cat">Leads</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#10B98118;">🗄️</div><div><div class="tc-name">Supabase</div><div class="tc-cat">Leads</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#7C3AED18;">📅</div><div><div class="tc-name">Cal.com</div><div class="tc-cat">Leads</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#F9731618;">🏷️</div><div><div class="tc-name">next-seo</div><div class="tc-cat">SEO</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#FACC1518;">📊</div><div><div class="tc-name">Schema.org / JSON-LD</div><div class="tc-cat">SEO</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#10B98118;">🗺️</div><div><div class="tc-name">next-sitemap</div><div class="tc-cat">SEO</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#F9731618;">🌩️</div><div><div class="tc-name">Cloudflare</div><div class="tc-cat">SEO</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#0EA5E918;">🔎</div><div><div class="tc-name">Google Search Console</div><div class="tc-cat">SEO</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#A855F718;">📈</div><div><div class="tc-name">Ahrefs / SEMrush</div><div class="tc-cat">SEO</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#F9731618;">📊</div><div><div class="tc-name">Google Analytics 4</div><div class="tc-cat">Analytics</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#0EA5E918;">🔥</div><div><div class="tc-name">Microsoft Clarity</div><div class="tc-cat">Analytics</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#10B98118;">🏷️</div><div><div class="tc-name">Google Tag Manager</div><div class="tc-cat">Analytics</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#F43F5E18;">🦔</div><div><div class="tc-name">PostHog</div><div class="tc-cat">Analytics</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#10B98118;">▲</div><div><div class="tc-name">Vercel</div><div class="tc-cat">Deploy</div></div></div>
+    <div class="tool-chip"><div class="tc-icon" style="background:#0F172A88;border:1px solid #fff1;">🐙</div><div><div class="tc-name">GitHub</div><div class="tc-cat">Deploy</div></div></div>
+  </div>
+
+  <!-- COMPARE TABLE -->
+  <div style="margin-top:40px;">
+    <div class="si-tag reveal" style="margin-bottom:12px;">Tu stack vs la competencia</div>
+    <table class="compare-table reveal">
+      <thead><tr><th>Característica</th><th>WordPress + Elementor</th><th>Wix / Squarespace</th><th style="color:#00C2FF">Tu Stack · Next.js 15</th></tr></thead>
+      <tbody>
+        <tr><td>PageSpeed Score (móvil)</td><td class="ct-b">30–50 / 100</td><td class="ct-m">50–70 / 100</td><td class="ct-g"><b>90–100 / 100</b></td></tr>
+        <tr><td>LCP — Largest Contentful Paint</td><td class="ct-b">&gt; 4 segundos</td><td class="ct-m">2–4 segundos</td><td class="ct-a"><b>&lt; 1.5 segundos</b></td></tr>
+        <tr><td>SEO Técnico nativo</td><td class="ct-m">Requiere plugins</td><td class="ct-b">Muy limitado</td><td class="ct-g"><b>Completo · SSR nativo</b></td></tr>
+        <tr><td>Animaciones GSAP + Three.js</td><td class="ct-b">Imposible</td><td class="ct-b">Imposible</td><td class="ct-g"><b>✓ Con Cursor AI</b></td></tr>
+        <tr><td>Control 100% del código</td><td class="ct-m">Parcial</td><td class="ct-b">Cero control</td><td class="ct-g"><b>✓ 100% propietario</b></td></tr>
+        <tr><td>Costo mensual hosting</td><td class="ct-b">$10–50/mes</td><td class="ct-b">$16–49/mes</td><td class="ct-a"><b>$0 en Vercel Hobby</b></td></tr>
+        <tr><td>Precio cobrado al cliente</td><td class="ct-m">$300–600</td><td class="ct-m">$200–500</td><td class="ct-a"><b>$600–1,500 (premium)</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COSTS -->
+  <div style="margin-top:40px;">
+    <div class="si-tag reveal" style="margin-bottom:12px;">Inversión real del stack</div>
+    <div class="costs-grid reveal">
+      <div class="cost-card">
+        <div class="cc-h"><div class="cc-label" style="color:#10B981;">✦ STACK MÍNIMO — ARRANCA HOY</div><div class="cc-total" style="color:#10B981;">$20/mes</div></div>
+        <div class="cc-items">
+          <div class="ci"><span class="ci-n">Next.js 15 + Tailwind v4 + shadcn</span><span class="ci-p" style="color:#10B981;">$0</span></div>
+          <div class="ci"><span class="ci-n">Framer Motion + Lenis + Aceternity</span><span class="ci-p" style="color:#10B981;">$0</span></div>
+          <div class="ci"><span class="ci-n">React Hook Form + Zod + Resend</span><span class="ci-p" style="color:#10B981;">$0</span></div>
+          <div class="ci"><span class="ci-n">next-seo + Sitemap + Schema.org</span><span class="ci-p" style="color:#10B981;">$0</span></div>
+          <div class="ci"><span class="ci-n">GA4 + Microsoft Clarity + GTM</span><span class="ci-p" style="color:#10B981;">$0</span></div>
+          <div class="ci"><span class="ci-n">Vercel + Cloudflare + GitHub</span><span class="ci-p" style="color:#10B981;">$0</span></div>
+          <div class="ci"><span class="ci-n">Cursor AI (único pago mensual)</span><span class="ci-p" style="color:#F97316;">$20</span></div>
+        </div>
+      </div>
+      <div class="cost-card">
+        <div class="cc-h"><div class="cc-label" style="color:#00C2FF;">★ STACK COMPLETO PRO</div><div class="cc-total" style="color:#00C2FF;">$55–80/mes</div></div>
+        <div class="cc-items">
+          <div class="ci"><span class="ci-n">Todo del stack mínimo</span><span class="ci-p" style="color:#10B981;">$20</span></div>
+          <div class="ci"><span class="ci-n">GSAP Club (ScrollTrigger pro)</span><span class="ci-p" style="color:#F97316;">$15</span></div>
+          <div class="ci"><span class="ci-n">v0.dev (componentes ilimitados)</span><span class="ci-p" style="color:#F97316;">$20</span></div>
+          <div class="ci"><span class="ci-n">Supabase (leads + dashboard)</span><span class="ci-p" style="color:#F97316;">$0–25</span></div>
+          <div class="ci"><span class="ci-n">Resend Pro (emails ilimitados)</span><span class="ci-p" style="color:#F97316;">$20</span></div>
+          <div class="ci" style="border-top:1px solid rgba(255,255,255,.05);padding-top:8px;margin-top:4px;">
+            <span class="ci-n" style="color:var(--text);font-weight:700;">ROI real: cobras $800–1,200 / LP</span>
+            <span class="ci-p" style="color:#00C2FF;background:rgba(0,194,255,.08);">20x ROI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MÉTRICAS
+══════════════════════════════════════ -->
+<section class="sec" id="metricas">
+  <div class="sec-intro reveal">
+    <div>
+      <div class="si-tag">06 — Métricas</div>
+      <div class="si-title">MÉTRICAS QUE<br>DEBES MEDIR</div>
+    </div>
+    <div class="si-desc">No puedes mejorar lo que no mides. Estos son los KPIs fundamentales de toda landing page que funciona.</div>
+  </div>
+  <div class="metrics-layout reveal">
+    <div>
+      <div class="mcard">
+        <div class="mcard-title">📊 MÉTRICAS DE CONVERSIÓN</div>
+        <div class="mrow"><span class="mrow-l">Tasa de conversión promedio</span><span class="mrow-v">2% – 5%</span></div>
+        <div class="mrow"><span class="mrow-l">Tasa de conversión buena</span><span class="mrow-v">5% – 10%</span></div>
+        <div class="mrow"><span class="mrow-l">Tasa de conversión excelente</span><span class="mrow-v">&gt; 10%</span></div>
+        <div class="mrow"><span class="mrow-l">Bounce rate aceptable</span><span class="mrow-v">40% – 60%</span></div>
+        <div class="mrow"><span class="mrow-l">Tiempo en página mínimo</span><span class="mrow-v">&gt; 1:30 min</span></div>
+        <div class="mrow"><span class="mrow-l">Scroll depth objetivo</span><span class="mrow-v">&gt; 60%</span></div>
+      </div>
+      <div class="mcard">
+        <div class="mcard-title">⚡ CORE WEB VITALS (GOOGLE)</div>
+        <div class="mrow"><span class="mrow-l">LCP — Largest Contentful Paint</span><span class="mrow-v ct-g">&lt; 2.5s ✓</span></div>
+        <div class="mrow"><span class="mrow-l">INP — Interaction to Next Paint</span><span class="mrow-v ct-g">&lt; 200ms ✓</span></div>
+        <div class="mrow"><span class="mrow-l">CLS — Cumulative Layout Shift</span><span class="mrow-v ct-g">&lt; 0.1 ✓</span></div>
+        <div class="mrow"><span class="mrow-l">TTFB — Time to First Byte</span><span class="mrow-v ct-g">&lt; 600ms ✓</span></div>
+        <div class="mrow"><span class="mrow-l">Score PageSpeed (móvil)</span><span class="mrow-v ct-g">&gt; 90 ✓</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="mcard">
+        <div class="mcard-title">🎯 MÉTRICAS DE NEGOCIO</div>
+        <div class="mrow"><span class="mrow-l">CPL — Costo por Lead</span><span class="mrow-v">Lo más bajo posible</span></div>
+        <div class="mrow"><span class="mrow-l">CAC — Costo adquisición cliente</span><span class="mrow-v">&lt; LTV / 3</span></div>
+        <div class="mrow"><span class="mrow-l">ROAS (con Google/Meta Ads)</span><span class="mrow-v">&gt; 3x</span></div>
+        <div class="mrow"><span class="mrow-l">CTR en Google Search</span><span class="mrow-v">3% – 8%</span></div>
+        <div class="mrow"><span class="mrow-l">Tasa apertura email post-lead</span><span class="mrow-v">&gt; 25%</span></div>
+        <div class="mrow"><span class="mrow-l">Tasa de calidad del lead</span><span class="mrow-v">&gt; 40%</span></div>
+      </div>
+      <div class="mcard">
+        <div class="mcard-title">🔔 EVENTOS GA4 A TRACKEAR</div>
+        <div class="mrow"><span class="mrow-l">Clic en botón CTA principal</span><span class="mrow-v">cta_click</span></div>
+        <div class="mrow"><span class="mrow-l">Inicio de formulario</span><span class="mrow-v">form_start</span></div>
+        <div class="mrow"><span class="mrow-l">Envío de formulario exitoso</span><span class="mrow-v">form_submit</span></div>
+        <div class="mrow"><span class="mrow-l">Scroll 50% y 90% de página</span><span class="mrow-v">scroll_depth</span></div>
+        <div class="mrow"><span class="mrow-l">Clic en teléfono / WhatsApp</span><span class="mrow-v">contact_click</span></div>
+        <div class="mrow"><span class="mrow-l">Tiempo en página &gt; 60s</span><span class="mrow-v">engaged_session</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ERRORES
+══════════════════════════════════════ -->
+<section class="sec" id="errores" style="background:var(--bg2);">
+  <div class="sec-intro reveal" style="border-top-color:rgba(255,255,255,.04);">
+    <div>
+      <div class="si-tag">07 — Errores frecuentes</div>
+      <div class="si-title">LOS 6 ERRORES QUE<br>ARRUINAN UNA LANDING</div>
+    </div>
+    <div class="si-desc">Aprende de los errores más costosos antes de cometerlos. Cada uno puede costarte el 50% de tus conversiones.</div>
+  </div>
+  <div class="err-grid reveal">
+    <div class="err-card"><div class="err-num">ERROR #01</div><div class="err-title">Demasiados objetivos en una página</div><div class="err-body">La landing pierde foco y nadie sabe qué hacer al llegar. El usuario se va sin convertir.</div><div class="err-fix">✅ Solución: Un objetivo, un CTA, una promesa.</div></div>
+    <div class="err-card"><div class="err-num">ERROR #02</div><div class="err-title">Headline genérico sin beneficio</div><div class="err-body">Tienes menos de 3 segundos para explicar por qué deben quedarse en tu página.</div><div class="err-fix">✅ Solución: Titular enfocado 100% al beneficio.</div></div>
+    <div class="err-card"><div class="err-num">ERROR #03</div><div class="err-title">Formulario con demasiados campos</div><div class="err-body">Cada campo adicional reduce la tasa de conversión entre un 10% y un 15% directamente.</div><div class="err-fix">✅ Solución: Solo nombre y email al inicio.</div></div>
+    <div class="err-card"><div class="err-num">ERROR #04</div><div class="err-title">Carga lenta en móvil (&gt;3s)</div><div class="err-body">El 75%+ del tráfico en Perú viene de smartphones. Una landing lenta es dinero perdido.</div><div class="err-fix">✅ Solución: Next.js 15 + WebP + Vercel CDN.</div></div>
+    <div class="err-card"><div class="err-num">ERROR #05</div><div class="err-title">Sin prueba social visible</div><div class="err-body">El usuario confía en otros clientes, no en promesas de marca. Sin social proof no hay venta.</div><div class="err-fix">✅ Solución: Testimonios reales con foto y métricas.</div></div>
+    <div class="err-card"><div class="err-num">ERROR #06</div><div class="err-title">No hacer A/B testing nunca</div><div class="err-body">La primera versión de una landing casi nunca es la óptima. Sin datos, no hay mejora.</div><div class="err-fix">✅ Solución: PostHog gratis, probar headlines mensual.</div></div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="f-brand-name">GUÍA LP<br>PRO 2026</div>
+      <div class="f-brand-desc">Todo lo que necesitas para crear, optimizar y escalar landing pages profesionales. Desde la idea hasta el deploy con el stack más moderno.</div>
+    </div>
+    <div>
+      <div class="f-col-title">Fases del Proyecto</div>
+      <ul class="f-links">
+        <li><a href="fase-01-briefing-estrategia.html">Fase 01 — Briefing y Estrategia</a></li>
+        <li><a href="fase-02-investigacion-seo-keywords.html">Fase 02 — Investigación SEO</a></li>
+        <li><a href="fase-03-copywriting-contenido.html">Fase 03 — Copywriting</a></li>
+        <li><a href="fase-04-wireframe-arquitectura-visual.html">Fase 04 — Wireframe</a></li>
+        <li><a href="fase-05-diseno-ui-alta-fidelidad.html">Fase 05 — Diseño UI</a></li>
+        <li><a href="fase-06-desarrollo-frontend.html">Fase 06 — Desarrollo</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Recursos</div>
+      <ul class="f-links">
+        <li><a href="stack-ultimate.html">Herramientas Pro</a></li>
+        <li><a href="stack-ultimate.html">Stack Ultimate</a></li>
+        <li><a href="#seo">SEO On-Page</a></li>
+        <li><a href="#precios">Precios de mercado</a></li>
+        <li><a href="#metricas">Métricas clave</a></li>
+        <li><a href="#errores">Errores a evitar</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Stack 2026</div>
+      <ul class="f-links">
+        <li><a href="#">Next.js 15 + App Router</a></li>
+        <li><a href="#">Tailwind CSS v4</a></li>
+        <li><a href="#">GSAP + ScrollTrigger</a></li>
+        <li><a href="#">Cursor AI + v0.dev</a></li>
+        <li><a href="#">Vercel + Cloudflare</a></li>
+        <li><a href="#">Supabase + Resend</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <div class="fb-txt">GUÍA COMPLETA LANDING PAGES PRO 2026 · PUCALLPA, PERÚ · NEXT.JS 15 + GSAP + CURSOR AI</div>
+    <div class="fb-badge"><div class="fb-dot"></div>38 HERRAMIENTAS ACTIVAS Y VERIFICADAS</div>
+    <div class="fb-txt">10 FASES · SISTEMA COMPLETO · STACK MODERNO</div>
+  </div>
+</footer>
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+/* ── CANVAS ── */
+const cv=document.getElementById('bgc');
+const cx=cv.getContext('2d');
+function rsz(){cv.width=window.innerWidth;cv.height=window.innerHeight;}
+rsz();window.addEventListener('resize',rsz);
+const COLS=['#00C2FF','#7C3AED','#F43F5E','#10B981','#F59E0B'];
+const pts=Array.from({length:85},()=>({
+  x:Math.random()*cv.width,y:Math.random()*cv.height,
+  vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+  r:Math.random()*1.3+.3,c:COLS[Math.floor(Math.random()*COLS.length)],a:Math.random()*.45+.08
+}));
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;
+    if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();
+  });
+  cx.globalAlpha=1;
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<105){
+        cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);
+        cx.strokeStyle=`rgba(0,194,255,${.022*(1-d/105)})`;cx.lineWidth=.5;cx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ── CURSOR ── */
+const cur=document.getElementById('cur');
+const ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+
+/* ── MARQUEE DUPLICATE ── */
+const mt=document.getElementById('mtrack');
+const items=[
+  'Estrategia de Negocio','Diseño UX/UI','Copywriting','Next.js 15','Tailwind v4',
+  'GSAP + ScrollTrigger','Cursor AI','SEO Técnico','Core Web Vitals','Vercel Deploy',
+  'Supabase Leads','Analytics GA4','Three.js 3D','Framer Motion','A/B Testing'
+];
+const html=items.map(t=>`<div class="mi"><span>★</span>${t}</div>`).join('');
+mt.innerHTML=html+html;
+
+/* ── REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*55);});
+},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ── PHASE CARDS STAGGER + MOUSE ── */
+document.querySelectorAll('.pc').forEach((c,i)=>{
+  c.style.transitionDelay=(i%5)*.065+'s';
+  obs.observe(c);
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+  c.addEventListener('click',()=>{const h=c.dataset.href;if(h&&h!=='#')location.href=h;});
+});
+
+/* ── PIPELINE STAGGER ── */
+document.querySelectorAll('.ps').forEach((s,i)=>{
+  s.style.opacity='0';s.style.transform='translateY(14px)';
+  s.style.transition=`opacity .4s ease ${i*.07}s,transform .4s ease ${i*.07}s`;
+  const o2=new IntersectionObserver(en=>{if(en[0].isIntersecting){s.style.opacity='1';s.style.transform='translateY(0)';}},{threshold:.1});
+  o2.observe(s);
+});
+
+/* ── SKILL BARS ── */
+const sbObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.sbar-fill').forEach((b,i)=>{
+        setTimeout(()=>{b.style.transform='scaleX(1)';},i*80+200);
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.skill-wrap').forEach(el=>sbObs.observe(el));
+
+/* ── NAV ACTIVE ── */
+const navAs=document.querySelectorAll('.nav-links > li > a:not(.pill):not(.nav-sub-link)');
+const secIds=['inicio','fases','temario','seo','precios','herramientas','metricas','errores'];
+window.addEventListener('scroll',()=>{
+  let cur2='';
+  secIds.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-100)cur2=id;});
+  navAs.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur2);});
+},{passive:true});
+
+/* ── QG STAGGER ── */
+document.querySelectorAll('.qg-item').forEach((it,i)=>{
+  it.style.opacity='0';it.style.transform='translateY(14px)';
+  it.style.transition=`opacity .4s ease ${i*.09}s,transform .4s ease ${i*.09}s`;
+  const o3=new IntersectionObserver(en=>{if(en[0].isIntersecting){it.style.opacity='1';it.style.transform='translateY(0)';}},{threshold:.1});
+  o3.observe(it);
+});
+</script>
+</body>
+</html>

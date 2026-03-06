@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B04 — Testing Estadístico para A/B Tests · Landing Pages Pro 2026</title>
+<meta name="description" content="Cómo hacer A/B tests válidos: sample size, p-value, intervalos de confianza, el peeking problem y cuándo declarar ganador.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{--bg:#04050A;--bg2:#080B12;--surface:#0D1017;--surface2:#121720;--border:rgba(255,255,255,.055);--border-hi:rgba(255,255,255,.13);--text:#EEF0F8;--text2:#8B93A8;--text3:#3E4558;--a:#A855F7;--font-d:'Bebas Neue',sans-serif;--font-b:'Manrope',sans-serif;--font-m:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(168,85,247,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(120px);}
+.ph-g1{width:600px;height:600px;background:radial-gradient(circle,rgba(168,85,247,.09),transparent 70%);top:-150px;right:-80px;}
+.ph-g2{width:350px;height:350px;background:radial-gradient(circle,rgba(192,132,252,.06),transparent 70%);bottom:-80px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(168,85,247,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+.ph-title{font-family:var(--font-d);font-size:clamp(3rem,8vw,7rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#A855F7,#C084FC,#E9D5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:28px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;flex:1;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.2rem,5vw,4rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:380px;line-height:1.75;font-weight:300;text-align:right;}
+/* Error cards */
+.err-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.err-card{background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.2);border-radius:14px;padding:20px;}
+.err-num{font-family:var(--font-d);font-size:1.5rem;letter-spacing:.04em;color:rgba(244,63,94,.4);margin-bottom:8px;}
+.err-name{font-weight:700;font-size:.82rem;margin-bottom:6px;color:#F43F5E;}
+.err-desc{font-size:.72rem;color:var(--text2);line-height:1.6;}
+/* Sample size table */
+.ss-table{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;}
+.ss-head{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid var(--border);}
+.ss-th{padding:12px 16px;font-family:var(--font-d);font-size:.7rem;letter-spacing:.04em;color:var(--text2);}
+.ss-th:not(:first-child){border-left:1px solid var(--border);}
+.ss-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.025);}
+.ss-row:last-child{border-bottom:none;}
+.ss-row:hover{background:rgba(255,255,255,.02);}
+.ss-cell{padding:11px 16px;font-size:.74rem;color:var(--text2);}
+.ss-cell:not(:first-child){border-left:1px solid rgba(255,255,255,.025);}
+.ss-cell b{color:var(--text);}
+.ss-cell.danger{color:#F43F5E;}
+.ss-cell.ok{color:#F59E0B;}
+.ss-cell.good{color:#10B981;}
+/* Concepts grid */
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .25s;}
+.concept-card:hover{border-color:rgba(168,85,247,.2);}
+.concept-name{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;color:var(--a);margin-bottom:4px;}
+.concept-def{font-family:var(--font-m);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.concept-desc{font-size:.76rem;color:var(--text2);line-height:1.65;margin-bottom:10px;}
+.concept-rule{background:rgba(168,85,247,.06);border-left:2px solid rgba(168,85,247,.3);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.73rem;line-height:1.6;}
+.concept-rule b{color:var(--a);}
+/* Peeking problem visual */
+.peek-alert{background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.25);border-radius:14px;padding:22px;margin-bottom:28px;}
+.peek-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.peek-icon{font-size:1.4rem;}
+.peek-title{font-family:var(--font-d);font-size:1.2rem;letter-spacing:.04em;color:#F43F5E;}
+.peek-desc{font-size:.8rem;color:var(--text2);line-height:1.75;margin-bottom:14px;}
+.peek-solution{background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:14px 16px;}
+.peek-sol-title{font-weight:700;font-size:.79rem;color:#10B981;margin-bottom:6px;}
+.peek-sol-steps{display:flex;flex-direction:column;gap:5px;}
+.peek-sol-step{font-size:.73rem;color:var(--text2);display:flex;gap:8px;line-height:1.5;}
+.peek-sol-step::before{content:'→';color:#10B981;flex-shrink:0;}
+/* Protocol steps */
+.protocol{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;}
+.proto-step{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s;}
+.proto-step:hover{border-color:rgba(168,85,247,.2);}
+.proto-n{font-family:var(--font-d);font-size:1.5rem;letter-spacing:.04em;color:rgba(168,85,247,.3);flex-shrink:0;}
+.proto-text{}
+.proto-name{font-weight:700;font-size:.8rem;margin-bottom:4px;}
+.proto-sub{font-size:.71rem;color:var(--text2);line-height:1.5;}
+/* Checklist */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.ckl-head{padding:18px 24px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-items{padding:8px 0;}
+.ckl-item{display:flex;align-items:flex-start;gap:14px;padding:10px 24px;border-bottom:1px solid rgba(255,255,255,.025);}
+.ckl-item:last-child{border-bottom:none;}
+.ckl-check{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;margin-top:2px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.25);color:var(--a);}
+.ckl-text{font-size:.78rem;font-weight:600;margin-bottom:2px;}
+.ckl-sub{font-size:.68rem;color:var(--text2);line-height:1.5;}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.footer{position:relative;z-index:10;padding:20px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.footer-l{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.footer-nav{display:flex;gap:4px;}
+.footer-nav a{font-family:var(--font-m);font-size:.57rem;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--text2);text-decoration:none;transition:all .2s;}
+.footer-nav a:hover{color:var(--text);border-color:var(--border-hi);}
+.footer-nav a.cur-page{background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.3);color:var(--a);}
+.footer-r{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+@media(max-width:1100px){.ph,.main,.footer{padding-left:24px;padding-right:24px;}.err-grid{grid-template-columns:1fr;}.concept-grid{grid-template-columns:1fr;}}
+@media(max-width:680px){.ss-head,.ss-row{grid-template-columns:1fr 1fr;}.ph-metrics{flex-wrap:wrap;}.pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill is-active">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>AVANZADO B04 · TESTING ESTADÍSTICO SERIO</div>
+    <h1 class="ph-title">
+      <div class="ph-t1">TESTING</div>
+      <div class="ph-t2">ESTADÍSTICO</div>
+      <div class="ph-t3">P-VALUE · SAMPLE SIZE · PEEKING</div>
+    </h1>
+    <p class="ph-sub">
+      El 80% de los A/B tests en el mercado son estadísticamente inválidos. Se declaran ganadores con <b>100 visitas</b>, se reinician cuando va "perdiendo" y nadie calcula el tamaño de muestra antes de empezar. Aquí está cómo hacerlo correctamente.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><span class="d" style="background:#A855F7"></span>Sample Size</div>
+      <div class="pp"><span class="d" style="background:#C084FC"></span>P-Value</div>
+      <div class="pp"><span class="d" style="background:#F97316"></span>Peeking Problem</div>
+      <div class="pp"><span class="d" style="background:#10B981"></span>Statistical Power</div>
+      <div class="pp"><span class="d" style="background:#3B82F6"></span>Bayesian Testing</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#F43F5E">80%</div><div class="pm-l">Tests inválidos</div></div>
+      <div class="pm"><div class="pm-v" style="color:#A855F7">p&lt;0.05</div><div class="pm-l">Umbral significancia</div></div>
+      <div class="pm"><div class="pm-v" style="color:#10B981">95%</div><div class="pm-l">Confianza mínima</div></div>
+      <div class="pm"><div class="pm-v" style="color:#FBBF24">14d</div><div class="pm-l">Mínimo de duración</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- 3 ERRORES COMUNES -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Por qué el 80% de Tests son Inútiles</div>
+    <div class="si-title">LOS 3<br>ERRORES FATALES</div>
+  </div>
+  <div class="si-desc">Antes de hablar de cómo hacerlo bien, necesitas saber qué hace inválido un A/B test. Probablemente llevas años cometiendo estos errores.</div>
+</div>
+
+<div class="err-grid reveal">
+  <div class="err-card">
+    <div class="err-num">01</div>
+    <div class="err-name">Tamaño de muestra insuficiente</div>
+    <div class="err-desc">Declarar ganador con 50, 100 o 200 visitas por variante. Con CVR del 2%, necesitas ~1,700 visitas por variante (95% confianza, detectar mejora del 20%). La variación natural del tráfico puede parecer una ventaja cuando no lo es.</div>
+  </div>
+  <div class="err-card">
+    <div class="err-num">02</div>
+    <div class="err-name">El Peeking Problem (el peor)</div>
+    <div class="err-desc">Revisar los resultados mientras el test corre y PARAR cuando el resultado favorece tu hipótesis. Si haces eso, la tasa de falsos positivos puede llegar al 30% aunque el p-value diga 0.05. Es la causa principal de tests "exitosos" que fallan al implementar.</div>
+  </div>
+  <div class="err-card">
+    <div class="err-num">03</div>
+    <div class="err-name">Testear todo a la vez</div>
+    <div class="err-desc">Cambiar el headline, el color del botón, la imagen y la oferta en la misma variante. Si convierte más, ¿qué causó la mejora? No puedes saberlo. Un A/B test solo puede probar UNA variable a la vez. Para múltiples variables, se necesita un MVT (multivariate test) con tráfico mucho mayor.</div>
+  </div>
+</div>
+
+<!-- SAMPLE SIZE -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Antes de Lanzar el Test</div>
+    <div class="si-title">SAMPLE SIZE<br>CALCULATOR</div>
+  </div>
+  <div class="si-desc">Conoce cuántas visitas necesitas ANTES de lanzar el test. Si no tienes suficiente tráfico, no lances el test — es una pérdida de tiempo.</div>
+</div>
+
+<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:18px;" class="reveal">
+  <div style="font-family:var(--font-m);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;">FÓRMULA SIMPLIFICADA (Frequentist · 95% confidence · 80% power)</div>
+  <div style="font-family:var(--font-m);font-size:.85rem;color:var(--a);background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);padding:14px 18px;border-radius:8px;margin-bottom:12px;line-height:1.8;">
+    n = (16 × p × (1 − p)) / (MDE²)<br>
+    <span style="color:var(--text2);font-size:.65rem;">Donde: p = CVR actual · MDE = mínima diferencia detectable (ej: 0.20 para detectar +20%)</span>
+  </div>
+  <div style="font-size:.76rem;color:var(--text2);line-height:1.7;">
+    <b style="color:var(--text);">Ejemplo:</b> CVR actual = 2% (0.02) · Quiero detectar una mejora del 20% relativo = MDE de 0.004 (0.02 × 0.20)<br>
+    n = (16 × 0.02 × 0.98) / (0.004²) = (16 × 0.0196) / 0.000016 = 0.3136 / 0.000016 = <b style="color:var(--a);">19,600 visitas por variante</b><br>
+    <span style="color:#F43F5E;">Si tienes 500 visitas/mes, ese test tomaría 3+ años. No lo hagas.</span>
+  </div>
+</div>
+
+<div class="ss-table reveal">
+  <div class="ss-head">
+    <div class="ss-th">CVR base</div>
+    <div class="ss-th">MDE (+10%)</div>
+    <div class="ss-th">MDE (+20%)</div>
+    <div class="ss-th">MDE (+50%)</div>
+  </div>
+  <div class="ss-row">
+    <div class="ss-cell"><b>1%</b> base</div>
+    <div class="ss-cell danger">78,400 visitas</div>
+    <div class="ss-cell ok">19,600</div>
+    <div class="ss-cell good">3,136</div>
+  </div>
+  <div class="ss-row">
+    <div class="ss-cell"><b>2%</b> base</div>
+    <div class="ss-cell danger">38,416</div>
+    <div class="ss-cell ok">9,604</div>
+    <div class="ss-cell good">1,537</div>
+  </div>
+  <div class="ss-row">
+    <div class="ss-cell"><b>5%</b> base</div>
+    <div class="ss-cell danger">15,200</div>
+    <div class="ss-cell ok">3,800</div>
+    <div class="ss-cell good">608</div>
+  </div>
+  <div class="ss-row">
+    <div class="ss-cell"><b>10%</b> base</div>
+    <div class="ss-cell ok">7,200</div>
+    <div class="ss-cell good">1,800</div>
+    <div class="ss-cell good">288</div>
+  </div>
+</div>
+<div style="font-size:.72rem;color:var(--text3);margin-bottom:28px;text-align:center;" class="reveal">Usa la calculadora online: abtestguide.com/calc o vwo.com/ab-split-test-significance-calculator</div>
+
+<!-- CONCEPTOS CLAVE -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Estadística sin Miedo</div>
+    <div class="si-title">CONCEPTOS<br>ESENCIALES</div>
+  </div>
+  <div class="si-desc">No necesitas un PhD. Necesitas entender 4 conceptos que te permitirán leer resultados de tests sin cometer errores graves.</div>
+</div>
+
+<div class="concept-grid reveal">
+  <div class="concept-card">
+    <div class="concept-name">P-VALUE</div>
+    <div class="concept-def">Probabilidad de error tipo I</div>
+    <div class="concept-desc">El p-value NO es "la probabilidad de que la variante sea mejor". Es la probabilidad de obtener estos resultados SI NO HUBIERA diferencia real entre las variantes. Confuso, lo sé.</div>
+    <div class="concept-rule"><b>Regla simple:</b> p &lt; 0.05 = resultado estadísticamente significativo. Significa que hay menos del 5% de probabilidad de que el resultado sea puro azar. Usa siempre p &lt; 0.05 como umbral mínimo.</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-name">CONFIANZA</div>
+    <div class="concept-def">1 - p-value (en porcentaje)</div>
+    <div class="concept-desc">95% de confianza = p-value de 0.05. Es el formato que usan la mayoría de herramientas de A/B testing porque es más intuitivo. "Hay 95% de probabilidad de que el resultado sea real."</div>
+    <div class="concept-rule"><b>Regla simple:</b> Usa 95% como mínimo para decisiones de negocio. Para cambios de alto impacto irreversibles (eliminar el form), usa 99%.</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-name">STATISTICAL POWER</div>
+    <div class="concept-def">Sensibilidad del test para detectar diferencias reales</div>
+    <div class="concept-desc">80% de power significa: si la variante realmente es mejor, el test tiene 80% de probabilidad de detectarlo. Con power bajo (por muestra insuficiente), perderás mejoras reales.</div>
+    <div class="concept-rule"><b>Regla simple:</b> Siempre calcula el sample size para 80% de power mínimo. La calculadora online lo hace automáticamente si ingresas CVR base y MDE.</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-name">MDE</div>
+    <div class="concept-def">Minimum Detectable Effect</div>
+    <div class="concept-desc">La mínima mejora de CVR que tiene sentido detectar para ti. Si tu servicio vale S/500/lead, una mejora del 0.5% es relevante. Si vale S/50, quizás solo te importa detectar mejoras del 20%+.</div>
+    <div class="concept-rule"><b>Regla simple:</b> Para la mayoría de landings locales con tráfico limitado, usa MDE del 20–30%. Es lo "detectable" con presupuesto razonable.</div>
+  </div>
+</div>
+
+<!-- PEEKING PROBLEM -->
+<div class="peek-alert reveal">
+  <div class="peek-header">
+    <div class="peek-icon">🔭</div>
+    <div class="peek-title">EL PEEKING PROBLEM — El Enemigo #1 de tus Tests</div>
+  </div>
+  <div class="peek-desc">
+    Imagina que lanzas un test. A las 3 días, la variante B está convirtiendo al 4.2% vs 2.1% del control. ¡Genial! Paras el test y declaras ganadora a B. <b style="color:#F43F5E;">Error fatal.</b><br><br>
+    El problema: si haces esto 20 veces, casi con seguridad encontrarás una diferencia "significativa" por puro azar aunque no exista ninguna real. Cada revisión del test mientras está activo infla la tasa de falsos positivos. Un test "chequeado diariamente" puede tener hasta un 30% de falsos positivos aunque el p-value sea 0.05.
+  </div>
+  <div class="peek-solution">
+    <div class="peek-sol-title">✅ Solución: Define TODO antes de lanzar</div>
+    <div class="peek-sol-steps">
+      <div class="peek-sol-step">Calcula el sample size antes de lanzar y escríbelo en algún lugar</div>
+      <div class="peek-sol-step">Define la duración mínima: al menos 14 días, incluso si llegas al sample size antes</div>
+      <div class="peek-sol-step">NO revises los resultados hasta que llegues al número predefinido</div>
+      <div class="peek-sol-step">Si quieres revisar durante el test, usa Sequential Testing o Bayesian Testing (herramientas modernas lo soportan)</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROTOCOLO DE 4 SEMANAS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Plan de Ejecución</div>
+    <div class="si-title">PROTOCOLO<br>4 SEMANAS</div>
+  </div>
+  <div class="si-desc">Este proceso convierte intuiciones en decisiones basadas en datos. Usa este protocolo exacto para cada test que lances.</div>
+</div>
+
+<div class="protocol reveal">
+  <div class="proto-step"><div class="proto-n">W1</div><div><div class="proto-name">Semana 1 — Hipótesis y configuración</div><div class="proto-sub">Define la hipótesis exacta ("Cambiar el CTA de 'Contactar' a 'Ver disponibilidad gratis' aumentará el CVR"). Calcula el sample size. Configura el test en la herramienta (Google Optimize reemplazado por VWO, Optimizely, AB Tasty, o Unbounce). Define fechas inicio/fin. NO empieces el test a mitad de semana.</div></div></div>
+  <div class="proto-step"><div class="proto-n">W2</div><div><div class="proto-name">Semana 2 — Test corriendo (no tocar)</div><div class="proto-sub">El test corre. NO revises los resultados. NO hagas cambios en la landing durante este periodo (si haces un cambio, invalidas el test por completo). Verifica solo que el tráfico se está dividiendo de forma igual (50/50).</div></div></div>
+  <div class="proto-step"><div class="proto-n">W3</div><div><div class="proto-name">Semana 3 — Test corriendo (no tocar)</div><div class="proto-sub">El test sigue. Mínimo 14 días de duración para incluir variabilidad día de semana (los lunes vs fin de semana convierten diferente). Si lanzaste el test un lunes, tendrás 2 semanas completas al final del viernes de la siguiente semana.</div></div></div>
+  <div class="proto-step"><div class="proto-n">W4</div><div><div class="proto-name">Semana 4 — Análisis e implementación</div><div class="proto-sub">Revisa resultados cuando hayas llegado al sample size Y mínimo 14 días. Si p &lt; 0.05, implementa el ganador. Si no hay significancia, la hipótesis era incorrecta — aprende y formula una nueva. Documenta cada test en un sheet: hipótesis, fechas, resultados, conclusión.</div></div></div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="ckl reveal">
+  <div class="ckl-head">☑ Checklist B04 — Testing Estadístico Válido</div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Sample size calculado ANTES de lanzar el test</div><div class="ckl-sub">Si no tienes suficiente tráfico para el MDE que te importa, no lances el test</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Duración mínima de 14 días (independiente del sample)</div><div class="ckl-sub">Para capturar variabilidad semanal. Los martes y los sábados son muy diferentes.</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Solo UNA variable cambiada por test</div><div class="ckl-sub">Headline, o CTA button, o imagen — nunca los tres a la vez</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">No revisar resultados hasta llegar al sample size</div><div class="ckl-sub">El peeking problem infla los falsos positivos al 30%</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Umbral de significancia: p &lt; 0.05 (95% confianza)</div><div class="ckl-sub">Para cambios de alto impacto, usa p &lt; 0.01 (99% confianza)</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Cada test documentado (hipótesis, resultado, aprendizaje)</div><div class="ckl-sub">Un Google Sheet con la historia de tests es invaluable a largo plazo</div></div></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-l">B04 / 06 · TESTING ESTADÍSTICO · P-VALUE · SAMPLE SIZE · PEEKING · 2026</div>
+  <div class="footer-nav">
+    <a href="bonus-03-paid-traffic.html">← B03</a>
+    <a href="index.html">Índice</a>
+    <a href="bonus-04-testing-estadistico.html" class="cur-page">B04</a>
+    <a href="bonus-05-crm-seguimiento.html">B05 →</a>
+  </div>
+  <div class="footer-r">SIGUIENTE → B05: CRM + POST-LEAD ›</div>
+</footer>
+
+<script>
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();window.addEventListener('resize',rsz);
+const C=['#A855F7','#C084FC','#E9D5FF','#7C3AED','#8B5CF6'];
+const pts=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],a:Math.random()*.25+.06}));
+function draw(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();});cx.globalAlpha=1;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle=`rgba(168,85,247,${.016*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}}requestAnimationFrame(draw);}draw();
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*55);});},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

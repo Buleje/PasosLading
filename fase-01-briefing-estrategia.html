@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 01 — Briefing & Estrategia · Landing Page Odontología</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root {
+  --bg:       #EEF2FF;
+  --bg2:      #E2E8F0;
+  --paper:    #F8FAFC;
+  --ink:      #0F172A;
+  --ink2:     #111827;
+  --muted:    #64748B;
+  --border:   rgba(15,23,42,0.12);
+  --border2:  rgba(15,23,42,0.08);
+
+  --teal:     #0EA5E9;
+  --teal-l:   #E0F2FE;
+  --teal-d:   #0369A1;
+  --gold:     #6D28D9;
+  --gold-l:   #F3E8FF;
+  --gold-d:   #5B21B6;
+  --coral:    #F43F5E;
+  --coral-l:  #FFE4E6;
+  --sky:      #3B82F6;
+  --sky-l:    #DBEAFE;
+  --sage:     #10B981;
+  --sage-l:   #D1FAE5;
+
+  --font-display: 'Sora', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(15,23,42,0.08);
+  --shadow-lg: 0 16px 56px rgba(15,23,42,0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.doc-header {
+  background: var(--ink2);
+  color: #F7F5F0;
+  padding: 60px 64px 56px;
+  margin-top: 86px;
+  position: relative;
+  overflow: hidden;
+}
+.doc-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 80% 50%, rgba(14,165,233,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(109,40,217,0.16) 0%, transparent 50%);
+}
+.doc-header::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--gold), var(--coral));
+}
+
+.header-inner { position: relative; z-index: 1; max-width: 960px; }
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.phase-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(14,165,233,0.2);
+  border: 1px solid rgba(14,165,233,0.4);
+  color: #7DD3FC;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.phase-chip::before {
+  content: '●';
+  font-size: 0.5rem;
+  animation: blink 1.5s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.header-divider {
+  width: 1px; height: 20px;
+  background: rgba(255,255,255,0.15);
+}
+.header-breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: rgba(247,245,240,0.35);
+  letter-spacing: 0.08em;
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.header-title em {
+  font-style: italic;
+  color: #7DD3FC;
+}
+
+.header-sub {
+  font-size: 1rem;
+  color: rgba(247,245,240,0.55);
+  max-width: 600px;
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 36px;
+}
+
+.header-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.header-tag {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(247,245,240,0.6);
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+}
+
+.header-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.h-stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #7DD3FC;
+  line-height: 1;
+}
+.h-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(247,245,240,0.35);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ── MAIN LAYOUT ── */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 48px 100px;
+}
+
+/* ── SECTION HEADERS ── */
+.sec-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.sec-num {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.05;
+  flex-shrink: 0;
+  margin-top: -8px;
+  letter-spacing: -0.04em;
+}
+.sec-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-tag::before { content:''; width:16px; height:1.5px; background:var(--teal); }
+.sec-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink2);
+}
+.sec-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-top: 8px;
+  max-width: 680px;
+  font-weight: 300;
+}
+
+/* ── SPACER ── */
+.spacer { height: 72px; }
+.spacer-sm { height: 40px; }
+.divider-line {
+  height: 1px;
+  background: var(--border2);
+  margin: 64px 0;
+}
+
+/* ── OBJECTIVE CARD ── */
+.objective-card {
+  background: var(--ink2);
+  border-radius: var(--radius);
+  padding: 40px;
+  color: #F7F5F0;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+.objective-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--teal), var(--gold));
+}
+.objective-card::after {
+  content: '"';
+  position: absolute;
+  right: 32px; bottom: -20px;
+  font-family: var(--font-display);
+  font-size: 12rem;
+  font-weight: 800;
+  opacity: 0.04;
+  line-height: 1;
+  color: white;
+}
+.obj-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #7DD3FC;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.obj-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(247,245,240,0.9);
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+}
+.obj-text strong {
+  font-style: normal;
+  font-weight: 700;
+  color: #7DD3FC;
+}
+
+/* ── KPI ROW ── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.kpi-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 20px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.kpi-icon { font-size: 1.6rem; margin-bottom: 10px; }
+.kpi-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.kpi-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ── PERSONA CARD ── */
+.persona-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.persona-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.persona-card:hover { box-shadow: var(--shadow); }
+.persona-header {
+  padding: 24px 28px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border2);
+}
+.persona-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+.persona-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.persona-archetype {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.persona-body {
+  padding: 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.persona-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.persona-row-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.persona-row-content {
+  font-size: 0.82rem;
+  color: var(--ink2);
+  line-height: 1.6;
+}
+.persona-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.p-tag {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink2);
+}
+.pain-tag {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--coral-l);
+  color: var(--coral);
+  border: 1px solid rgba(244,63,94,0.2);
+}
+.desire-tag {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--teal-l);
+  color: var(--teal-d);
+  border: 1px solid rgba(14,165,233,0.2);
+}
+
+/* ── BIG TABLE ── */
+.pro-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+  margin-bottom: 48px;
+  box-shadow: var(--shadow);
+}
+.pro-table thead tr {
+  background: var(--ink2);
+}
+.pro-table thead th {
+  padding: 16px 22px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(247,245,240,0.5);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pro-table thead th:first-child { color: rgba(247,245,240,0.8); }
+.pro-table tbody tr { transition: background 0.15s; }
+.pro-table tbody tr:hover td { background: rgba(14,165,233,0.03); }
+.pro-table tbody td {
+  padding: 14px 22px;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--border2);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.pro-table tbody tr:last-child td { border-bottom: none; }
+.pro-table td:first-child {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+/* ── STEP CARDS ── */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 48px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.step-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: start;
+  gap: 0;
+  border-bottom: 1px solid var(--border2);
+  transition: background 0.2s;
+}
+.step-item:last-child { border-bottom: none; }
+.step-item:hover { background: rgba(14,165,233,0.02); }
+.step-num-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 0;
+  border-right: 1px solid var(--border2);
+}
+.step-bubble {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.step-content {
+  padding: 22px 24px;
+}
+.step-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.step-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink2);
+  margin-bottom: 6px;
+}
+.step-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.step-detail {
+  font-size: 0.75rem;
+  color: var(--ink2);
+  background: var(--bg2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  border-left: 3px solid var(--teal);
+  line-height: 1.6;
+}
+.step-meta-col {
+  padding: 22px 20px 22px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* ── COMPETITION GRID ── */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.comp-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.comp-card:hover { box-shadow: var(--shadow); }
+.comp-card-header {
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border2);
+}
+.comp-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.comp-score {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.comp-body {
+  padding: 18px 22px;
+}
+.comp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border2);
+  font-size: 0.75rem;
+}
+.comp-row:last-child { border-bottom: none; }
+.comp-row-label { color: var(--muted); }
+.comp-row-val { font-weight: 500; }
+.comp-stars { color: var(--gold); letter-spacing: -2px; }
+
+/* ── USP CARD ── */
+.usp-card {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-d) 100%);
+  border-radius: var(--radius);
+  padding: 40px;
+  color: white;
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.usp-card::before {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.usp-card::after {
+  content: '';
+  position: absolute;
+  right: 40px; bottom: -80px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.usp-inner { position: relative; z-index: 1; }
+.usp-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 12px;
+}
+.usp-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.usp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.usp-item {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.usp-item-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.usp-item-desc { opacity: 0.75; }
+
+/* ── CTA ANALYSIS ── */
+.cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.cta-opt {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 20px;
+  background: var(--paper);
+  transition: all 0.2s;
+}
+.cta-opt.selected {
+  border-color: var(--teal);
+  background: var(--teal-l);
+}
+.cta-opt:hover { box-shadow: var(--shadow); }
+.cta-opt-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cta-button-preview {
+  display: block;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-align: center;
+  margin-bottom: 14px;
+  border: none;
+  cursor: default;
+}
+.cta-opt-pros, .cta-opt-cons {
+  font-size: 0.73rem;
+  line-height: 1.6;
+}
+.cta-opt-pros::before { content: '✓ '; color: var(--teal); font-weight: 700; }
+.cta-opt-cons::before { content: '✗ '; color: var(--coral); font-weight: 700; }
+.cta-winner-badge {
+  display: inline-block;
+  background: var(--teal);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.08em;
+  margin-top: 8px;
+}
+
+/* ── CHANNEL MIX ── */
+.channel-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.ch-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 18px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ch-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.ch-icon { font-size: 2rem; margin-bottom: 10px; }
+.ch-name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+.ch-percent {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.ch-label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.ch-bar-track {
+  height: 4px;
+  background: var(--bg2);
+  border-radius: 2px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.ch-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+  width: 0;
+}
+.ch-bar-track.animated .ch-bar-fill { width: var(--w); }
+
+/* ── CHECKLIST FINAL ── */
+.checklist-final {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.cf-header {
+  padding: 22px 28px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cf-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.cf-progress {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--teal);
+}
+.cf-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.cf-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border2);
+  border-right: 1px solid var(--border2);
+  font-size: 0.8rem;
+  transition: background 0.15s;
+}
+.cf-item:hover { background: rgba(14,165,233,0.03); }
+.cf-item:nth-child(even) { border-right: none; }
+.cf-item:nth-last-child(-n+2) { border-bottom: none; }
+.cf-check {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.cf-check.done {
+  background: var(--teal);
+  color: white;
+}
+.cf-check.pending {
+  border: 1.5px solid var(--border);
+  color: transparent;
+}
+.cf-item-text { line-height: 1.5; color: var(--ink2); }
+.cf-item-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+/* ── DELIVERABLE BOX ── */
+.deliverable-box {
+  background: var(--gold-l);
+  border: 1.5px solid rgba(109,40,217,0.3);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.del-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-d);
+  margin-bottom: 8px;
+}
+.del-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink2);
+  margin-bottom: 12px;
+}
+.del-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.del-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+.del-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.del-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.del-time-card {
+  background: white;
+  border: 1px solid rgba(109,40,217,0.2);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.del-time-label { font-size: 0.75rem; color: var(--muted); }
+.del-time-val {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--gold-d);
+}
+
+/* ── TIMELINE MINI ── */
+.mini-timeline {
+  display: flex;
+  gap: 0;
+  margin-bottom: 48px;
+}
+.mt-step {
+  flex: 1;
+  padding: 20px;
+  border-bottom: 3px solid var(--border);
+  position: relative;
+  transition: border-color 0.2s;
+}
+.mt-step.active { border-bottom-color: var(--teal); }
+.mt-step.upcoming { opacity: 0.4; }
+.mt-day {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.mt-name {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--ink2);
+  line-height: 1.3;
+}
+.mt-dot {
+  position: absolute;
+  bottom: -7px; left: 20px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--border);
+}
+.mt-step.active .mt-dot {
+  background: var(--teal);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(14,165,233,0.15);
+}
+
+/* ── QUOTE BOX ── */
+.quote-box {
+  background: var(--ink2);
+  color: rgba(247,245,240,0.8);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-bottom: 48px;
+  position: relative;
+}
+.quote-box::before {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--teal);
+  opacity: 0.3;
+  position: absolute;
+  top: 10px; left: 24px;
+  line-height: 1;
+}
+.quote-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  padding-left: 20px;
+  font-style: italic;
+}
+.quote-text strong { font-style: normal; color: #7DD3FC; }
+.quote-author {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(247,245,240,0.35);
+  margin-top: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* ── NAVIGATION FOOTER ── */
+.doc-footer {
+  background: var(--ink2);
+  padding: 32px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.footer-phase-info {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: rgba(247,245,240,0.3);
+  letter-spacing: 0.08em;
+}
+.footer-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(14,165,233,0.15);
+  border: 1px solid rgba(14,165,233,0.3);
+  color: #7DD3FC;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.footer-next:hover { background: rgba(14,165,233,0.25); }
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width:900px) {
+  .doc-header { margin-top: 74px; }
+  .doc-header { padding:40px 24px; }
+  .main { padding:40px 20px 80px; }
+  .kpi-row { grid-template-columns:1fr 1fr; }
+  .persona-grid { grid-template-columns:1fr; }
+  .comp-grid { grid-template-columns:1fr; }
+  .cta-grid { grid-template-columns:1fr; }
+  .channel-cards { grid-template-columns:1fr 1fr; }
+  .cf-items { grid-template-columns:1fr; }
+  .cf-item { border-right:none; }
+  .deliverable-box { grid-template-columns:1fr; }
+  .doc-footer { padding:24px; flex-direction:column; gap:16px; text-align:center; }
+  .header-stats { gap:24px; flex-wrap:wrap; }
+  .usp-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="doc-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <div class="phase-chip">FASE 01 ACTIVA</div>
+      <div class="header-divider"></div>
+      <div class="header-breadcrumb">LANDING PAGE ODONTOLOGÍA / BRIEFING & ESTRATEGIA</div>
+    </div>
+
+    <h1 class="header-title">
+      Briefing <em>&</em><br>Estrategia
+    </h1>
+    <p class="header-sub">
+      Documento estratégico completo para la construcción de una Landing Page de alto rendimiento para consultorio odontológico. Incluye análisis de audiencia, competencia, propuesta de valor, objetivos medibles y definición del CTA principal.
+    </p>
+
+    <div class="header-tags">
+      <span class="header-tag">CLIENTE: CONSULTORIO DENTAL</span>
+      <span class="header-tag">CIUDAD: PUCALLPA, UCAYALI</span>
+      <span class="header-tag">OBJETIVO: CAPTACIÓN DE PACIENTES</span>
+      <span class="header-tag">MODELO: B2C LOCAL</span>
+      <span class="header-tag">DURACIÓN FASE: 3–5 DÍAS</span>
+      <span class="header-tag"><a href="index.html" style="color:inherit;text-decoration:none;">VOLVER A INICIO</a></span>
+    </div>
+
+    <div class="header-stats">
+      <div><div class="h-stat-num">6</div><div class="h-stat-label">Etapas en esta fase</div></div>
+      <div><div class="h-stat-num">3–5</div><div class="h-stat-label">Días estimados</div></div>
+      <div><div class="h-stat-num">12</div><div class="h-stat-label">Entregables</div></div>
+      <div><div class="h-stat-num">100%</div><div class="h-stat-label">Base del proyecto</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main class="main">
+
+  <!-- ── MINI TIMELINE ── -->
+  <div class="mini-timeline reveal" style="margin-bottom:56px;">
+    <div class="mt-step active">
+      <div class="mt-day">Día 1–2</div>
+      <div class="mt-name">Reunión de briefing</div>
+      <div class="mt-dot"></div>
+    </div>
+    <div class="mt-step active">
+      <div class="mt-day">Día 2–3</div>
+      <div class="mt-name">Buyer personas</div>
+      <div class="mt-dot"></div>
+    </div>
+    <div class="mt-step active">
+      <div class="mt-day">Día 3</div>
+      <div class="mt-name">Análisis competencia</div>
+      <div class="mt-dot"></div>
+    </div>
+    <div class="mt-step active">
+      <div class="mt-day">Día 3–4</div>
+      <div class="mt-name">USP + CTA</div>
+      <div class="mt-dot"></div>
+    </div>
+    <div class="mt-step active">
+      <div class="mt-day">Día 4–5</div>
+      <div class="mt-name">KPIs y canales</div>
+      <div class="mt-dot"></div>
+    </div>
+    <div class="mt-step upcoming">
+      <div class="mt-day">Día 5</div>
+      <div class="mt-name">Entregable final</div>
+      <div class="mt-dot"></div>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN A: OBJETIVO ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">A</div>
+    <div class="sec-info">
+      <div class="sec-tag">Punto de partida</div>
+      <h2 class="sec-title">El Objetivo Único de la Landing Page</h2>
+      <p class="sec-desc">Una landing page con un solo objetivo convierte hasta 3 veces más que una con múltiples objetivos. Esta página tiene una misión clara y no negociable.</p>
+    </div>
+  </div>
+
+  <div class="objective-card reveal">
+    <div class="obj-label">// Objetivo principal definido</div>
+    <div class="obj-text">
+      Conseguir que el visitante <strong>agende su primera cita</strong> en el consultorio dental, ya sea por formulario web, WhatsApp o llamada directa, en una sola visita a la página.
+    </div>
+  </div>
+
+  <div class="kpi-row reveal">
+    <div class="kpi-card">
+      <div class="kpi-icon">🎯</div>
+      <div class="kpi-num" style="color:var(--teal)">1</div>
+      <div class="kpi-label">Solo un CTA<br>principal activo</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">📱</div>
+      <div class="kpi-num" style="color:var(--sky)">3</div>
+      <div class="kpi-label">Canales de<br>contacto disponibles</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">⏱️</div>
+      <div class="kpi-num" style="color:var(--gold-d)">8s</div>
+      <div class="kpi-label">Para captar atención<br>above the fold</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">📊</div>
+      <div class="kpi-num" style="color:var(--coral)">5%</div>
+      <div class="kpi-label">Tasa de conversión<br>objetivo mes 1</div>
+    </div>
+  </div>
+
+  <div class="quote-box reveal">
+    <div class="quote-text">
+      La primera pregunta que se hace el visitante es: <strong>"¿Puedo confiar en este dentista con mi salud y mi sonrisa?"</strong> Toda la landing debe responder esa pregunta antes de pedirle que haga clic en cualquier botón.
+    </div>
+    <div class="quote-author">— PRINCIPIO ESTRATÉGICO · LANDING PAGE ODONTOLOGÍA</div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ SECCIÓN B: BUYER PERSONA ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">B</div>
+    <div class="sec-info">
+      <div class="sec-tag">Audiencia objetivo</div>
+      <h2 class="sec-title">Buyer Personas del Consultorio</h2>
+      <p class="sec-desc">Cada pieza de copy, imagen, color y estructura de la landing está diseñada para hablarle directamente a estas personas reales que existen en Pucallpa.</p>
+    </div>
+  </div>
+
+  <div class="persona-grid reveal">
+    <!-- Persona 1 -->
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar" style="background:var(--teal-l)">👩</div>
+        <div class="persona-info">
+          <div class="persona-name">María, 34 años</div>
+          <div class="persona-archetype">PERSONA #1 · MADRE DE FAMILIA</div>
+        </div>
+      </div>
+      <div class="persona-body">
+        <div class="persona-row">
+          <div class="persona-row-label">Perfil</div>
+          <div class="persona-row-content">Madre de 2 hijos, trabaja como profesora. Vive en el distrito de Callería. Ingreso familiar S/2,500–4,000/mes. Activa en Facebook e Instagram.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Motivación para buscar dentista</div>
+          <div class="persona-row-content">Quiere llevar a su hijo de 8 años a una revisión y aprovechar para ella también. Le preocupa que le "digan que hay caries" y el costo.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Dolores / Miedos</div>
+          <div class="persona-tags">
+            <span class="pain-tag">Miedo al dolor</span>
+            <span class="pain-tag">Precios altos sin saber cuánto</span>
+            <span class="pain-tag">No saber si el dentista es bueno</span>
+            <span class="pain-tag">Demora en la atención</span>
+          </div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Deseos / Ganancias</div>
+          <div class="persona-tags">
+            <span class="desire-tag">Atención rápida y amable</span>
+            <span class="desire-tag">Precios claros desde antes</span>
+            <span class="desire-tag">Dentista de confianza</span>
+            <span class="desire-tag">Horarios flexibles</span>
+          </div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Cómo busca</div>
+          <div class="persona-row-content">Google: <code style="background:var(--bg2);padding:2px 6px;border-radius:4px;font-size:0.72rem;">"dentista Pucallpa"</code> o referido por amiga de Facebook.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Decisión de compra</div>
+          <div class="persona-row-content">Basada en: reseñas de Google ★★★★★, fotos del consultorio limpio, precio de la revisión visible.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persona 2 -->
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar" style="background:var(--sky-l)">👨‍💼</div>
+        <div class="persona-info">
+          <div class="persona-name">Carlos, 28 años</div>
+          <div class="persona-archetype">PERSONA #2 · ADULTO JOVEN PROFESIONAL</div>
+        </div>
+      </div>
+      <div class="persona-body">
+        <div class="persona-row">
+          <div class="persona-row-label">Perfil</div>
+          <div class="persona-row-content">Trabaja en empresa maderera o comercio. Soltero o recién casado. Ingreso S/1,800–3,000/mes. Muy activo en WhatsApp e Instagram.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Motivación para buscar dentista</div>
+          <div class="persona-row-content">Quiere blanquearse los dientes antes de una boda o evento. O tiene un dolor de muela que lleva ignorando semanas. Busca solución rápida.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Dolores / Miedos</div>
+          <div class="persona-tags">
+            <span class="pain-tag">Perder tiempo esperando</span>
+            <span class="pain-tag">Vergüenza del estado de sus dientes</span>
+            <span class="pain-tag">No saber el precio hasta llegar</span>
+            <span class="pain-tag">Malas experiencias previas</span>
+          </div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Deseos / Ganancias</div>
+          <div class="persona-tags">
+            <span class="desire-tag">Sonrisa que inspire confianza</span>
+            <span class="desire-tag">Cita el mismo día</span>
+            <span class="desire-tag">Pagar con POS o en cuotas</span>
+            <span class="desire-tag">WhatsApp directo</span>
+          </div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Cómo busca</div>
+          <div class="persona-row-content">Instagram: busca fotos de antes/después. Google Maps: ve reseñas y fotos del local. WhatsApp directo si ve el número.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Decisión de compra</div>
+          <div class="persona-row-content">Basada en: fotos de resultados reales, que el consultorio tenga tecnología moderna, poder escribir por WhatsApp SIN llamar.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persona 3 -->
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar" style="background:var(--gold-l)">👴</div>
+        <div class="persona-info">
+          <div class="persona-name">Don Roberto, 55 años</div>
+          <div class="persona-archetype">PERSONA #3 · ADULTO MAYOR ACTIVO</div>
+        </div>
+      </div>
+      <div class="persona-body">
+        <div class="persona-row">
+          <div class="persona-row-label">Perfil</div>
+          <div class="persona-row-content">Comerciante o agricultor. Buen poder adquisitivo. Busca soluciones definitivas (prótesis, implantes). Le ayuda su hijo o nieto a buscar en internet.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Motivación</div>
+          <div class="persona-row-content">Necesita una solución permanente. Ha postergado el problema años por miedo o por no saber si hay un dentista "de verdad" en Pucallpa.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Dolores / Miedos</div>
+          <div class="persona-tags">
+            <span class="pain-tag">Miedo al dolor intenso</span>
+            <span class="pain-tag">Desconfianza en calidad local</span>
+            <span class="pain-tag">Costo elevado de prótesis</span>
+          </div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Deseos / Ganancias</div>
+          <div class="persona-tags">
+            <span class="desire-tag">Dentista con experiencia real</span>
+            <span class="desire-tag">Plan de pago en cuotas</span>
+            <span class="desire-tag">Garantía del trabajo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persona 4 -->
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar" style="background:var(--sage-l)">👩‍⚕️</div>
+        <div class="persona-info">
+          <div class="persona-name">Lucía, 22 años</div>
+          <div class="persona-archetype">PERSONA #4 · UNIVERSITARIA / GEN Z</div>
+        </div>
+      </div>
+      <div class="persona-body">
+        <div class="persona-row">
+          <div class="persona-row-label">Perfil</div>
+          <div class="persona-row-content">Estudiante universitaria o recién egresada. Muy activa en TikTok e Instagram. Influenciada por tendencias de bienestar y estética.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Motivación</div>
+          <div class="persona-row-content">Quiere blanqueamiento dental para fotos, ortodoncia invisible, o simplemente una limpieza profesional. Valora la estética y el ambiente del consultorio.</div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Dolores / Miedos</div>
+          <div class="persona-tags">
+            <span class="pain-tag">Consultorio anticuado</span>
+            <span class="pain-tag">Sin opciones de pago moderno</span>
+            <span class="pain-tag">Mala comunicación digital</span>
+          </div>
+        </div>
+        <div class="persona-row">
+          <div class="persona-row-label">Deseos / Ganancias</div>
+          <div class="persona-tags">
+            <span class="desire-tag">Estética moderna del consultorio</span>
+            <span class="desire-tag">Agendar por Instagram o WhatsApp</span>
+            <span class="desire-tag">Ver resultados reales antes</span>
+            <span class="desire-tag">Cuotas o Yape/Plin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ SECCIÓN C: COMPETENCIA ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">C</div>
+    <div class="sec-info">
+      <div class="sec-tag">Análisis de mercado</div>
+      <h2 class="sec-title">Análisis de Competencia Digital en Pucallpa</h2>
+      <p class="sec-desc">Situación actual de la competencia odontológica local en medios digitales. Esta es tu ventana de oportunidad.</p>
+    </div>
+  </div>
+
+  <div class="comp-grid reveal">
+    <div class="comp-card">
+      <div class="comp-card-header" style="background:rgba(244,63,94,0.06);">
+        <div class="comp-name">Competidor Tipo A<br><small style="font-weight:400;font-size:0.72rem;color:var(--muted)">Clínica con local visible</small></div>
+        <div class="comp-score" style="color:var(--coral)">Amenaza: Media</div>
+      </div>
+      <div class="comp-body">
+        <div class="comp-row"><span class="comp-row-label">Web propia</span><span class="comp-row-val" style="color:var(--coral)">❌ No tiene</span></div>
+        <div class="comp-row"><span class="comp-row-label">Facebook</span><span class="comp-row-val" style="color:var(--gold-d)">⚠ Desactualizado</span></div>
+        <div class="comp-row"><span class="comp-row-label">Google Maps</span><span class="comp-row-val"><span class="comp-stars">★★★</span> pocos reviews</span></div>
+        <div class="comp-row"><span class="comp-row-label">Google Ads</span><span class="comp-row-val" style="color:var(--coral)">❌ No invierte</span></div>
+        <div class="comp-row"><span class="comp-row-label">WhatsApp Business</span><span class="comp-row-val" style="color:var(--teal)">✓ Sí tiene</span></div>
+        <div class="comp-row"><span class="comp-row-label">Ventaja tuya</span><span class="comp-row-val" style="color:var(--teal);font-size:0.72rem;">Landing + SEO + Ads</span></div>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-card-header" style="background:rgba(250,204,21,0.08);">
+        <div class="comp-name">Competidor Tipo B<br><small style="font-weight:400;font-size:0.72rem;color:var(--muted)">Dentista independiente</small></div>
+        <div class="comp-score" style="color:var(--gold-d)">Amenaza: Baja</div>
+      </div>
+      <div class="comp-body">
+        <div class="comp-row"><span class="comp-row-label">Web propia</span><span class="comp-row-val" style="color:var(--coral)">❌ No tiene</span></div>
+        <div class="comp-row"><span class="comp-row-label">Instagram</span><span class="comp-row-val" style="color:var(--gold-d)">⚠ Irregular</span></div>
+        <div class="comp-row"><span class="comp-row-label">Google Maps</span><span class="comp-row-val"><span class="comp-stars">★★</span> 1–3 reviews</span></div>
+        <div class="comp-row"><span class="comp-row-label">Google Ads</span><span class="comp-row-val" style="color:var(--coral)">❌ No invierte</span></div>
+        <div class="comp-row"><span class="comp-row-label">Diferencial</span><span class="comp-row-val" style="color:var(--coral)">Solo boca a boca</span></div>
+        <div class="comp-row"><span class="comp-row-label">Ventaja tuya</span><span class="comp-row-val" style="color:var(--teal);font-size:0.72rem;">Presencia digital 100%</span></div>
+      </div>
+    </div>
+
+    <div class="comp-card" style="border-color:var(--teal);background:var(--teal-l);">
+      <div class="comp-card-header" style="background:rgba(14,165,233,0.1);border-bottom-color:rgba(14,165,233,0.2);">
+        <div class="comp-name" style="color:var(--teal-d)">TU CONSULTORIO<br><small style="font-weight:700;font-size:0.72rem;color:var(--teal)">Con esta landing page</small></div>
+        <div class="comp-score" style="color:var(--teal)">Posición: #1</div>
+      </div>
+      <div class="comp-body">
+        <div class="comp-row"><span class="comp-row-label">Web propia</span><span class="comp-row-val" style="color:var(--teal)">✓ Landing Pro</span></div>
+        <div class="comp-row"><span class="comp-row-label">SEO Google</span><span class="comp-row-val" style="color:var(--teal)">✓ Página 1</span></div>
+        <div class="comp-row"><span class="comp-row-label">Google Maps</span><span class="comp-row-val"><span class="comp-stars">★★★★★</span></span></div>
+        <div class="comp-row"><span class="comp-row-label">Google Ads</span><span class="comp-row-val" style="color:var(--teal)">✓ Campañas activas</span></div>
+        <div class="comp-row"><span class="comp-row-label">WhatsApp</span><span class="comp-row-val" style="color:var(--teal)">✓ Botón directo LP</span></div>
+        <div class="comp-row"><span class="comp-row-label">Formulario citas</span><span class="comp-row-val" style="color:var(--teal)">✓ Online 24/7</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ SECCIÓN D: USP ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">D</div>
+    <div class="sec-info">
+      <div class="sec-tag">Diferenciación</div>
+      <h2 class="sec-title">Propuesta de Valor (USP)</h2>
+      <p class="sec-desc">El Unique Selling Proposition es la razón por la que un paciente elige este consultorio sobre todos los demás. Se define en una sola frase y se repite en toda la landing.</p>
+    </div>
+  </div>
+
+  <div class="usp-card reveal">
+    <div class="usp-inner">
+      <div class="usp-label">// Propuesta de valor definida</div>
+      <div class="usp-title">"Atención dental sin dolor, con cita el mismo día y precios que conoces antes de llegar."</div>
+      <div class="usp-grid">
+        <div class="usp-item">
+          <div class="usp-item-title">🦷 Sin Dolor</div>
+          <div class="usp-item-desc">Anestesia moderna, técnica suave y ambiente tranquilo. El miedo al dentista termina aquí.</div>
+        </div>
+        <div class="usp-item">
+          <div class="usp-item-title">📅 Cita el Mismo Día</div>
+          <div class="usp-item-desc">Agendar por WhatsApp en 2 minutos. Sin largas esperas. Tu tiempo es valioso.</div>
+        </div>
+        <div class="usp-item">
+          <div class="usp-item-title">💰 Precios Transparentes</div>
+          <div class="usp-item-desc">Lista de precios visible en la página. Sin sorpresas al llegar al consultorio.</div>
+        </div>
+        <div class="usp-item">
+          <div class="usp-item-title">⭐ Resultados Reales</div>
+          <div class="usp-item-desc">Galería de antes y después de pacientes reales de Pucallpa. Resultados que puedes ver.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla de servicios con USP -->
+  <div class="sec-tag reveal" style="color:var(--gold-d);margin-bottom:16px;display:flex;align-items:center;gap:8px;"><span style="width:16px;height:1.5px;background:var(--gold-d);display:block;"></span> SERVICIOS A DESTACAR EN LA LANDING Y SU USP</div>
+  <table class="pro-table reveal">
+    <thead>
+      <tr>
+        <th>Servicio</th>
+        <th>Problema que resuelve</th>
+        <th>Diferenciador único</th>
+        <th>Precio referencial</th>
+        <th>Prioridad LP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🦷 Limpieza Dental</td>
+        <td style="color:var(--muted)">Sarro, mal aliento, prevención</td>
+        <td>Ultrasonido + fluorización incluida</td>
+        <td><span style="font-family:var(--font-mono);font-size:0.78rem;">S/80–120</span></td>
+        <td><span style="background:var(--teal-l);color:var(--teal-d);padding:3px 10px;border-radius:100px;font-size:0.65rem;font-weight:700;">ALTA ★★★</span></td>
+      </tr>
+      <tr>
+        <td>✨ Blanqueamiento</td>
+        <td style="color:var(--muted)">Dientes amarillentos, inseguridad</td>
+        <td>Láser + plantillas personalizadas</td>
+        <td><span style="font-family:var(--font-mono);font-size:0.78rem;">S/280–450</span></td>
+        <td><span style="background:var(--teal-l);color:var(--teal-d);padding:3px 10px;border-radius:100px;font-size:0.65rem;font-weight:700;">ALTA ★★★</span></td>
+      </tr>
+      <tr>
+        <td>🔧 Restauraciones</td>
+        <td style="color:var(--muted)">Caries, piezas fracturadas</td>
+        <td>Resinas de última generación</td>
+        <td><span style="font-family:var(--font-mono);font-size:0.78rem;">S/120–200</span></td>
+        <td><span style="background:var(--teal-l);color:var(--teal-d);padding:3px 10px;border-radius:100px;font-size:0.65rem;font-weight:700;">ALTA ★★★</span></td>
+      </tr>
+      <tr>
+        <td>🌟 Ortodoncia</td>
+        <td style="color:var(--muted)">Dientes torcidos, mal mordida</td>
+        <td>Brackets metálicos + zafiro + Invisalign</td>
+        <td><span style="font-family:var(--font-mono);font-size:0.78rem;">S/2,500–5,000</span></td>
+        <td><span style="background:rgba(250,204,21,0.15);color:var(--gold-d);padding:3px 10px;border-radius:100px;font-size:0.65rem;font-weight:700;">MEDIA ★★</span></td>
+      </tr>
+      <tr>
+        <td>👶 Odontología Infantil</td>
+        <td style="color:var(--muted)">Primera visita, prevención en niños</td>
+        <td>Ambiente amigable, sin trauma</td>
+        <td><span style="font-family:var(--font-mono);font-size:0.78rem;">S/60–100</span></td>
+        <td><span style="background:var(--teal-l);color:var(--teal-d);padding:3px 10px;border-radius:100px;font-size:0.65rem;font-weight:700;">ALTA ★★★</span></td>
+      </tr>
+      <tr>
+        <td>🦴 Implantes Dentales</td>
+        <td style="color:var(--muted)">Pieza perdida, prótesis removible</td>
+        <td>Titanio premium, garantía 10 años</td>
+        <td><span style="font-family:var(--font-mono);font-size:0.78rem;">S/2,000–4,000</span></td>
+        <td><span style="background:rgba(59,130,246,0.1);color:var(--sky);padding:3px 10px;border-radius:100px;font-size:0.65rem;font-weight:700;">SECUNDARIO ★</span></td>
+      </tr>
+      <tr>
+        <td>🚨 Urgencias</td>
+        <td style="color:var(--muted)">Dolor agudo, accidente dental</td>
+        <td>Atención el mismo día garantizada</td>
+        <td><span style="font-family:var(--font-mono);font-size:0.78rem;">S/50–150</span></td>
+        <td><span style="background:rgba(244,63,94,0.1);color:var(--coral);padding:3px 10px;border-radius:100px;font-size:0.65rem;font-weight:700;">CRÍTICO 🔴</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ SECCIÓN E: CTA ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">E</div>
+    <div class="sec-info">
+      <div class="sec-tag">Acción principal</div>
+      <h2 class="sec-title">Definición del CTA Principal</h2>
+      <p class="sec-desc">El Call to Action es la acción más importante de toda la landing. Se analizan 3 opciones y se selecciona la ganadora basada en contexto del mercado de Pucallpa.</p>
+    </div>
+  </div>
+
+  <div class="cta-grid reveal">
+    <div class="cta-opt">
+      <div class="cta-opt-label">Opción A</div>
+      <button class="cta-button-preview" style="background:var(--sky);color:white;">Llamar ahora: 999 000 000</button>
+      <div class="cta-opt-pros">Inmediato, conversación directa</div>
+      <div class="cta-opt-cons">Muchos no quieren llamar, se pierde fuera de horario</div>
+    </div>
+    <div class="cta-opt selected">
+      <div class="cta-opt-label">Opción B — GANADORA</div>
+      <button class="cta-button-preview" style="background:#25D366;color:white;">💬 Agendar por WhatsApp</button>
+      <div class="cta-opt-pros">Inmediato, sin hablar por teléfono, 24/7, screenshot = recordatorio</div>
+      <div class="cta-opt-cons">Requiere respuesta rápida del consultorio</div>
+      <div class="cta-winner-badge">★ RECOMENDADO PARA PUCALLPA</div>
+    </div>
+    <div class="cta-opt">
+      <div class="cta-opt-label">Opción C</div>
+      <button class="cta-button-preview" style="background:var(--teal);color:white;">Reservar mi cita online</button>
+      <div class="cta-opt-pros">Automatizado, datos organizados, 24/7</div>
+      <div class="cta-opt-cons">Requiere integración (Cal.com), más fricción inicial</div>
+    </div>
+  </div>
+
+  <!-- Tabla de CTAs por sección -->
+  <table class="pro-table reveal">
+    <thead>
+      <tr>
+        <th>Sección de la Landing</th>
+        <th>CTA Recomendado</th>
+        <th>Texto exacto del botón</th>
+        <th>Color</th>
+        <th>Posición</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hero (arriba)</td>
+        <td>WhatsApp</td>
+        <td><code style="font-family:var(--font-mono);font-size:0.75rem;background:var(--bg2);padding:2px 8px;border-radius:4px;">💬 Agendar mi cita ahora</code></td>
+        <td><span style="background:#25D366;color:white;padding:2px 10px;border-radius:4px;font-size:0.72rem;">#25D366 Verde WA</span></td>
+        <td>Centro, grande</td>
+      </tr>
+      <tr>
+        <td>Después de servicios</td>
+        <td>WhatsApp</td>
+        <td><code style="font-family:var(--font-mono);font-size:0.75rem;background:var(--bg2);padding:2px 8px;border-radius:4px;">Quiero este tratamiento</code></td>
+        <td><span style="background:var(--teal);color:white;padding:2px 10px;border-radius:4px;font-size:0.72rem;">Teal dental</span></td>
+        <td>Por cada servicio</td>
+      </tr>
+      <tr>
+        <td>Después de testimonios</td>
+        <td>Formulario</td>
+        <td><code style="font-family:var(--font-mono);font-size:0.75rem;background:var(--bg2);padding:2px 8px;border-radius:4px;">Reservar mi primera cita</code></td>
+        <td><span style="background:var(--ink2);color:white;padding:2px 10px;border-radius:4px;font-size:0.72rem;">Dark</span></td>
+        <td>Formulario inline</td>
+      </tr>
+      <tr>
+        <td>CTA Final (footer)</td>
+        <td>Dual: WA + Tel</td>
+        <td><code style="font-family:var(--font-mono);font-size:0.75rem;background:var(--bg2);padding:2px 8px;border-radius:4px;">Escríbenos · Llámanos</code></td>
+        <td><span style="background:#25D366;color:white;padding:2px 10px;border-radius:4px;font-size:0.72rem;">Verde + Outline</span></td>
+        <td>Doble botón</td>
+      </tr>
+      <tr>
+        <td>Flotante (móvil)</td>
+        <td>WhatsApp</td>
+        <td><code style="font-family:var(--font-mono);font-size:0.75rem;background:var(--bg2);padding:2px 8px;border-radius:4px;">💬</code></td>
+        <td><span style="background:#25D366;color:white;padding:2px 10px;border-radius:4px;font-size:0.72rem;">Burbuja WA</span></td>
+        <td>Fijo abajo-derecha</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ SECCIÓN F: KPIs Y CANALES ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">F</div>
+    <div class="sec-info">
+      <div class="sec-tag">Métricas de éxito</div>
+      <h2 class="sec-title">KPIs, Canales y Métricas de Éxito</h2>
+      <p class="sec-desc">Lo que no se mide no se mejora. Estos son los indicadores que determinarán si la landing está funcionando y qué hay que optimizar.</p>
+    </div>
+  </div>
+
+  <!-- KPIs tabla -->
+  <table class="pro-table reveal">
+    <thead>
+      <tr>
+        <th>KPI</th>
+        <th>Definición</th>
+        <th>Mes 1</th>
+        <th>Mes 3</th>
+        <th>Mes 6</th>
+        <th>Herramienta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Tasa de conversión</td>
+        <td style="color:var(--muted);font-size:0.75rem;">Visitas que agendan cita / total visitas</td>
+        <td><span style="color:var(--gold-d);font-weight:700;">3–5%</span></td>
+        <td><span style="color:var(--teal);font-weight:700;">5–8%</span></td>
+        <td><span style="color:var(--teal-d);font-weight:700;">&gt;8%</span></td>
+        <td style="font-family:var(--font-mono);font-size:0.7rem;">GA4</td>
+      </tr>
+      <tr>
+        <td>Costo por lead (CPL)</td>
+        <td style="color:var(--muted);font-size:0.75rem;">Inversión publicitaria / leads generados</td>
+        <td><span style="color:var(--gold-d);font-weight:700;">S/25–45</span></td>
+        <td><span style="color:var(--teal);font-weight:700;">S/15–25</span></td>
+        <td><span style="color:var(--teal-d);font-weight:700;">&lt;S/15</span></td>
+        <td style="font-family:var(--font-mono);font-size:0.7rem;">Google Ads</td>
+      </tr>
+      <tr>
+        <td>Tiempo en página</td>
+        <td style="color:var(--muted);font-size:0.75rem;">Promedio de segundos por visita</td>
+        <td><span style="color:var(--gold-d);font-weight:700;">&gt;90s</span></td>
+        <td><span style="color:var(--teal);font-weight:700;">&gt;120s</span></td>
+        <td><span style="color:var(--teal-d);font-weight:700;">&gt;150s</span></td>
+        <td style="font-family:var(--font-mono);font-size:0.7rem;">GA4 + Clarity</td>
+      </tr>
+      <tr>
+        <td>Bounce rate</td>
+        <td style="color:var(--muted);font-size:0.75rem;">% que se va sin interactuar</td>
+        <td><span style="color:var(--coral);font-weight:700;">&lt;70%</span></td>
+        <td><span style="color:var(--gold-d);font-weight:700;">&lt;55%</span></td>
+        <td><span style="color:var(--teal);font-weight:700;">&lt;45%</span></td>
+        <td style="font-family:var(--font-mono);font-size:0.7rem;">GA4</td>
+      </tr>
+      <tr>
+        <td>Clicks en WhatsApp</td>
+        <td style="color:var(--muted);font-size:0.75rem;">Clics en botón WA / total visitas</td>
+        <td><span style="color:var(--gold-d);font-weight:700;">&gt;8%</span></td>
+        <td><span style="color:var(--teal);font-weight:700;">&gt;12%</span></td>
+        <td><span style="color:var(--teal-d);font-weight:700;">&gt;15%</span></td>
+        <td style="font-family:var(--font-mono);font-size:0.7rem;">GTM + GA4</td>
+      </tr>
+      <tr>
+        <td>PageSpeed Score</td>
+        <td style="color:var(--muted);font-size:0.75rem;">Velocidad en móvil (0–100)</td>
+        <td style="color:var(--teal);font-weight:700;">≥88</td>
+        <td style="color:var(--teal);font-weight:700;">≥90</td>
+        <td style="color:var(--teal-d);font-weight:700;">≥92</td>
+        <td style="font-family:var(--font-mono);font-size:0.7rem;">PageSpeed</td>
+      </tr>
+      <tr>
+        <td>Posición Google</td>
+        <td style="color:var(--muted);font-size:0.75rem;">Ranking para "dentista Pucallpa"</td>
+        <td><span style="color:var(--gold-d);font-weight:700;">Top 10</span></td>
+        <td><span style="color:var(--teal);font-weight:700;">Top 5</span></td>
+        <td><span style="color:var(--teal-d);font-weight:700;">Top 3</span></td>
+        <td style="font-family:var(--font-mono);font-size:0.7rem;">Search Console</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Canales de tráfico -->
+  <div class="sec-tag reveal" style="color:var(--sky);margin-bottom:24px;display:flex;align-items:center;gap:8px;"><span style="width:16px;height:1.5px;background:var(--sky);display:block;"></span> MIX DE CANALES DE TRÁFICO RECOMENDADO</div>
+  <div class="channel-cards reveal">
+    <div class="ch-card">
+      <div class="ch-icon">🔍</div>
+      <div class="ch-name">Google Ads</div>
+      <div class="ch-percent" style="color:var(--teal)">40%</div>
+      <div class="ch-label">Búsquedas activas de "dentista Pucallpa"</div>
+      <div class="ch-bar-track"><div class="ch-bar-fill" style="--w:40%;background:var(--teal)"></div></div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-icon">📱</div>
+      <div class="ch-name">Meta Ads</div>
+      <div class="ch-percent" style="color:var(--sky)">25%</div>
+      <div class="ch-label">Facebook e Instagram, audiencia local</div>
+      <div class="ch-bar-track"><div class="ch-bar-fill" style="--w:25%;background:var(--sky)"></div></div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-icon">🌿</div>
+      <div class="ch-name">SEO Orgánico</div>
+      <div class="ch-percent" style="color:var(--sage)">25%</div>
+      <div class="ch-label">Tráfico gratuito de Google a largo plazo</div>
+      <div class="ch-bar-track"><div class="ch-bar-fill" style="--w:25%;background:var(--sage)"></div></div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-icon">💬</div>
+      <div class="ch-name">Directo / WA</div>
+      <div class="ch-percent" style="color:var(--gold-d)">10%</div>
+      <div class="ch-label">Referidos y tráfico directo por WhatsApp</div>
+      <div class="ch-bar-track"><div class="ch-bar-fill" style="--w:10%;background:var(--gold)"></div></div>
+    </div>
+  </div>
+
+  <!-- ══ ETAPAS DETALLADAS ══ -->
+  <div class="divider-line"></div>
+  <div class="sec-header reveal">
+    <div class="sec-num">G</div>
+    <div class="sec-info">
+      <div class="sec-tag">Proceso paso a paso</div>
+      <h2 class="sec-title">Etapas Detalladas del Briefing</h2>
+      <p class="sec-desc">Cada reunión, cada entregable, cada pregunta que debes hacer en esta fase antes de escribir una sola línea de código o diseño.</p>
+    </div>
+  </div>
+
+  <div class="steps-list reveal">
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--teal-l);color:var(--teal-d);">01</div></div>
+      <div class="step-content">
+        <div class="step-label">Reunión inicial · 90 min</div>
+        <div class="step-title">Entrevista de descubrimiento con el cliente</div>
+        <div class="step-desc">Conocer el negocio por dentro antes de diseñar nada. Esta reunión determina si el proyecto será exitoso o no.</div>
+        <div class="step-detail">
+          <strong>Preguntas clave que debes hacer:</strong><br>
+          · ¿Cuántos nuevos pacientes necesitas por mes para que esto valga la pena?<br>
+          · ¿Cuál es tu servicio más rentable y del que más orgulloso estás?<br>
+          · ¿Por qué te eligieron tus últimos 5 pacientes?<br>
+          · ¿Qué te diferencia de los otros dentistas de Pucallpa?<br>
+          · ¿Tienes fotos de antes/después reales de tus pacientes?<br>
+          · ¿Cuánto puedes invertir mensualmente en publicidad digital?
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--teal-l);color:var(--teal-d);">Día 1</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">Presencial / Zoom</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--sky-l);color:var(--sky);">02</div></div>
+      <div class="step-content">
+        <div class="step-label">Investigación · 4 horas</div>
+        <div class="step-title">Análisis de presencia digital actual del cliente</div>
+        <div class="step-desc">Auditoría rápida de lo que existe antes de construir lo nuevo.</div>
+        <div class="step-detail">
+          <strong>Qué revisar y documentar:</strong><br>
+          · Buscar en Google: "dentista Pucallpa" — ¿aparece el consultorio?<br>
+          · Revisar perfil de Google My Business — ¿está reclamado? ¿fotos actualizadas?<br>
+          · Revisar Facebook/Instagram del consultorio — fecha del último post<br>
+          · Contar reseñas actuales y su calificación promedio<br>
+          · Buscar a los 3 competidores principales y documentar sus debilidades digitales
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--sky-l);color:var(--sky);">Día 1–2</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">Remoto</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--gold-l);color:var(--gold-d);">03</div></div>
+      <div class="step-content">
+        <div class="step-label">Entregable · 3 horas</div>
+        <div class="step-title">Construcción de Buyer Personas documentados</div>
+        <div class="step-desc">Crear los 2–4 perfiles de pacientes ideales con sus dolores, deseos, búsquedas y objeciones reales. Estos perfilan cada sección de la landing.</div>
+        <div class="step-detail">
+          <strong>Fuentes de información:</strong><br>
+          · Preguntarle al cliente quiénes son sus mejores pacientes<br>
+          · Revisar reseñas de Google de competidores (dicen lo que busca la gente)<br>
+          · Grupos de Facebook de Pucallpa: ¿qué preguntan sobre dentistas?<br>
+          · Herramienta: AnswerThePublic para "dentista Pucallpa" y términos relacionados
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--gold-l);color:var(--gold-d);">Día 2</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">Documento</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--coral-l);color:var(--coral);">04</div></div>
+      <div class="step-content">
+        <div class="step-label">Estrategia · 2 horas</div>
+        <div class="step-title">Definición de la Propuesta de Valor (USP)</div>
+        <div class="step-desc">La frase que resume por qué este consultorio es la mejor opción. Debe ser verdadera, específica y diferenciadora.</div>
+        <div class="step-detail">
+          <strong>Framework de 3 preguntas para construir el USP:</strong><br>
+          1. ¿Qué hace tu consultorio que los demás NO hacen? → Diferenciador<br>
+          2. ¿Qué resultado específico consigue tu paciente? → Beneficio<br>
+          3. ¿Cuál es el mayor miedo de tu paciente antes de venir? → Anti-miedo<br>
+          <br>
+          <em>Ejemplo resultado: "Sonrisa perfecta en 3 visitas, sin dolor, con precio fijo desde el primer día."</em>
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--coral-l);color:var(--coral);">Día 3</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">Workshop</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--sage-l);color:var(--sage);">05</div></div>
+      <div class="step-content">
+        <div class="step-label">Decisión clave · 1 hora</div>
+        <div class="step-title">Definir el CTA principal y el flujo de conversión</div>
+        <div class="step-desc">Decidir la acción exacta que queremos que haga el visitante y el camino que seguirá hasta realizarla.</div>
+        <div class="step-detail">
+          <strong>Flujo de conversión definido para odontología en Pucallpa:</strong><br>
+          Visitante llega → Lee el headline (3s) → Ve la foto del consultorio → Lee los servicios → Ve 3 testimonios reales → Clic en botón WhatsApp → Escribe al consultorio → Agenda cita → Visita presencial
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--sage-l);color:var(--sage);">Día 4</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">Decisión</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:rgba(109,40,217,0.12);color:#6D28D9;">06</div></div>
+      <div class="step-content">
+        <div class="step-label">Cierre de fase · 2 horas</div>
+        <div class="step-title">Definir KPIs, presupuesto publicitario y acuerdo</div>
+        <div class="step-desc">Sin métricas claras, el cliente no sabe si la landing funcionó. Sin presupuesto definido, no hay campaña.</div>
+        <div class="step-detail">
+          <strong>Presupuesto mínimo recomendado para Pucallpa:</strong><br>
+          · Google Ads local: S/300–500/mes (muy competitivo, pocos anunciantes)<br>
+          · Meta Ads (Facebook + Instagram): S/200–400/mes<br>
+          · Total mínimo viables: S/500–900/mes para ver resultados reales<br>
+          · ROI esperado: cada S/100 invertido = 2–4 citas nuevas (promedio)
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:rgba(109,40,217,0.12);color:#6D28D9;">Día 4–5</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">Reunión</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CHECKLIST FINAL ══ -->
+  <div class="divider-line"></div>
+  <div class="sec-tag reveal" style="color:var(--teal);margin-bottom:24px;display:flex;align-items:center;gap:8px;"><span style="width:16px;height:1.5px;background:var(--teal);display:block;"></span> CHECKLIST — FASE 01 COMPLETADA CUANDO...</div>
+
+  <div class="checklist-final reveal">
+    <div class="cf-header">
+      <div class="cf-title">Checklist de Cierre — Fase 01: Briefing & Estrategia</div>
+      <div class="cf-progress">12 / 12 items para avanzar a Fase 02</div>
+    </div>
+    <div class="cf-items">
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Objetivo único de la landing definido y aceptado por el cliente</div><div class="cf-item-sub">Ejemplo: "Agendar cita por WhatsApp"</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Buyer personas documentados (mínimo 2)</div><div class="cf-item-sub">Con dolores, deseos y búsquedas reales</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Análisis de 3 competidores digitales completado</div><div class="cf-item-sub">Documentar sus debilidades = oportunidades</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">USP redactado, aprobado por cliente</div><div class="cf-item-sub">Una sola frase, específica y diferenciadora</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Lista de servicios a destacar con prioridad definida</div><div class="cf-item-sub">Máximo 6 servicios en la landing</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">CTA principal seleccionado y texto exacto definido</div><div class="cf-item-sub">WhatsApp recomendado para Pucallpa</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">KPIs acordados con fechas de revisión</div><div class="cf-item-sub">Mes 1, Mes 3, Mes 6</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Presupuesto publicitario mensual definido</div><div class="cf-item-sub">Mínimo S/500 para resultados reales</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Número de WhatsApp Business del consultorio activo</div><div class="cf-item-sub">Con perfil completo y foto</div></div></div>
+      <div class="cf-item"><div class="cf-check pending">✓</div><div><div class="cf-item-text">Fotos reales del consultorio y del dentista entregadas</div><div class="cf-item-sub">Mínimo 10 fotos de alta calidad</div></div></div>
+      <div class="cf-item"><div class="cf-check pending">✓</div><div><div class="cf-item-text">Fotos de antes/después de pacientes reales (con permiso)</div><div class="cf-item-sub">Mínimo 3–5 casos reales</div></div></div>
+      <div class="cf-item"><div class="cf-check pending">✓</div><div><div class="cf-item-text">Testimonios escritos o en video de pacientes reales</div><div class="cf-item-sub">Mínimo 3 testimonios con foto y nombre</div></div></div>
+    </div>
+  </div>
+
+  <!-- ══ DELIVERABLE ══ -->
+  <div class="deliverable-box reveal">
+    <div>
+      <div class="del-label">Entregables de la Fase 01</div>
+      <div class="del-title">¿Qué recibes al terminar esta fase?</div>
+      <div class="del-items">
+        <div class="del-item"><div class="del-dot"></div>Documento de Briefing Estratégico (PDF editable)</div>
+        <div class="del-item"><div class="del-dot"></div>Fichas de Buyer Personas (4 perfiles completos)</div>
+        <div class="del-item"><div class="del-dot"></div>Análisis de Competencia Digital (tabla comparativa)</div>
+        <div class="del-item"><div class="del-dot"></div>USP definitivo aprobado por el cliente</div>
+        <div class="del-item"><div class="del-dot"></div>Mapa de CTAs por sección de la landing</div>
+        <div class="del-item"><div class="del-dot"></div>Dashboard de KPIs con metas por mes</div>
+        <div class="del-item"><div class="del-dot"></div>Checklist para avanzar a Fase 02 (SEO + Keywords)</div>
+      </div>
+    </div>
+    <div class="del-right">
+      <div class="del-time-card">
+        <div class="del-time-label">Duración total de la fase</div>
+        <div class="del-time-val">3–5 días hábiles</div>
+      </div>
+      <div class="del-time-card">
+        <div class="del-time-label">Reuniones incluidas</div>
+        <div class="del-time-val">2 sesiones de 90 min</div>
+      </div>
+      <div class="del-time-card">
+        <div class="del-time-label">Siguiente fase</div>
+        <div class="del-time-val" style="color:var(--teal)">Fase 02 → SEO + Keywords</div>
+      </div>
+      <div class="del-time-card" style="background:var(--teal-l);border-color:rgba(14,165,233,0.2);">
+        <div class="del-time-label">Valor de esta fase</div>
+        <div class="del-time-val" style="color:var(--teal-d)">Base de TODO el proyecto</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="doc-footer">
+  <div class="footer-phase-info">FASE 01 / 10 · BRIEFING & ESTRATEGIA · LANDING PAGE ODONTOLOGÍA · PUCALLPA 2025</div>
+  <a class="footer-next" href="fase-02-investigacion-seo-keywords.html">
+    SIGUIENTE → FASE 02: SEO & KEYWORDS ›
+  </a>
+</footer>
+
+<script>
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 40);
+    }
+  });
+}, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ANIMATE BARS
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('animated');
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.ch-bar-track').forEach(t => barObserver.observe(t));
+
+// STAGGER STEP ITEMS
+document.querySelectorAll('.step-item').forEach((item, i) => {
+  item.style.opacity = '0';
+  item.style.transform = 'translateX(-12px)';
+  item.style.transition = `opacity 0.4s ease ${i*0.07}s, transform 0.4s ease ${i*0.07}s`;
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      item.style.opacity = '1';
+      item.style.transform = 'translateX(0)';
+    }
+  }, { threshold: 0.1 });
+  obs.observe(item);
+});
+</script>
+</body>
+</html>

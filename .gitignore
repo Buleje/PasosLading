@@ -1,0 +1,12 @@
+# Windows
+Thumbs.db
+desktop.ini
+*.lnk
+
+# Editor
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B05 — CRM y Seguimiento Post-Lead · Landing Pages Pro 2026</title>
+<meta name="description" content="Configura HubSpot Free, pipeline de ventas dental, secuencias de email y WhatsApp automatizadas para maximizar el cierre de leads.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{--bg:#04050A;--bg2:#080B12;--surface:#0D1017;--surface2:#121720;--border:rgba(255,255,255,.055);--border-hi:rgba(255,255,255,.13);--text:#EEF0F8;--text2:#8B93A8;--text3:#3E4558;--a:#EC4899;--font-d:'Bebas Neue',sans-serif;--font-b:'Manrope',sans-serif;--font-m:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(236,72,153,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(120px);}
+.ph-g1{width:600px;height:600px;background:radial-gradient(circle,rgba(236,72,153,.09),transparent 70%);top:-150px;right:-80px;}
+.ph-g2{width:350px;height:350px;background:radial-gradient(circle,rgba(244,114,182,.06),transparent 70%);bottom:-80px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(236,72,153,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(236,72,153,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(236,72,153,.08);border:1px solid rgba(236,72,153,.2);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+.ph-title{font-family:var(--font-d);font-size:clamp(3rem,8vw,7rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#EC4899,#F472B6,#FBCFE8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:28px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;flex:1;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.2rem,5vw,4rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:380px;line-height:1.75;font-weight:300;text-align:right;}
+/* Pipeline stages */
+.pipeline{display:flex;gap:0;margin-bottom:28px;overflow-x:auto;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.pipe-stage{flex:1;min-width:140px;padding:18px 16px;border-right:1px solid var(--border);position:relative;background:var(--surface);}
+.pipe-stage:last-child{border-right:none;}
+.pipe-stage:hover{background:var(--surface2);}
+.pipe-n{font-family:var(--font-d);font-size:1.4rem;letter-spacing:.04em;color:rgba(236,72,153,.2);margin-bottom:4px;}
+.pipe-name{font-weight:700;font-size:.76rem;margin-bottom:6px;color:var(--a);}
+.pipe-def{font-size:.67rem;color:var(--text2);line-height:1.5;margin-bottom:8px;}
+.pipe-action{font-family:var(--font-m);font-size:.56rem;background:rgba(236,72,153,.07);border:1px solid rgba(236,72,153,.15);padding:4px 8px;border-radius:4px;color:var(--text);}
+/* Email sequence */
+.email-seq{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.email-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:70px 80px 1fr;gap:14px;align-items:start;transition:border-color .2s;}
+.email-item:hover{border-color:rgba(236,72,153,.2);}
+.email-timing{font-family:var(--font-d);font-size:.9rem;letter-spacing:.04em;color:var(--a);white-space:nowrap;}
+.email-channel{display:flex;flex-direction:column;gap:3px;}
+.email-ch{font-family:var(--font-m);font-size:.5rem;padding:2px 7px;border-radius:4px;width:fit-content;}
+.email-ch.email{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);color:#60A5FA;}
+.email-ch.wa{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);color:#4ADE80;}
+.email-body{}
+.email-subject{font-weight:700;font-size:.79rem;margin-bottom:4px;}
+.email-preview{font-size:.7rem;color:var(--text2);line-height:1.5;margin-bottom:6px;}
+.email-tip{font-family:var(--font-m);font-size:.58rem;color:var(--text3);}
+/* HubSpot setup list */
+.hs-list{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;}
+.hs-head{padding:16px 22px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;}
+.hs-item{display:flex;gap:12px;padding:13px 22px;border-bottom:1px solid rgba(255,255,255,.025);align-items:flex-start;}
+.hs-item:last-child{border-bottom:none;}
+.hs-icon{font-size:.95rem;flex-shrink:0;}
+.hs-text-name{font-weight:700;font-size:.78rem;margin-bottom:3px;}
+.hs-text-sub{font-size:.68rem;color:var(--text2);line-height:1.5;}
+/* Speed stats */
+.speed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.speed-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;}
+.speed-val{font-family:var(--font-d);font-size:2.2rem;letter-spacing:.04em;margin-bottom:6px;}
+.speed-label{font-size:.72rem;color:var(--text2);line-height:1.5;}
+/* Checklist */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.ckl-head{padding:18px 24px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-items{padding:8px 0;}
+.ckl-item{display:flex;align-items:flex-start;gap:14px;padding:10px 24px;border-bottom:1px solid rgba(255,255,255,.025);}
+.ckl-item:last-child{border-bottom:none;}
+.ckl-check{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;margin-top:2px;background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.25);color:var(--a);}
+.ckl-text{font-size:.78rem;font-weight:600;margin-bottom:2px;}
+.ckl-sub{font-size:.68rem;color:var(--text2);line-height:1.5;}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.footer{position:relative;z-index:10;padding:20px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.footer-l{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.footer-nav{display:flex;gap:4px;}
+.footer-nav a{font-family:var(--font-m);font-size:.57rem;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--text2);text-decoration:none;transition:all .2s;}
+.footer-nav a:hover{color:var(--text);border-color:var(--border-hi);}
+.footer-nav a.cur-page{background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.3);color:var(--a);}
+.footer-r{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+@media(max-width:1100px){.ph,.main,.footer{padding-left:24px;padding-right:24px;}.pipeline{flex-direction:column;}.speed-grid{grid-template-columns:1fr;}.email-item{grid-template-columns:1fr;}}
+@media(max-width:680px){.ph-metrics{flex-wrap:wrap;}.pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill is-active">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>AVANZADO B05 · CRM Y SEGUIMIENTO POST-LEAD</div>
+    <h1 class="ph-title">
+      <div class="ph-t1">CRM +</div>
+      <div class="ph-t2">POST-LEAD</div>
+      <div class="ph-t3">HUBSPOT · PIPEDRIVE · WHATSAPP</div>
+    </h1>
+    <p class="ph-sub">
+      El lead llena el formulario. <b>¿Y después?</b> El 50% de los negocios no hace ningún seguimiento. El 30% hace 1 intento. Solo el 20% persiste. Y ese 20% captura el 80% de los cierres. Aquí está el sistema completo para no perder ningún lead que ya costó adquirir.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><span class="d" style="background:#EC4899"></span>HubSpot Free Setup</div>
+      <div class="pp"><span class="d" style="background:#34D399"></span>WhatsApp Automation</div>
+      <div class="pp"><span class="d" style="background:#60A5FA"></span>Email Sequences</div>
+      <div class="pp"><span class="d" style="background:#FBBF24"></span>Pipeline de Ventas</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#EC4899">5min</div><div class="pm-l">Ventana crítica de respuesta</div></div>
+      <div class="pm"><div class="pm-v" style="color:#34D399">×21</div><div class="pm-l">CVR si respondes en 5min vs 30min</div></div>
+      <div class="pm"><div class="pm-v" style="color:#60A5FA">5</div><div class="pm-l">Touchpoints post-lead</div></div>
+      <div class="pm"><div class="pm-v" style="color:#FBBF24">80%</div><div class="pm-l">Cierres requieren 5+ seguimientos</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- LA VENTANA CRÍTICA -->
+<div style="background:rgba(236,72,153,.05);border:1px solid rgba(236,72,153,.2);border-radius:14px;padding:22px 24px;margin-top:40px;margin-bottom:28px;" class="reveal">
+  <div style="font-family:var(--font-d);font-size:1.3rem;letter-spacing:.04em;margin-bottom:10px;color:var(--a);">LA VENTANA CRÍTICA: LOS PRIMEROS 5 MINUTOS</div>
+  <div style="font-size:.83rem;color:var(--text2);line-height:1.8;">
+    Si un lead completa el formulario a las 14:32, y tú lo llamas o escribes a las 14:37, las probabilidades de contacto son <b style="color:var(--text);">21 veces mayores</b> que si lo contactas a las 15:02. Ese es el efecto "momento de intención máxima". El lead se acaba de motivar para contactarte — todavía está en ese estado mental. A los 30 minutos, ya revisó otro competitor y está evaluando 3 opciones. A las 2 horas, se olvidó.
+  </div>
+</div>
+
+<!-- PIPELINE DE VENTAS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">CRM — Estructura Base</div>
+    <div class="si-title">PIPELINE<br>DENTAL</div>
+  </div>
+  <div class="si-desc">5 etapas. Cada etapa define qué acción tomar y cuándo. Sin pipeline, los leads caen en un void y nunca cierran.</div>
+</div>
+
+<div class="pipeline reveal">
+  <div class="pipe-stage">
+    <div class="pipe-n">01</div>
+    <div class="pipe-name">NUEVO LEAD</div>
+    <div class="pipe-def">Acaba de llenar el formulario o escribir por WA. Aún no contactado.</div>
+    <div class="pipe-action">Acción: WhatsApp en &lt;5 min</div>
+  </div>
+  <div class="pipe-stage">
+    <div class="pipe-n">02</div>
+    <div class="pipe-name">CONTACTADO</div>
+    <div class="pipe-def">Respondió al primer mensaje. Confirmó interés pero no agendó.</div>
+    <div class="pipe-action">Acción: Email + propuesta 24h</div>
+  </div>
+  <div class="pipe-stage">
+    <div class="pipe-n">03</div>
+    <div class="pipe-name">CITA AGENDADA</div>
+    <div class="pipe-def">Tiene fecha y hora confirmada. Alto riesgo de no-show sin recordatorio.</div>
+    <div class="pipe-action">Acción: Recordatorio -24h y -2h</div>
+  </div>
+  <div class="pipe-stage">
+    <div class="pipe-n">04</div>
+    <div class="pipe-name">CONSULTA REALIZADA</div>
+    <div class="pipe-def">Vino a la cita. Recibió diagnóstico y presupuesto. Aún no pagó.</div>
+    <div class="pipe-action">Acción: Follow-up 48h + oferta</div>
+  </div>
+  <div class="pipe-stage">
+    <div class="pipe-n">05</div>
+    <div class="pipe-name">CERRADO</div>
+    <div class="pipe-def">Pagó y comenzó tratamiento. Pedir review de Google al 3er día.</div>
+    <div class="pipe-action">Acción: Solicitar review + NPS</div>
+  </div>
+</div>
+
+<!-- VELOCIDAD DE CONTACTO -->
+<div class="speed-grid reveal">
+  <div class="speed-card">
+    <div class="speed-val" style="color:#10B981;">&lt;5 min</div>
+    <div class="speed-label">Respuesta ideal<br>×21 probabilidad de contacto vs 30 min</div>
+  </div>
+  <div class="speed-card">
+    <div class="speed-val" style="color:#FBBF24;">&lt;1 hora</div>
+    <div class="speed-label">Respuesta aceptable<br>Aún en top 3 opciones del lead</div>
+  </div>
+  <div class="speed-card">
+    <div class="speed-val" style="color:#F43F5E;">&gt;24 horas</div>
+    <div class="speed-label">Lead casi perdido<br>El 80% ya eligió otro proveedor</div>
+  </div>
+</div>
+
+<!-- SECUENCIA POST-LEAD -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Automatización de Seguimiento</div>
+    <div class="si-title">SECUENCIA<br>DE 5 TOQUES</div>
+  </div>
+  <div class="si-desc">5 puntos de contacto distribuidos en 7 días. Cada uno con propósito distinto. El 80% de los cierres ocurren entre el toque 3 y 5 — exactamente donde la mayoría se rinde.</div>
+</div>
+
+<div class="email-seq reveal">
+  <div class="email-item">
+    <div class="email-timing">T+0<br>5 min</div>
+    <div class="email-channel"><div class="email-ch wa">WhatsApp</div></div>
+    <div class="email-body">
+      <div class="email-subject">Confirmación inmediata + próximo paso</div>
+      <div class="email-preview">"Hola [Nombre], soy [Dr/Dra] de [Clínica]. Vi tu mensaje y quería escribirte de inmediato. ¿Tienes 5 minutos para contarme qué necesitas? 😊"</div>
+      <div class="email-tip">Objetivo: Confirmar recepción, crear rapport, calificar la necesidad. NO vender todavía.</div>
+    </div>
+  </div>
+  <div class="email-item">
+    <div class="email-timing">T+1<br>1 hora</div>
+    <div class="email-channel"><div class="email-ch email">Email</div></div>
+    <div class="email-body">
+      <div class="email-subject">"Tu consulta de diagnóstico gratuita en [Clínica] — [Nombre]"</div>
+      <div class="email-preview">Email con info del servicio, precio referencial, antes/después de casos similares, y CTA para agendar cita. Incluye garantías y reducción de riesgo.</div>
+      <div class="email-tip">Objetivo: Dar información suficiente para tomar decisión informada. No hacer que pida más info antes de venir.</div>
+    </div>
+  </div>
+  <div class="email-item">
+    <div class="email-timing">T+48h<br>2 días</div>
+    <div class="email-channel"><div class="email-ch wa">WhatsApp</div><div class="email-ch email">Email</div></div>
+    <div class="email-body">
+      <div class="email-subject">Seguimiento + urgencia suave + testimonio</div>
+      <div class="email-preview">"[Nombre], ¿pudiste revisar la info que te envié? Quería compartirte un caso de un paciente con una situación similar a la tuya — [link/foto]"</div>
+      <div class="email-tip">Objetivo: Mantener el top of mind. El testimonio reduce la objeción "¿funciona de verdad?"</div>
+    </div>
+  </div>
+  <div class="email-item">
+    <div class="email-timing">T+5d<br>5 días</div>
+    <div class="email-channel"><div class="email-ch wa">WhatsApp</div></div>
+    <div class="email-body">
+      <div class="email-subject">Reducción de fricción + oferta de bajo compromiso</div>
+      <div class="email-preview">"Sé que agenda es complicada. Ofrezco una videoconferencia de 10 minutos sin compromiso para responder tus preguntas antes de que vengas. ¿Te vendría bien mañana a las 6pm?"</div>
+      <div class="email-tip">Objetivo: Remover la barrera de "tengo que ir físicamente antes de saber si vale la pena"</div>
+    </div>
+  </div>
+  <div class="email-item">
+    <div class="email-timing">T+7d<br>7 días</div>
+    <div class="email-channel"><div class="email-ch email">Email</div></div>
+    <div class="email-body">
+      <div class="email-subject">El último intento (con puerta abierta)</div>
+      <div class="email-preview">"[Nombre], entiendo que quizás no es el momento. Solo quería que supieras que tienes una consulta de diagnóstico gratuita reservada hasta el [fecha]. Si cambias de idea, escríbeme."</div>
+      <div class="email-tip">Objetivo: Dejar el ego afuera, dar salida digna, y mantener la puerta abierta. Algunos leads cierran 3–6 meses después.</div>
+    </div>
+  </div>
+</div>
+
+<!-- HUBSPOT SETUP -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">HubSpot Free — Configuración en 1 hora</div>
+    <div class="si-title">SETUP<br>HUBSPOT</div>
+  </div>
+  <div class="si-desc">HubSpot Free tiene todo lo que necesita una clínica dental para manejar leads profesionalmente: CRM, pipeline, email tracking y notificaciones en tiempo real.</div>
+</div>
+
+<div class="hs-list reveal">
+  <div class="hs-head">Pasos de configuración — HubSpot Free (hubspot.com/free-crm)</div>
+  <div class="hs-item"><div class="hs-icon">1️⃣</div><div><div class="hs-text-name">Crear cuenta gratis + conectar email</div><div class="hs-text-sub">hubspot.com/free-crm → Conecta tu Gmail o Outlook para trackear aperturas de email y respuestas directamente en el CRM.</div></div></div>
+  <div class="hs-item"><div class="hs-icon">2️⃣</div><div><div class="hs-text-name">Configurar Pipeline con las 5 etapas</div><div class="hs-text-sub">Settings → Sales → Deal Stages → Crear: "Nuevo Lead" → "Contactado" → "Cita Agendada" → "Consulta Realizada" → "Cerrado/Ganado" y "Cerrado/Perdido".</div></div></div>
+  <div class="hs-item"><div class="hs-icon">3️⃣</div><div><div class="hs-text-name">Crear formulario HubSpot en la landing (o integrar form existente)</div><div class="hs-text-sub">Si tu landing usa un formulario HTML, usa la API de HubSpot Forms para insertarlo. Cada submit crea automáticamente un Deal en el pipeline.</div></div></div>
+  <div class="hs-item"><div class="hs-icon">4️⃣</div><div><div class="hs-text-name">Activar notificaciones push en móvil</div><div class="hs-text-sub">Instala app HubSpot mobile → Activa notificaciones → Cada nuevo lead llega como push notification. Permite la respuesta en &lt;5 minutos incluso fuera de la clínica.</div></div></div>
+  <div class="hs-item"><div class="hs-icon">5️⃣</div><div><div class="hs-text-name">Crear plantillas de email (Templates)</div><div class="hs-text-sub">Sales → Templates → Crear los 5 emails de la secuencia como plantillas. Con 2 clics envías el email correcto en el momento correcto, con personalización de nombre automática.</div></div></div>
+  <div class="hs-item"><div class="hs-icon">6️⃣</div><div><div class="hs-text-name">Configurar reportes: leads x semana, CVR pipeline, tiempo de cierre</div><div class="hs-text-sub">Reports → Sales → Deal Reports → Métricas clave: Total leads / citas agendadas / cierres. Revisión semanal de 5 minutos.</div></div></div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="ckl reveal">
+  <div class="ckl-head">☑ Checklist B05 — CRM y Seguimiento configurado</div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">CRM configurado (HubSpot Free o Pipedrive) con pipeline de 5 etapas</div><div class="ckl-sub">Cada lead nuevo crea automáticamente un deal en la primera etapa</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Notificación push en móvil activa para cada nuevo lead</div><div class="ckl-sub">La respuesta en &lt;5 minutos multiplica el cierre ×21 vs respuesta en 30 min</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Secuencia de 5 touchpoints documentada y con plantillas creadas</div><div class="ckl-sub">WhatsApp inmediato + Email 1h + Follow-up 48h + Reducción fricción 5d + Último intento 7d</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Proceso de pedido de Google Review al paciente nuevo (día 3)</div><div class="ckl-sub">Link directo de Google: g.page/r/[tu_review_link]/review — el 85% de clientes satisfechos deja review si se lo pides</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Plantillas de WhatsApp Business pre-redactadas</div><div class="ckl-sub">WhatsApp Business permite plantillas tipo "Hola {nombre}, vi tu consulta..." con respuestas rápidas guardadas</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Revisión semanal del pipeline: leads stuck &gt;3 días sin avance</div><div class="ckl-sub">Los leads que no avanzan en 3 días necesitan un touchpoint adicional o ser archivados</div></div></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-l">B05 / 06 · CRM + POST-LEAD · HUBSPOT · WHATSAPP · PIPELINE · 2026</div>
+  <div class="footer-nav">
+    <a href="bonus-04-testing-estadistico.html">← B04</a>
+    <a href="index.html">Índice</a>
+    <a href="bonus-05-crm-seguimiento.html" class="cur-page">B05</a>
+    <a href="bonus-06-clientes-profesionalismo.html">B06 →</a>
+  </div>
+  <div class="footer-r">SIGUIENTE → B06: CLIENTES PRO ›</div>
+</footer>
+
+<script>
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();window.addEventListener('resize',rsz);
+const C=['#EC4899','#F472B6','#FBCFE8','#DB2777','#BE185D'];
+const pts=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],a:Math.random()*.25+.06}));
+function draw(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();});cx.globalAlpha=1;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle=`rgba(236,72,153,${.016*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}}requestAnimationFrame(draw);}draw();
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*55);});},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

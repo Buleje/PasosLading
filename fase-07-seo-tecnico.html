@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 07 — SEO On-Page Técnico · Landing Pages Pro 2026</title>
+<meta name="description" content="SEO técnico on-page: title tags, meta descriptions, Schema JSON-LD, Open Graph, sitemap.xml y CDN. Guía completa para posicionar en Google.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{
+  --bg:#04050A;--bg2:#080B12;--surface:#0D1017;--surface2:#121720;
+  --border:rgba(255,255,255,.055);--border-hi:rgba(255,255,255,.13);
+  --text:#EEF0F8;--text2:#8B93A8;--text3:#3E4558;
+  --a:#F97316;--ag:rgba(249,115,22,.12);
+  --c1:#00C2FF;--c2:#7C3AED;--c3:#F59E0B;--c4:#10B981;--c5:#F43F5E;
+  --c6:#3B82F6;--c7:#F97316;--c8:#A855F7;--c9:#22D3EE;--c10:#34D399;
+  --font-d:'Bebas Neue',sans-serif;
+  --font-b:'Manrope',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;transition:width .15s,height .15s,background .2s;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(249,115,22,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.02) 2px,rgba(0,0,0,.02) 4px);pointer-events:none;z-index:1;}
+
+/* HEADER */
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(110px);}
+.ph-g1{width:600px;height:600px;background:radial-gradient(circle,rgba(249,115,22,.1),transparent 70%);top:-200px;right:-100px;}
+.ph-g2{width:350px;height:350px;background:radial-gradient(circle,rgba(245,158,11,.06),transparent 70%);bottom:-80px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(249,115,22,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(249,115,22,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.22);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+.ph-title{font-family:var(--font-d);font-size:clamp(3.8rem,9vw,8.5rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#F97316 0%,#F59E0B 50%,#FBBF24 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:28px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+
+/* MINI TL */
+.tl-wrap{position:relative;z-index:10;border-bottom:1px solid var(--border);padding:0 64px;}
+.tl{display:flex;}
+.tl-step{flex:1;padding:16px 14px;border-right:1px solid var(--border);position:relative;transition:background .2s;}
+.tl-step:last-child{border-right:none;}
+.tl-step.done{background:rgba(16,185,129,.04);}
+.tl-step.active{background:rgba(249,115,22,.06);}
+.tl-step.upcoming{opacity:.35;}
+.tl-n{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.tl-name{font-weight:700;font-size:.72rem;color:var(--text2);line-height:1.3;}
+.tl-step.active .tl-name{color:var(--a);}
+.tl-dot{position:absolute;bottom:-5px;left:14px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--border);}
+.tl-step.active .tl-dot{background:var(--a);border-color:var(--a);box-shadow:0 0 8px rgba(249,115,22,.5);}
+.tl-step.done .tl-dot{background:#10B981;border-color:#10B981;}
+
+/* MAIN */
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+
+/* SEC INTRO */
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,4.2rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:400px;line-height:1.75;font-weight:300;text-align:right;}
+
+/* ELEMENT CARD — visual title tag preview */
+.title-preview{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 26px;margin-bottom:14px;}
+.tp-label{font-family:var(--font-m);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.tp-serp{background:var(--bg);border-radius:10px;padding:18px 20px;border:1px solid var(--border);}
+.tp-url{font-family:var(--font-m);font-size:.65rem;color:#10B981;margin-bottom:4px;letter-spacing:.03em;}
+.tp-title{font-size:1.05rem;color:#93C5FD;font-weight:700;margin-bottom:5px;line-height:1.3;}
+.tp-title:hover{text-decoration:underline;cursor:pointer;}
+.tp-desc{font-size:.78rem;color:var(--text2);line-height:1.6;}
+.tp-chars{display:flex;gap:10px;margin-top:12px;}
+.tpc{font-family:var(--font-m);font-size:.57rem;padding:3px 10px;border-radius:100px;}
+.tpc.ok{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:#10B981;}
+.tpc.warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);color:#F59E0B;}
+.tpc.bad{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.2);color:#F43F5E;}
+
+/* ELEMENT GRID */
+.el-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.el-card{background:var(--surface);padding:24px 22px;transition:background .25s;position:relative;overflow:hidden;}
+.el-card:hover{background:var(--surface2);}
+.el-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.el-card:hover::after{transform:scaleX(1);}
+.el-num{font-family:var(--font-d);font-size:4.5rem;line-height:1;opacity:.04;position:absolute;right:12px;bottom:4px;letter-spacing:-.04em;}
+.el-tag{font-family:var(--font-m);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.el-title{font-family:var(--font-d);font-size:1.15rem;letter-spacing:.04em;margin-bottom:8px;}
+.el-desc{font-size:.76rem;color:var(--text2);line-height:1.65;margin-bottom:12px;}
+.el-rules{display:flex;flex-direction:column;gap:5px;}
+.el-rule{display:flex;align-items:flex-start;gap:7px;font-size:.73rem;color:var(--text2);line-height:1.5;}
+.el-rule-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0;margin-top:5px;background:var(--a);}
+.el-rule code{font-family:var(--font-m);font-size:.65rem;background:rgba(249,115,22,.08);padding:1px 4px;border-radius:3px;color:var(--a);}
+
+/* SCHEMA GRID */
+.schema-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.schema-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .25s;}
+.schema-card:hover{border-color:var(--border-hi);}
+.sc-hd{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.sc-name{font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;}
+.sc-badge{font-family:var(--font-m);font-size:.54rem;padding:2px 9px;border-radius:100px;font-weight:600;}
+.sc-body{padding:16px 18px;}
+.sc-desc{font-size:.75rem;color:var(--text2);line-height:1.6;margin-bottom:10px;}
+.sc-props{display:flex;flex-direction:column;gap:5px;}
+.sc-prop{display:flex;align-items:flex-start;gap:7px;font-size:.72rem;color:var(--text2);line-height:1.5;}
+.sc-prop code{font-family:var(--font-m);font-size:.62rem;background:rgba(255,255,255,.04);padding:1px 5px;border-radius:3px;color:var(--c8);}
+
+/* CODE BLOCKS */
+.code-file{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px;}
+.code-bar{background:rgba(255,255,255,.025);padding:10px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.cb-dots{display:flex;gap:5px;}
+.cb-dot{width:10px;height:10px;border-radius:50%;}
+.cb-name{font-family:var(--font-m);font-size:.6rem;color:var(--text3);letter-spacing:.06em;flex:1;}
+.cb-lang{font-family:var(--font-m);font-size:.55rem;background:rgba(249,115,22,.15);color:var(--a);padding:2px 9px;border-radius:100px;}
+.code-body{padding:20px 22px;font-family:var(--font-m);font-size:.72rem;line-height:1.85;color:rgba(238,240,248,.7);overflow-x:auto;}
+.ck{color:#93C5FD;}.cs{color:#86EFAC;}.cv{color:#FCA5A5;}.cf{color:#FDE68A;}.cn{color:#C4B5FD;}.cm{color:var(--text3);font-style:italic;}.co{color:var(--a);}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.step{display:grid;grid-template-columns:52px 1fr 130px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden;transition:border-color .25s,background .25s;}
+.step:hover{border-color:rgba(249,115,22,.2);background:var(--surface2);}
+.step-nc{display:flex;align-items:flex-start;justify-content:center;padding-top:20px;background:rgba(255,255,255,.015);border-right:1px solid var(--border);}
+.step-bub{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-size:.62rem;font-weight:700;flex-shrink:0;}
+.step-body{padding:20px 24px;}
+.step-lbl{font-family:var(--font-m);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px;}
+.step-title{font-family:var(--font-d);font-size:1.3rem;letter-spacing:.04em;color:var(--text);margin-bottom:6px;}
+.step-desc{font-size:.79rem;color:var(--text2);line-height:1.65;margin-bottom:10px;}
+.step-detail{font-size:.76rem;color:var(--text);line-height:1.75;background:rgba(249,115,22,.05);border-radius:8px;padding:12px 16px;border-left:2px solid rgba(249,115,22,.3);}
+.step-detail code{font-family:var(--font-m);font-size:.67rem;background:rgba(249,115,22,.1);padding:1px 5px;border-radius:3px;color:var(--a);}
+.step-meta{padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;border-left:1px solid var(--border);}
+.sbadge{font-family:var(--font-m);font-size:.55rem;padding:3px 10px;border-radius:100px;font-weight:600;white-space:nowrap;}
+
+/* IMPACT TABLE */
+.impact-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;}
+.impact-table th{padding:10px 16px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);text-align:left;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);}
+.impact-table td{padding:11px 16px;font-size:.77rem;border-bottom:1px solid rgba(255,255,255,.025);vertical-align:middle;}
+.impact-table tr:last-child td{border-bottom:none;}
+.impact-table tr:hover td{background:rgba(255,255,255,.01);}
+.impact-table td:first-child{font-weight:700;}
+.it-hi{color:#F97316;font-weight:700;}.it-med{color:#F59E0B;}.it-low{color:var(--text3);}
+
+/* TIP BOXES */
+.tip{border-radius:10px;padding:13px 17px;font-size:.78rem;line-height:1.65;display:flex;gap:11px;align-items:flex-start;margin-bottom:10px;}
+.tip-icon{font-size:.95rem;flex-shrink:0;}
+.tip-body strong{display:block;margin-bottom:2px;font-weight:700;}
+.tip-green{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.15);color:#6EE7B7;}
+.tip-yellow{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.15);color:#FDE68A;}
+.tip-orange{background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.18);color:#FED7AA;}
+.tip-red{background:rgba(244,63,94,.07);border:1px solid rgba(244,63,94,.15);color:#FCA5A5;}
+
+/* CHECKLIST */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.ckl-hd{padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);}
+.ckl-title{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-prog{font-family:var(--font-m);font-size:.58rem;color:#10B981;letter-spacing:.06em;}
+.ckl-items{padding:16px 24px;display:flex;flex-direction:column;gap:10px;}
+.ckl-item{display:flex;align-items:flex-start;gap:11px;}
+.ckl-check{width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;flex-shrink:0;margin-top:1px;}
+.ckl-check.done{background:rgba(16,185,129,.12);color:#10B981;border:1px solid rgba(16,185,129,.25);}
+.ckl-check.pend{background:rgba(255,255,255,.03);color:var(--text3);border:1px dashed var(--border);}
+.ckl-text{font-size:.8rem;font-weight:700;color:var(--text);}
+.ckl-sub{font-size:.72rem;color:var(--text2);margin-top:2px;}
+
+/* DELIVERABLE */
+.del{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:36px 40px;display:grid;grid-template-columns:1fr 260px;gap:40px;}
+.del-lbl{font-family:var(--font-m);font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.del-title{font-family:var(--font-d);font-size:1.6rem;letter-spacing:.04em;margin-bottom:18px;line-height:1.1;}
+.del-items{display:flex;flex-direction:column;gap:8px;}
+.di{display:flex;align-items:flex-start;gap:9px;font-size:.79rem;color:var(--text2);line-height:1.5;}
+.di::before{content:'→';color:var(--a);font-size:.65rem;flex-shrink:0;margin-top:2px;}
+.del-right{display:flex;flex-direction:column;gap:9px;}
+.dcard{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:13px 15px;transition:border-color .2s;}
+.dcard:hover{border-color:var(--border-hi);}
+.dcard-lbl{font-family:var(--font-m);font-size:.54rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.dcard-val{font-weight:700;font-size:.88rem;color:var(--text);}
+
+/* FOOTER */
+.footer{position:relative;z-index:10;border-top:1px solid var(--border);padding:20px 64px;display:flex;align-items:center;justify-content:space-between;}
+.footer-l{font-family:var(--font-m);font-size:.57rem;letter-spacing:.08em;color:var(--text3);}
+.footer-nav{display:flex;align-items:center;gap:6px;font-family:var(--font-m);font-size:.55rem;color:var(--text3);}
+.footer-nav a{color:var(--text2);text-decoration:none;padding:3px 8px;border-radius:5px;border:1px solid var(--border);transition:all .2s;}
+.footer-nav a:hover{border-color:var(--border-hi);color:var(--text);}
+.footer-nav a.cur-page{background:rgba(249,115,22,.1);border-color:rgba(249,115,22,.3);color:var(--a);}
+.footer-r{font-family:var(--font-m);font-size:.6rem;color:var(--a);letter-spacing:.06em;cursor:pointer;}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:1100px){
+  .ph,.tl-wrap,.main,.footer{padding-left:24px;padding-right:24px;}
+  .el-grid,.schema-grid{grid-template-columns:1fr 1fr;}
+  .del{grid-template-columns:1fr;}
+}
+@media(max-width:700px){
+  .el-grid{grid-template-columns:1fr;}
+  .schema-grid{grid-template-columns:1fr;}
+  .step{grid-template-columns:44px 1fr;}
+  .step-meta{display:none;}
+  .ph-metrics{flex-wrap:wrap;}
+  .pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+<canvas id="bgc"></canvas>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>Fase 07 · SEO On-Page Técnico · 2–3 días</div>
+    <div class="ph-title">
+      <div class="ph-t1">SEO</div>
+      <div class="ph-t2">ON-PAGE</div>
+      <div class="ph-t3">TÉCNICO</div>
+    </div>
+    <p class="ph-sub">
+      <b>Title tag</b> y meta description optimizados.<br>
+      Estructura <b>H1→H2→H3</b> correcta con keywords.<br>
+      <b>Schema markup JSON-LD</b> (LocalBusiness + FAQ).<br>
+      <b>Open Graph</b> y Twitter Cards · Sitemap.xml · robots.txt · <b>CDN</b>.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><div class="d" style="background:#F97316"></div>next-seo</div>
+      <div class="pp"><div class="d" style="background:#F59E0B"></div>next-sitemap</div>
+      <div class="pp"><div class="d" style="background:#F97316"></div>Cloudflare CDN</div>
+      <div class="pp"><div class="d" style="background:#FBBF24"></div>Schema.org</div>
+      <div class="pp"><div class="d" style="background:#10B981"></div>Google Search Console</div>
+      <div class="pp"><div class="d" style="background:#3B82F6"></div>Open Graph</div>
+      <div class="pp"><div class="d" style="background:#7C3AED"></div>Twitter Cards</div>
+      <div class="pp"><div class="d" style="background:#F43F5E"></div>Rich Results Test</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#F97316">2–3</div><div class="pm-l">Días</div></div>
+      <div class="pm"><div class="pm-v" style="color:#10B981">+30%</div><div class="pm-l">CTR con schema</div></div>
+      <div class="pm"><div class="pm-v" style="color:#F59E0B">60</div><div class="pm-l">Chars title</div></div>
+      <div class="pm"><div class="pm-v" style="color:#FBBF24">155</div><div class="pm-l">Chars meta</div></div>
+      <div class="pm"><div class="pm-v" style="color:#3B82F6">5</div><div class="pm-l">Elementos clave</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="tl-wrap">
+  <div class="tl">
+    <div class="tl-step done"><div class="tl-n">F01</div><div class="tl-name">Briefing</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F02</div><div class="tl-name">SEO Research</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F03</div><div class="tl-name">Copywriting</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F04</div><div class="tl-name">Wireframe</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F05</div><div class="tl-name">Diseño UI</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F06</div><div class="tl-name">Desarrollo</div><div class="tl-dot"></div></div>
+    <div class="tl-step active"><div class="tl-n">F07</div><div class="tl-name">SEO Técnico ◀</div><div class="tl-dot"></div></div>
+    <div class="tl-step upcoming"><div class="tl-n">F08</div><div class="tl-name">Analytics</div><div class="tl-dot"></div></div>
+    <div class="tl-step upcoming"><div class="tl-n">F09</div><div class="tl-name">Deploy</div><div class="tl-dot"></div></div>
+    <div class="tl-step upcoming"><div class="tl-n">F10</div><div class="tl-name">Optimización</div><div class="tl-dot"></div></div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══ 01 TITLE TAG + META ══ -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">01 — Title tag y meta description</div>
+    <div class="si-title">EL SNIPPET<br>EN GOOGLE</div>
+  </div>
+  <div class="si-desc">El title y la meta description son lo primero que ve el usuario antes de entrar. Un buen snippet puede aumentar el CTR 2–3× sin cambiar la posición.</div>
+</div>
+
+<!-- SERP Preview -->
+<div class="title-preview reveal">
+  <div class="tp-label">Vista previa SERP — Google Search</div>
+  <div class="tp-serp">
+    <div class="tp-url">📍 tuconsultorio.pe › servicios</div>
+    <div class="tp-title">Dentista en Pucallpa — Sin Dolor · Precio Fijo | Consultorio Dental Nombre</div>
+    <div class="tp-desc">Consultorio dental en Pucallpa con +500 pacientes satisfechos. Limpieza, ortodoncia, blanqueamiento e implantes. Agenda tu cita por WhatsApp — respuesta en menos de 1 hora.</div>
+  </div>
+  <div class="tp-chars">
+    <div class="tpc ok">✓ Title: 58 chars (máx 60)</div>
+    <div class="tpc ok">✓ Meta: 153 chars (máx 155)</div>
+    <div class="tpc ok">✓ Keyword al inicio del title</div>
+    <div class="tpc ok">✓ CTA en meta description</div>
+  </div>
+</div>
+
+<div class="el-grid reveal">
+  <div class="el-card">
+    <div class="el-num">01</div>
+    <div class="el-tag">Elemento SEO 01</div>
+    <div class="el-title">TITLE TAG</div>
+    <div class="el-desc">El elemento más importante del SEO on-page. Google lo usa como principal señal de relevancia.</div>
+    <div class="el-rules">
+      <div class="el-rule"><div class="el-rule-dot"></div>Máximo <strong>60 caracteres</strong> — lo que cabe en la SERP</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Keyword principal al <strong>inicio</strong> — mayor peso en Google</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Marca al <strong>final</strong> separada con guion o barra</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Único en cada página — nunca duplicado</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Ejemplo: <code>Dentista en Pucallpa — Sin Dolor | Nombre</code></div>
+    </div>
+  </div>
+  <div class="el-card">
+    <div class="el-num">02</div>
+    <div class="el-tag">Elemento SEO 02</div>
+    <div class="el-title">META DESCRIPTION</div>
+    <div class="el-desc">No afecta el ranking directamente, pero aumenta el CTR. Es el copy de venta del snippet.</div>
+    <div class="el-rules">
+      <div class="el-rule"><div class="el-rule-dot"></div>Máximo <strong>155 caracteres</strong> — se corta en móvil a 120</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Incluir la <strong>keyword</strong> — Google la pone en negrita</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Terminar con un <strong>CTA</strong>: "Agenda hoy" · "Llama ahora"</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Mencionar <strong>diferenciador</strong>: precio fijo, sin dolor</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Responder: ¿por qué hacer clic en <em>este</em> resultado?</div>
+    </div>
+  </div>
+  <div class="el-card">
+    <div class="el-num">03</div>
+    <div class="el-tag">Elemento SEO 03</div>
+    <div class="el-title">URL SLUG</div>
+    <div class="el-desc">La URL aparece en el snippet y es una señal de relevancia menor pero real para Google.</div>
+    <div class="el-rules">
+      <div class="el-rule"><div class="el-rule-dot"></div><strong>Corta y descriptiva</strong>: <code>/dentista-pucallpa</code></div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Solo letras minúsculas y guiones — sin underscores</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Incluir keyword principal si es posible</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Sin parámetros: nada de <code>?id=123&amp;ref=ads</code></div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Nunca cambiar una URL ya indexada sin 301</div>
+    </div>
+  </div>
+  <div class="el-card">
+    <div class="el-num">04</div>
+    <div class="el-tag">Elemento SEO 04</div>
+    <div class="el-title">ESTRUCTURA H1–H3</div>
+    <div class="el-desc">Los headings ayudan a Google a entender la jerarquía de la página y qué keywords son importantes.</div>
+    <div class="el-rules">
+      <div class="el-rule"><div class="el-rule-dot"></div><strong>H1 único</strong> por página — incluye keyword principal</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>H2 por cada sección: Servicios · Precios · Testimonios</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>H3 para subsecciones dentro de H2</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>No saltar niveles: nunca H1 → H3 sin H2</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>H1 diferente del title tag — cubre keywords long tail</div>
+    </div>
+  </div>
+  <div class="el-card">
+    <div class="el-num">05</div>
+    <div class="el-tag">Elemento SEO 05</div>
+    <div class="el-title">ALT TEXT IMÁGENES</div>
+    <div class="el-desc">El alt text permite a Google entender las imágenes. También es tráfico desde Google Images.</div>
+    <div class="el-rules">
+      <div class="el-rule"><div class="el-rule-dot"></div>Describir la imagen <strong>de forma natural</strong> con keyword</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Ejemplo: <code>consultorio-dental-pucallpa-sin-dolor.webp</code></div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Max 125 caracteres — lo que lee el lector de pantalla</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>No repetir "imagen de" — ya sabe que es imagen</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Nombre de archivo también con keyword (guiones)</div>
+    </div>
+  </div>
+  <div class="el-card">
+    <div class="el-num">06</div>
+    <div class="el-tag">Elemento SEO 06</div>
+    <div class="el-title">CANONICAL TAG</div>
+    <div class="el-desc">Evita el contenido duplicado cuando hay múltiples URLs que muestran el mismo contenido.</div>
+    <div class="el-rules">
+      <div class="el-rule"><div class="el-rule-dot"></div>Siempre en el <code>&lt;head&gt;</code>: <code>&lt;link rel="canonical" href="..."&gt;</code></div>
+      <div class="el-rule"><div class="el-rule-dot"></div>URL absoluta con HTTPS y sin slash final</div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Next.js: en <code>metadata.alternates.canonical</code></div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Evita penalización por <code>http</code> vs <code>https</code> vs <code>www</code></div>
+      <div class="el-rule"><div class="el-rule-dot"></div>Crítico si el cliente tiene landing en varios dominios</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 02 SCHEMA JSON-LD ══ -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">02 — Schema markup JSON-LD</div>
+    <div class="si-title">RICH SNIPPETS<br>EN GOOGLE</div>
+  </div>
+  <div class="si-desc">El Schema markup genera rich snippets: estrellas, preguntas expandibles, horarios directamente en los resultados de Google. Aumenta el CTR hasta un 30%.</div>
+</div>
+
+<div class="schema-grid reveal">
+  <div class="schema-card">
+    <div class="sc-hd">
+      <div class="sc-name" style="color:#F97316;">LocalBusiness / Dentist</div>
+      <div class="sc-badge" style="background:rgba(249,115,22,.1);color:#F97316;">Obligatorio</div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">Aparece en Google Maps y búsquedas locales. Muestra dirección, teléfono y horario directamente en el snippet.</div>
+      <div class="sc-props">
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#F97316;margin-top:5px;flex-shrink:0;"></div><code>@type: "Dentist"</code> — más específico que LocalBusiness</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#F97316;margin-top:5px;flex-shrink:0;"></div><code>name</code>, <code>telephone</code>, <code>address</code> completo</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#F97316;margin-top:5px;flex-shrink:0;"></div><code>openingHours</code>: <code>["Mo-Fr 09:00-19:00"]</code></div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#F97316;margin-top:5px;flex-shrink:0;"></div><code>geo</code> con latitud y longitud para Maps</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#F97316;margin-top:5px;flex-shrink:0;"></div><code>priceRange</code>: <code>"S/50 – S/1500"</code></div>
+      </div>
+    </div>
+  </div>
+  <div class="schema-card">
+    <div class="sc-hd">
+      <div class="sc-name" style="color:#F59E0B;">AggregateRating</div>
+      <div class="sc-badge" style="background:rgba(245,158,11,.1);color:#F59E0B;">+30% CTR</div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">Muestra las estrellas ⭐ directamente en Google. Es lo que más aumenta el CTR — la gente confía más en resultados con estrellas.</div>
+      <div class="sc-props">
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#F59E0B;margin-top:5px;flex-shrink:0;"></div><code>@type: "AggregateRating"</code> dentro de Dentist</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#F59E0B;margin-top:5px;flex-shrink:0;"></div><code>ratingValue</code>: <code>"4.9"</code> (actualizar con reseñas Google reales)</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#F59E0B;margin-top:5px;flex-shrink:0;"></div><code>reviewCount</code>: <code>"127"</code> — número real de reseñas</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#F59E0B;margin-top:5px;flex-shrink:0;"></div>Basarse en reseñas verificadas — Google penaliza valores falsos</div>
+      </div>
+    </div>
+  </div>
+  <div class="schema-card">
+    <div class="sc-hd">
+      <div class="sc-name" style="color:#C4B5FD;">FAQPage</div>
+      <div class="sc-badge" style="background:rgba(196,181,253,.1);color:#C4B5FD;">Rich Result</div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">Las preguntas del FAQ aparecen expandibles en Google, ocupando el doble de espacio en la SERP. Más visibilidad sin más posiciones.</div>
+      <div class="sc-props">
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#C4B5FD;margin-top:5px;flex-shrink:0;"></div>Cada item: <code>Question</code> + <code>Answer</code> en <code>mainEntity</code></div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#C4B5FD;margin-top:5px;flex-shrink:0;"></div>Mínimo 3 preguntas — recomendado 5–8</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#C4B5FD;margin-top:5px;flex-shrink:0;"></div>El texto debe coincidir con lo visible en la página</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#C4B5FD;margin-top:5px;flex-shrink:0;"></div>Validar en <code>search.google.com/test/rich-results</code></div>
+      </div>
+    </div>
+  </div>
+  <div class="schema-card">
+    <div class="sc-hd">
+      <div class="sc-name" style="color:#86EFAC;">MedicalService</div>
+      <div class="sc-badge" style="background:rgba(134,239,172,.1);color:#86EFAC;">Opcional</div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">Schema específico para servicios médicos. Útil para cada servicio dental (limpieza, ortodoncia, blanqueamiento).</div>
+      <div class="sc-props">
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#86EFAC;margin-top:5px;flex-shrink:0;"></div><code>@type: "MedicalProcedure"</code> por cada servicio</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#86EFAC;margin-top:5px;flex-shrink:0;"></div><code>name</code>: "Blanqueamiento Dental Pucallpa"</div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#86EFAC;margin-top:5px;flex-shrink:0;"></div><code>description</code>, <code>cost</code>, <code>procedureType</code></div>
+        <div class="sc-prop"><div style="width:4px;height:4px;border-radius:50%;background:#86EFAC;margin-top:5px;flex-shrink:0;"></div>Aumenta relevancia para búsquedas de servicio específico</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Schema Code -->
+<div class="code-file reveal">
+  <div class="code-bar">
+    <div class="cb-dots"><div class="cb-dot" style="background:#FF5F57"></div><div class="cb-dot" style="background:#FFBD2E"></div><div class="cb-dot" style="background:#28C840"></div></div>
+    <div class="cb-name">lib/schema.ts — Schema completo: Dentist + AggregateRating + FAQPage</div>
+    <div class="cb-lang">TypeScript</div>
+  </div>
+  <div class="code-body"><span class="cm">// lib/schema.ts — insertar en app/layout.tsx</span>
+<span class="ck">export const</span> fullSchema = {
+  <span class="cs">"@context"</span>: <span class="cs">"https://schema.org"</span>,
+  <span class="cs">"@type"</span>: <span class="cs">"Dentist"</span>,
+  <span class="cs">"name"</span>:        <span class="cs">"Consultorio Dental [Nombre] Pucallpa"</span>,
+  <span class="cs">"url"</span>:         <span class="cs">"https://tuconsultorio.pe"</span>,
+  <span class="cs">"telephone"</span>:   <span class="cs">"+51 XXX XXX XXX"</span>,
+  <span class="cs">"image"</span>:        <span class="cs">"https://tuconsultorio.pe/og-image.jpg"</span>,
+  <span class="cs">"priceRange"</span>:  <span class="cs">"S/50 – S/1500"</span>,
+  <span class="cs">"address"</span>: {
+    <span class="cs">"@type"</span>:           <span class="cs">"PostalAddress"</span>,
+    <span class="cs">"streetAddress"</span>:   <span class="cs">"Jr. Callao 123"</span>,
+    <span class="cs">"addressLocality"</span>: <span class="cs">"Pucallpa"</span>,
+    <span class="cs">"addressRegion"</span>:   <span class="cs">"Ucayali"</span>,
+    <span class="cs">"postalCode"</span>:      <span class="cs">"25001"</span>,
+    <span class="cs">"addressCountry"</span>:  <span class="cs">"PE"</span>
+  },
+  <span class="cs">"geo"</span>: {
+    <span class="cs">"@type"</span>:     <span class="cs">"GeoCoordinates"</span>,
+    <span class="cs">"latitude"</span>:  <span class="cs">"-8.3791"</span>, <span class="cm">// coordenadas reales de Pucallpa</span>
+    <span class="cs">"longitude"</span>: <span class="cs">"-74.5539"</span>
+  },
+  <span class="cs">"openingHours"</span>: [<span class="cs">"Mo-Fr 09:00-19:00"</span>, <span class="cs">"Sa 09:00-14:00"</span>],
+  <span class="cs">"aggregateRating"</span>: {
+    <span class="cs">"@type"</span>:       <span class="cs">"AggregateRating"</span>,
+    <span class="cs">"ratingValue"</span>: <span class="cs">"4.9"</span>,
+    <span class="cs">"reviewCount"</span>: <span class="cs">"127"</span>, <span class="cm">// actualizar con Google Business</span>
+    <span class="cs">"bestRating"</span>:  <span class="cs">"5"</span>
+  }
+}
+
+<span class="ck">export const</span> faqSchema = {
+  <span class="cs">"@context"</span>: <span class="cs">"https://schema.org"</span>,
+  <span class="cs">"@type"</span>: <span class="cs">"FAQPage"</span>,
+  <span class="cs">"mainEntity"</span>: [
+    { <span class="cs">"@type"</span>: <span class="cs">"Question"</span>,
+      <span class="cs">"name"</span>: <span class="cs">"¿Cuánto cuesta una limpieza dental en Pucallpa?"</span>,
+      <span class="cs">"acceptedAnswer"</span>: { <span class="cs">"@type"</span>: <span class="cs">"Answer"</span>,
+        <span class="cs">"text"</span>: <span class="cs">"Una limpieza dental profesional en nuestro consultorio cuesta desde S/80. Incluye eliminación de sarro, pulido y flúor."</span>
+      }
+    },
+    { <span class="cs">"@type"</span>: <span class="cs">"Question"</span>,
+      <span class="cs">"name"</span>: <span class="cs">"¿El tratamiento dental duele?"</span>,
+      <span class="cs">"acceptedAnswer"</span>: { <span class="cs">"@type"</span>: <span class="cs">"Answer"</span>,
+        <span class="cs">"text"</span>: <span class="cs">"Usamos anestesia local de última generación. La mayoría de pacientes no siente dolor. Garantizamos un tratamiento cómodo."</span>
+      }
+    }
+    <span class="cm">// ... 6 preguntas más del análisis de Fase 02</span>
+  ]
+}
+<span class="cm">// En layout.tsx insertar ambos scripts JSON-LD separados</span></div>
+</div>
+
+<!-- ══ 03 OPEN GRAPH ══ -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">03 — Open Graph + Twitter Cards</div>
+    <div class="si-title">REDES SOCIALES<br>Y WHATSAPP</div>
+  </div>
+  <div class="si-desc">Open Graph controla cómo se ve el enlace cuando alguien lo comparte en WhatsApp, Facebook o Twitter. Una imagen de 1200×630px puede duplicar los clics de links compartidos.</div>
+</div>
+
+<div class="code-file reveal">
+  <div class="code-bar">
+    <div class="cb-dots"><div class="cb-dot" style="background:#FF5F57"></div><div class="cb-dot" style="background:#FFBD2E"></div><div class="cb-dot" style="background:#28C840"></div></div>
+    <div class="cb-name">app/layout.tsx — metadata completo: OG + Twitter Cards + canonical</div>
+    <div class="cb-lang">TSX</div>
+  </div>
+  <div class="code-body"><span class="ck">import</span> <span class="ck">type</span> { <span class="cv">Metadata</span> } <span class="ck">from</span> <span class="cs">'next'</span>
+
+<span class="ck">export const</span> metadata: <span class="cv">Metadata</span> = {
+  <span class="cm">// ── TITLE TAG ──</span>
+  title: {
+    default:  <span class="cs">'Dentista en Pucallpa — Sin Dolor · Precio Fijo | Consultorio Dental'</span>,
+    template: <span class="cs">'%s | Consultorio Dental Pucallpa'</span>
+  },
+  <span class="cm">// ── META DESCRIPTION ──</span>
+  description: <span class="cs">'Consultorio dental en Pucallpa con +500 pacientes. Limpieza, ortodoncia, blanqueamiento. Agenda por WhatsApp — respuesta en menos de 1 hora.'</span>,
+  keywords: [<span class="cs">'dentista pucallpa'</span>, <span class="cs">'consultorio dental pucallpa'</span>, <span class="cs">'ortodoncia pucallpa'</span>],
+  <span class="cm">// ── CANONICAL ──</span>
+  alternates: { canonical: <span class="cs">'https://tuconsultorio.pe'</span> },
+  robots: { index: <span class="cn">true</span>, follow: <span class="cn">true</span> },
+  <span class="cm">// ── OPEN GRAPH (WhatsApp, Facebook, LinkedIn) ──</span>
+  openGraph: {
+    type:        <span class="cs">'website'</span>,
+    locale:      <span class="cs">'es_PE'</span>,
+    url:         <span class="cs">'https://tuconsultorio.pe'</span>,
+    siteName:    <span class="cs">'Consultorio Dental Pucallpa'</span>,
+    title:       <span class="cs">'Dentista en Pucallpa — Sin Dolor · Precio Fijo'</span>,
+    description: <span class="cs">'Agenda tu cita hoy — respuesta en menos de 1 hora por WhatsApp'</span>,
+    images: [{
+      url:    <span class="cs">'https://tuconsultorio.pe/og-image.jpg'</span>, <span class="cm">// 1200×630px</span>
+      width:  <span class="cn">1200</span>,
+      height: <span class="cn">630</span>,
+      alt:    <span class="cs">'Consultorio Dental Pucallpa — Sonrisa perfecta sin dolor'</span>
+    }]
+  },
+  <span class="cm">// ── TWITTER CARDS ──</span>
+  twitter: {
+    card:        <span class="cs">'summary_large_image'</span>,
+    title:       <span class="cs">'Dentista en Pucallpa — Sin Dolor · Precio Fijo'</span>,
+    description: <span class="cs">'Agenda tu cita hoy — respuesta en menos de 1 hora'</span>,
+    images:      [<span class="cs">'https://tuconsultorio.pe/og-image.jpg'</span>]
+  }
+}</div>
+</div>
+
+<!-- ══ 04 PASOS ══ -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">04 — Proceso paso a paso</div>
+    <div class="si-title">LOS 5 PASOS<br>SEO TÉCNICO</div>
+  </div>
+  <div class="si-desc">Orden exacto de implementación. Cada paso toma entre 30 minutos y 2 horas. Total: 2–3 días con testing incluido.</div>
+</div>
+
+<div class="steps">
+
+<div class="step reveal">
+  <div class="step-nc"><div class="step-bub" style="background:rgba(249,115,22,.15);color:#F97316;">01</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Día 1 · 2 horas</div>
+    <div class="step-title">METADATA: TITLE, META Y CANONICAL</div>
+    <div class="step-desc">Configurar el objeto <code style="font-size:.72rem;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;">metadata</code> de Next.js con title, description, canonical y robots.</div>
+    <div class="step-detail">
+      · Exportar <code>metadata</code> en <code>app/layout.tsx</code> (no en <code>page.tsx</code> — aplica a todo el sitio)<br>
+      · Title: keyword principal + diferenciador + marca — máx 60 chars<br>
+      · Description: beneficio + social proof + CTA — máx 155 chars<br>
+      · Verificar con: <code>metatags.io</code> o extensión "SEO Meta in 1 Click"<br>
+      · Canonical con HTTPS sin slash final: <code>https://tuconsultorio.pe</code>
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(249,115,22,.12);color:#F97316;">Día 1</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">30 min</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-nc"><div class="step-bub" style="background:rgba(245,158,11,.15);color:#F59E0B;">02</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Día 1 · 3 horas</div>
+    <div class="step-title">SCHEMA JSON-LD COMPLETO</div>
+    <div class="step-desc">Insertar los tres schemas: Dentist + AggregateRating + FAQPage. Cada uno en un <code style="font-size:.72rem;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;">&lt;script&gt;</code> separado.</div>
+    <div class="step-detail">
+      · Crear <code>lib/schema.ts</code> con los objetos exportados<br>
+      · En <code>layout.tsx</code>: <code>&lt;script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}/&gt;</code><br>
+      · Dentist: name, address completo, telephone, openingHours, geo, priceRange<br>
+      · AggregateRating: copiar número real de reseñas de Google Business<br>
+      · FAQPage: 8 preguntas del análisis de intención de Fase 02<br>
+      · Validar en: <code>search.google.com/test/rich-results</code> — target: 0 errores
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(245,158,11,.12);color:#F59E0B;">Día 1</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">2 horas</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-nc"><div class="step-bub" style="background:rgba(196,181,253,.15);color:#C4B5FD;">03</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Día 1 · 1 hora</div>
+    <div class="step-title">OPEN GRAPH + TWITTER CARDS</div>
+    <div class="step-desc">Configurar las etiquetas OG para que cuando alguien comparta el link en WhatsApp o Facebook se vea atractivo.</div>
+    <div class="step-detail">
+      · Crear <code>og-image.jpg</code> en <code>/public</code> — dimensiones: 1200×630px exactos<br>
+      · Contenido de la OG image: logo + headline + foto consultorio + colores del branding<br>
+      · Usar Figma o Canva para crear la imagen en 5 minutos<br>
+      · Probar en: <code>og.rodz.dev</code> — previsualiza cómo se ve en WhatsApp, Twitter y LinkedIn<br>
+      · <code>locale: 'es_PE'</code> — señal de relevancia geográfica para Facebook
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(196,181,253,.12);color:#C4B5FD;">Día 1</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">1 hora</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-nc"><div class="step-bub" style="background:rgba(52,211,153,.15);color:#34D399;">04</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Día 2 · 1 hora</div>
+    <div class="step-title">SITEMAP.XML + ROBOTS.TXT</div>
+    <div class="step-desc">El sitemap le dice a Google qué páginas indexar. El robots.txt controla qué no debe indexar. next-sitemap genera ambos automáticamente.</div>
+    <div class="step-detail">
+      <code>npm install next-sitemap</code><br><br>
+      · Crear <code>next-sitemap.config.js</code> en la raíz del proyecto:<br>
+      <code>module.exports = { siteUrl: 'https://tuconsultorio.pe', generateRobotsTxt: true }</code><br><br>
+      · En <code>package.json scripts</code>: <code>"postbuild": "next-sitemap"</code><br>
+      · Se generan automáticamente en cada build: <code>sitemap.xml</code> + <code>robots.txt</code><br>
+      · Subir sitemap a Google Search Console: Settings → Sitemaps → Enviar URL
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(52,211,153,.12);color:#34D399;">Día 2</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">1 hora</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-nc"><div class="step-bub" style="background:rgba(249,115,22,.15);color:#F97316;">05</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Día 2–3 · 2 horas</div>
+    <div class="step-title">CDN CLOUDFLARE + CABECERAS HTTP</div>
+    <div class="step-desc">Cloudflare delante de Vercel reduce el TTFB a &lt;200ms, añade caché de assets y protege de DDoS. Gratis en el plan Free.</div>
+    <div class="step-detail">
+      · Añadir dominio a Cloudflare → cambiar nameservers del registrador (1–48h propagación)<br>
+      · Regla de caché: assets estáticos (imágenes, fuentes, CSS, JS) → Cache Everything<br>
+      · SSL/TLS: modo "Full (strict)" — cifrado end-to-end Cloudflare ↔ Vercel<br>
+      · <strong>Security headers en next.config.ts:</strong><br>
+      <code>headers: X-Content-Type-Options, X-Frame-Options: DENY, Referrer-Policy</code><br>
+      · Verificar headers en: <code>securityheaders.com</code> — target: grado A o mejor
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(249,115,22,.12);color:#F97316;">Días 2–3</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">Setup</span>
+  </div>
+</div>
+
+</div>
+
+<!-- ══ 05 IMPACTO ══ -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">05 — Impacto en resultados</div>
+    <div class="si-title">QUÉ MUEVE<br>LA AGUJA</div>
+  </div>
+  <div class="si-desc">No todos los elementos SEO tienen el mismo impacto. Priorizar por retorno real.</div>
+</div>
+
+<div class="reveal">
+  <table class="impact-table">
+    <thead><tr><th>Elemento</th><th>Impacto en ranking</th><th>Impacto en CTR</th><th>Tiempo</th><th>Prioridad</th></tr></thead>
+    <tbody>
+      <tr><td>Title tag optimizado</td><td class="it-hi">Alto</td><td class="it-hi">Alto</td><td>30 min</td><td class="it-hi">🔴 Crítico</td></tr>
+      <tr><td>Schema Dentist + Rating</td><td class="it-med">Medio</td><td class="it-hi">+30% CTR</td><td>2 horas</td><td class="it-hi">🔴 Crítico</td></tr>
+      <tr><td>Meta description persuasiva</td><td class="it-low">Ninguno</td><td class="it-hi">Alto</td><td>20 min</td><td class="it-hi">🔴 Crítico</td></tr>
+      <tr><td>Schema FAQPage</td><td class="it-med">Medio</td><td class="it-hi">Alto</td><td>1 hora</td><td class="it-med">🟡 Alta</td></tr>
+      <tr><td>Estructura H1→H3 correcta</td><td class="it-hi">Alto</td><td class="it-low">Ninguno</td><td>30 min</td><td class="it-med">🟡 Alta</td></tr>
+      <tr><td>Open Graph 1200×630px</td><td class="it-low">Ninguno</td><td class="it-med">+links sociales</td><td>1 hora</td><td class="it-med">🟡 Alta</td></tr>
+      <tr><td>Sitemap + robots.txt</td><td class="it-med">Medio</td><td class="it-low">Ninguno</td><td>30 min</td><td class="it-med">🟡 Alta</td></tr>
+      <tr><td>Cloudflare CDN</td><td class="it-med">TTFB +ranking</td><td class="it-low">Ninguno</td><td>1 día</td><td class="it-low">⚪ Media</td></tr>
+      <tr><td>Alt text imágenes</td><td class="it-med">Bajo-Medio</td><td class="it-low">Google Images</td><td>30 min</td><td class="it-low">⚪ Media</td></tr>
+      <tr><td>Canonical tag</td><td class="it-med">Previene dup.</td><td class="it-low">Ninguno</td><td>10 min</td><td class="it-low">⚪ Media</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="reveal">
+  <div class="tip tip-orange"><div class="tip-icon">🎯</div><div class="tip-body"><strong>Regla 80/20 del SEO</strong>Title tag + Schema AggregateRating + FAQPage generan el 80% del impacto con el 20% del esfuerzo. Si el tiempo es limitado, hacer estos 3 primero y el resto después del deploy.</div></div>
+  <div class="tip tip-yellow"><div class="tip-icon">⚠️</div><div class="tip-body"><strong>AggregateRating falso = penalización de Google</strong>Nunca inventar el número de reseñas o el puntaje. Google verifica que existan reseñas reales en Google Business. Penalización manual: la página desaparece de resultados.</div></div>
+  <div class="tip tip-green"><div class="tip-icon">✅</div><div class="tip-body"><strong>next-seo para configuración avanzada</strong>Para sitios con múltiples páginas, usar el paquete <code style="font-family:var(--font-m);font-size:.72rem;">next-seo</code> en lugar del metadata nativo. Permite heredar metadata y sobreescribirla por página con más control.</div></div>
+</div>
+
+<!-- ══ CHECKLIST ══ -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">06 — Cierre de fase</div>
+    <div class="si-title">CHECKLIST<br>DE CIERRE</div>
+  </div>
+  <div class="si-desc">No avanzar a Fase 08 (Analytics) hasta completar todos los items.</div>
+</div>
+
+<div class="ckl reveal">
+  <div class="ckl-hd">
+    <div class="ckl-title">CHECKLIST — FASE 07 COMPLETADA CUANDO...</div>
+    <div class="ckl-prog">12 items para avanzar a Fase 08</div>
+  </div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Title tag con keyword al inicio — máx 60 chars</div><div class="ckl-sub">Verificado en metatags.io o extensión SEO</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Meta description con CTA — máx 155 chars</div><div class="ckl-sub">Incluye keyword + diferenciador + llamada a la acción</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">H1 único con keyword principal</div><div class="ckl-sub">Diferente del title tag — cubre keywords long tail</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Schema Dentist + AggregateRating insertado</div><div class="ckl-sub">Con datos reales de Google Business (reseñas verificadas)</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Schema FAQPage con 8 preguntas de Fase 02</div><div class="ckl-sub">Texto coincide con lo visible en la página</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Rich Results Test: 0 errores, 0 warnings</div><div class="ckl-sub">search.google.com/test/rich-results con URL de Vercel</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Open Graph con imagen 1200×630px creada</div><div class="ckl-sub">Probado en og.rodz.dev — se ve bien en WhatsApp</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Alt text en todas las imágenes con keyword</div><div class="ckl-sub">Archivos nombrados: dentista-pucallpa-xxx.webp</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">sitemap.xml generado con next-sitemap</div><div class="ckl-sub">Accesible en /sitemap.xml después del build</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">robots.txt generado y sin bloqueos incorrectos</div><div class="ckl-sub">Verificar que Googlebot puede indexar la landing</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Sitemap enviado en Google Search Console</div><div class="ckl-sub">Settings → Sitemaps → URL del sitemap enviada</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Cloudflare configurado con SSL Full (strict)</div><div class="ckl-sub">securityheaders.com con grado A o mejor</div></div></div>
+  </div>
+</div>
+
+<!-- DELIVERABLE -->
+<div class="del reveal">
+  <div>
+    <div class="del-lbl">Entregables de la Fase 07</div>
+    <div class="del-title">¿QUÉ RECIBES<br>AL TERMINAR?</div>
+    <div class="del-items">
+      <div class="di">Title tag y meta description optimizados con keyword de Fase 02</div>
+      <div class="di">Schema JSON-LD completo: Dentist + AggregateRating + FAQPage validado</div>
+      <div class="di">Rich Results Test pasado sin errores — estrellas listas en Google</div>
+      <div class="di">Open Graph image 1200×630px — links se ven profesionales en WhatsApp</div>
+      <div class="di">sitemap.xml + robots.txt auto-generados con next-sitemap</div>
+      <div class="di">Sitemap enviado en Google Search Console — indexación activa</div>
+      <div class="di">Cloudflare CDN activo — TTFB &lt;200ms · SSL Full Strict</div>
+      <div class="di">Checklist de Fase 08 desbloqueado — Analytics y Tracking</div>
+    </div>
+  </div>
+  <div class="del-right">
+    <div class="dcard"><div class="dcard-lbl">Duración total</div><div class="dcard-val">2–3 días hábiles</div></div>
+    <div class="dcard"><div class="dcard-lbl">Herramientas</div><div class="dcard-val">next-seo · Cloudflare</div></div>
+    <div class="dcard"><div class="dcard-lbl">CTR esperado</div><div class="dcard-val">+30% con schema</div></div>
+    <div class="dcard" style="border-color:rgba(249,115,22,.25);background:rgba(249,115,22,.06);">
+      <div class="dcard-lbl">Siguiente fase</div>
+      <div class="dcard-val" style="color:#F97316;">Fase 08 → Analytics</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<footer class="footer">
+  <div class="footer-l">FASE 07 / 10 · SEO ON-PAGE TÉCNICO · NEXT-SEO + CLOUDFLARE + SCHEMA.ORG · PUCALLPA 2026</div>
+  <div class="footer-nav">
+    <a href="fase-06-desarrollo-frontend.html">← F06</a>
+    <a href="index.html">Índice</a>
+    <a href="fase-07-seo-tecnico.html" class="cur-page">F07</a>
+    <a href="fase-08-analytics-tracking.html">F08 →</a>
+  </div>
+  <div class="footer-r">SIGUIENTE → FASE 08: ANALYTICS Y TRACKING ›</div>
+</footer>
+
+<script>
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();
+window.addEventListener('resize',rsz);
+const C=['#F97316','#F59E0B','#FBBF24','#10B981','#3B82F6'];
+const pts=Array.from({length:65},()=>({
+  x:Math.random()*cv.width,y:Math.random()*cv.height,
+  vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,
+  r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],
+  a:Math.random()*.35+.07
+}));
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;
+    if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();
+  });
+  cx.globalAlpha=1;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);
+    cx.strokeStyle=`rgba(249,115,22,${.018*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*50);});
+},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.step').forEach((s,i)=>{
+  s.style.opacity='0';s.style.transform='translateX(-10px)';
+  s.style.transition=`opacity .4s ease ${i*.08}s,transform .4s ease ${i*.08}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){s.style.opacity='1';s.style.transform='translateX(0)';}},{threshold:.08});
+  o.observe(s);
+});
+document.querySelectorAll('.el-card,.schema-card').forEach((c,i)=>{
+  c.style.opacity='0';c.style.transform='translateY(10px)';
+  c.style.transition=`opacity .35s ease ${i*.06}s,transform .35s ease ${i*.06}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){c.style.opacity='1';c.style.transform='translateY(0)';}},{threshold:.08});
+  o.observe(c);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1012 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 06 — Desarrollo Frontend · Landing Pages Pro 2026</title>
+<meta name="description" content="Desarrollo Frontend con Next.js 15, Tailwind v4, GSAP, Cursor AI y Vercel. Guía completa paso a paso.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{
+  --bg:#04050A; --bg2:#080B12; --surface:#0D1017; --surface2:#121720;
+  --border:rgba(255,255,255,.055); --border-hi:rgba(255,255,255,.13);
+  --text:#EEF0F8; --text2:#8B93A8; --text3:#3E4558;
+  --a:#3B82F6; --ag:rgba(59,130,246,.12);
+  --c1:#00C2FF;--c2:#7C3AED;--c3:#F59E0B;--c4:#10B981;--c5:#F43F5E;
+  --c6:#3B82F6;--c7:#F97316;--c8:#A855F7;--c9:#22D3EE;--c10:#34D399;
+  --font-d:'Bebas Neue',sans-serif;
+  --font-b:'Manrope',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;transition:width .15s,height .15s,background .2s;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(59,130,246,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+
+/* CANVAS */
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;}
+
+/* GRAIN + SCANLINES */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.02) 2px,rgba(0,0,0,.02) 4px);pointer-events:none;z-index:1;}
+
+/* HEADER */
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(110px);}
+.ph-g1{width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,.1),transparent 70%);top:-200px;right:-100px;}
+.ph-g2{width:400px;height:400px;background:radial-gradient(circle,rgba(0,194,255,.06),transparent 70%);bottom:-100px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.025) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.22);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+.ph-title{font-family:var(--font-d);font-size:clamp(4rem,10vw,9rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#3B82F6 0%,#00C2FF 50%,#7C3AED 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:32px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+
+/* stack pills */
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+
+/* metrics bar */
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+
+/* MINI TIMELINE */
+.tl-wrap{position:relative;z-index:10;border-bottom:1px solid var(--border);padding:0 64px;overflow:hidden;}
+.tl{display:flex;gap:0;}
+.tl-step{flex:1;padding:16px 14px;border-right:1px solid var(--border);position:relative;transition:background .2s;}
+.tl-step:last-child{border-right:none;}
+.tl-step.done{background:rgba(16,185,129,.04);}
+.tl-step.active{background:rgba(59,130,246,.06);}
+.tl-step.upcoming{opacity:.35;}
+.tl-n{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.tl-name{font-weight:700;font-size:.72rem;color:var(--text2);line-height:1.3;}
+.tl-step.active .tl-name{color:var(--a);}
+.tl-dot{position:absolute;bottom:-5px;left:14px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--border);}
+.tl-step.active .tl-dot{background:var(--a);border-color:var(--a);box-shadow:0 0 8px rgba(59,130,246,.5);}
+.tl-step.done .tl-dot{background:#10B981;border-color:#10B981;}
+
+/* MAIN */
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+
+/* SECTION INTRO */
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,4.2rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:400px;line-height:1.75;font-weight:300;text-align:right;}
+
+/* STACK OVERVIEW */
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:36px;}
+.sg-col{background:var(--surface);padding:28px 24px;transition:background .25s;}
+.sg-col:hover{background:var(--surface2);}
+.sg-tag{font-family:var(--font-m);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.sg-dot{width:6px;height:6px;border-radius:50%;}
+.sg-name{font-family:var(--font-d);font-size:1.5rem;letter-spacing:.04em;line-height:1;margin-bottom:8px;}
+.sg-desc{font-size:.75rem;color:var(--text2);line-height:1.65;margin-bottom:14px;}
+.sg-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.sg-chip{font-family:var(--font-m);font-size:.54rem;padding:2px 9px;border-radius:4px;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text2);}
+
+/* COMPARE TABLE */
+.ctable{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:36px;}
+.ctable th{padding:11px 18px;font-family:var(--font-m);font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);text-align:left;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);}
+.ctable td{padding:11px 18px;font-size:.78rem;border-bottom:1px solid rgba(255,255,255,.025);vertical-align:middle;}
+.ctable tr:last-child td{border-bottom:none;}
+.ctable tr:hover td{background:rgba(255,255,255,.012);}
+.ctable td:first-child{font-weight:600;}
+.ct-g{color:#10B981;font-weight:700;} .ct-b{color:#F43F5E;} .ct-m{color:#F59E0B;}
+
+/* FILE TREE */
+.ftree{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;}
+.ftree-bar{background:rgba(255,255,255,.03);padding:10px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.ftree-dots{display:flex;gap:5px;}
+.ftree-dot{width:10px;height:10px;border-radius:50%;}
+.ftree-label{font-family:var(--font-m);font-size:.6rem;color:var(--text3);letter-spacing:.06em;flex:1;}
+.ftree-body{padding:20px 24px;font-family:var(--font-m);font-size:.73rem;line-height:1.9;color:var(--text2);}
+.ft-f{color:#FDE68A;}.ft-fi{color:#86EFAC;}.ft-c{color:var(--a);}.ft-cm{color:var(--text3);font-style:italic;}
+.i1{padding-left:20px;}.i2{padding-left:40px;}.i3{padding-left:60px;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:10px;margin-bottom:36px;}
+.step{display:grid;grid-template-columns:52px 1fr 130px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden;transition:border-color .25s,background .25s;}
+.step:hover{border-color:rgba(59,130,246,.2);background:var(--surface2);}
+.step-num-col{display:flex;align-items:flex-start;justify-content:center;padding-top:20px;background:rgba(255,255,255,.015);border-right:1px solid var(--border);}
+.step-bubble{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-size:.62rem;font-weight:700;flex-shrink:0;}
+.step-body{padding:20px 24px;}
+.step-lbl{font-family:var(--font-m);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px;}
+.step-title{font-family:var(--font-d);font-size:1.3rem;letter-spacing:.04em;color:var(--text);margin-bottom:6px;}
+.step-desc{font-size:.79rem;color:var(--text2);line-height:1.65;margin-bottom:10px;}
+.step-detail{font-size:.76rem;color:var(--text);line-height:1.75;background:rgba(59,130,246,.05);border-radius:8px;padding:12px 16px;border-left:2px solid rgba(59,130,246,.35);}
+.step-detail code{font-family:var(--font-m);font-size:.68rem;background:rgba(59,130,246,.1);padding:1px 5px;border-radius:3px;color:var(--a);}
+.step-meta{padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;border-left:1px solid var(--border);}
+.sbadge{font-family:var(--font-m);font-size:.55rem;padding:3px 10px;border-radius:100px;font-weight:600;white-space:nowrap;}
+
+/* CODE BLOCKS */
+.code-file{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:18px;}
+.code-bar{background:rgba(255,255,255,.025);padding:10px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.cb-dots{display:flex;gap:5px;}
+.cb-dot{width:10px;height:10px;border-radius:50%;}
+.cb-name{font-family:var(--font-m);font-size:.6rem;color:var(--text3);letter-spacing:.06em;flex:1;}
+.cb-lang{font-family:var(--font-m);font-size:.55rem;background:rgba(59,130,246,.15);color:var(--a);padding:2px 9px;border-radius:100px;}
+.code-body{padding:20px 22px;font-family:var(--font-m);font-size:.73rem;line-height:1.85;color:rgba(238,240,248,.7);overflow-x:auto;}
+.ck{color:var(--a);}.cs{color:#86EFAC;}.cv{color:#FCA5A5;}.cf{color:#FDE68A;}.cn{color:#C4B5FD;}.cm{color:var(--text3);font-style:italic;}.cc{color:rgba(238,240,248,.45);}
+
+/* COMPONENT GRID */
+.comp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:10px;}
+.comp-grid.two-rows{display:flex;flex-direction:column;gap:1px;}
+.comp-row{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);}
+.cc{background:var(--surface);padding:20px 18px;transition:background .25s;position:relative;overflow:hidden;}
+.cc:hover{background:var(--surface2);}
+.cc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.cc:hover::after{transform:scaleX(1);}
+.cc-tag{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.cc-name{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;margin-bottom:6px;}
+.cc-type{font-family:var(--font-m);font-size:.52rem;padding:2px 7px;border-radius:100px;border:1px solid var(--border);color:var(--text3);width:fit-content;margin-bottom:8px;}
+.cc-desc{font-size:.72rem;color:var(--text2);line-height:1.6;margin-bottom:10px;}
+.cc-chips{display:flex;flex-wrap:wrap;gap:3px;}
+.cc-chip{font-family:var(--font-m);font-size:.5rem;padding:2px 6px;border-radius:3px;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);}
+.cc:hover .cc-chip{border-color:rgba(59,130,246,.2);color:rgba(59,130,246,.7);}
+
+/* PERF GRID */
+.perf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.pg-card{background:var(--surface);padding:26px 24px;transition:background .25s;}
+.pg-card:hover{background:var(--surface2);}
+.pg-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:14px;}
+.pg-title{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;margin-bottom:14px;}
+.pg-items{display:flex;flex-direction:column;gap:8px;}
+.pi{display:flex;align-items:flex-start;gap:8px;font-size:.76rem;color:var(--text2);line-height:1.55;}
+.pi-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+
+/* TIP BOXES */
+.tip{border-radius:10px;padding:13px 17px;font-size:.78rem;line-height:1.65;display:flex;gap:11px;align-items:flex-start;margin-bottom:11px;}
+.tip-icon{font-size:.95rem;flex-shrink:0;}
+.tip-body strong{display:block;margin-bottom:2px;font-weight:700;}
+.tip-green{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.15);color:#6EE7B7;}
+.tip-yellow{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.15);color:#FDE68A;}
+.tip-blue{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.18);color:#93C5FD;}
+.tip-red{background:rgba(244,63,94,.07);border:1px solid rgba(244,63,94,.15);color:#FCA5A5;}
+
+/* CHECKLIST */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:32px;}
+.ckl-hd{padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);}
+.ckl-title{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-prog{font-family:var(--font-m);font-size:.58rem;color:#10B981;letter-spacing:.06em;}
+.ckl-items{padding:16px 24px;display:flex;flex-direction:column;gap:10px;}
+.ckl-item{display:flex;align-items:flex-start;gap:11px;}
+.ckl-check{width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;flex-shrink:0;margin-top:1px;}
+.ckl-check.done{background:rgba(16,185,129,.12);color:#10B981;border:1px solid rgba(16,185,129,.25);}
+.ckl-check.pend{background:rgba(255,255,255,.03);color:var(--text3);border:1px dashed var(--border);}
+.ckl-text{font-size:.8rem;font-weight:700;color:var(--text);}
+.ckl-sub{font-size:.72rem;color:var(--text2);margin-top:2px;}
+
+/* DELIVERABLE */
+.del{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:36px 40px;display:grid;grid-template-columns:1fr 260px;gap:40px;margin-bottom:28px;}
+.del-lbl{font-family:var(--font-m);font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.del-title{font-family:var(--font-d);font-size:1.6rem;letter-spacing:.04em;margin-bottom:18px;line-height:1.1;}
+.del-items{display:flex;flex-direction:column;gap:8px;}
+.di{display:flex;align-items:flex-start;gap:9px;font-size:.79rem;color:var(--text2);line-height:1.5;}
+.di::before{content:'→';color:var(--a);font-size:.65rem;flex-shrink:0;margin-top:2px;}
+.del-right{display:flex;flex-direction:column;gap:9px;}
+.dcard{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:13px 15px;transition:border-color .2s;}
+.dcard:hover{border-color:var(--border-hi);}
+.dcard-lbl{font-family:var(--font-m);font-size:.54rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.dcard-val{font-weight:700;font-size:.88rem;color:var(--text);}
+
+/* FOOTER */
+.footer{position:relative;z-index:10;border-top:1px solid var(--border);padding:20px 64px;display:flex;align-items:center;justify-content:space-between;}
+.footer-l{font-family:var(--font-m);font-size:.57rem;letter-spacing:.08em;color:var(--text3);}
+.footer-r{font-family:var(--font-m);font-size:.6rem;color:var(--a);letter-spacing:.06em;cursor:pointer;transition:color .2s;}
+.footer-r:hover{color:#60A5FA;}
+.footer-nav{display:flex;align-items:center;gap:6px;font-family:var(--font-m);font-size:.55rem;color:var(--text3);}
+.footer-nav a{color:var(--text2);text-decoration:none;padding:3px 8px;border-radius:5px;border:1px solid var(--border);transition:all .2s;}
+.footer-nav a:hover{border-color:var(--border-hi);color:var(--text);}
+.footer-nav a.cur-page{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:var(--a);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .ph,.tl-wrap,.main,.footer{padding-left:24px;padding-right:24px;}
+  .stack-grid,.comp-row{grid-template-columns:repeat(2,1fr);}
+  .perf-grid{grid-template-columns:1fr;}
+}
+@media(max-width:750px){
+  .step{grid-template-columns:44px 1fr;}
+  .step-meta{display:none;}
+  .del{grid-template-columns:1fr;}
+  .ph-metrics{flex-wrap:wrap;}
+  .pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}
+}
+@media(max-width:600px){
+  .comp-row{grid-template-columns:1fr 1fr;}
+  .stack-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+<canvas id="bgc"></canvas>
+
+<!-- NAV -->
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>Fase 06 · Desarrollo Frontend · 5–10 días</div>
+    <div class="ph-title">
+      <div class="ph-t1">DESARROLLO</div>
+      <div class="ph-t2">FRONTEND</div>
+      <div class="ph-t3">MODERNO</div>
+    </div>
+    <p class="ph-sub">
+      <b>Next.js 15</b> + App Router + SSR nativo.<br>
+      <b>Tailwind v4</b> · shadcn/ui · Aceternity UI.<br>
+      <b>GSAP</b> + ScrollTrigger · Formulario → WhatsApp + Resend.<br>
+      WebP + lazy load · Core Web Vitals <b>&gt;90</b>.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><div class="d" style="background:#3B82F6"></div>Next.js 15</div>
+      <div class="pp"><div class="d" style="background:#38BDF8"></div>Tailwind v4</div>
+      <div class="pp"><div class="d" style="background:#F59E0B"></div>GSAP + ScrollTrigger</div>
+      <div class="pp"><div class="d" style="background:#A855F7"></div>Cursor AI</div>
+      <div class="pp"><div class="d" style="background:#7C3AED"></div>shadcn/ui</div>
+      <div class="pp"><div class="d" style="background:#F43F5E"></div>Aceternity UI</div>
+      <div class="pp"><div class="d" style="background:#10B981"></div>Vercel</div>
+      <div class="pp"><div class="d" style="background:#F97316"></div>Resend</div>
+      <div class="pp"><div class="d" style="background:#34D399"></div>React Hook Form + Zod</div>
+      <div class="pp"><div class="d" style="background:#22D3EE"></div>TypeScript</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#3B82F6">5–10</div><div class="pm-l">Días dev</div></div>
+      <div class="pm"><div class="pm-v" style="color:#10B981">&gt;90</div><div class="pm-l">PageSpeed</div></div>
+      <div class="pm"><div class="pm-v" style="color:#F59E0B">7</div><div class="pm-l">Pasos</div></div>
+      <div class="pm"><div class="pm-v" style="color:#F43F5E">$0</div><div class="pm-l">Hosting Vercel</div></div>
+      <div class="pm"><div class="pm-v" style="color:#A855F7">10</div><div class="pm-l">Componentes</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- MINI TIMELINE -->
+<div class="tl-wrap">
+  <div class="tl">
+    <div class="tl-step done"><div class="tl-n">F01</div><div class="tl-name">Briefing</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F02</div><div class="tl-name">SEO Research</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F03</div><div class="tl-name">Copywriting</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F04</div><div class="tl-name">Wireframe</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F05</div><div class="tl-name">Diseño UI</div><div class="tl-dot"></div></div>
+    <div class="tl-step active"><div class="tl-n">F06</div><div class="tl-name">Desarrollo ◀</div><div class="tl-dot"></div></div>
+    <div class="tl-step upcoming"><div class="tl-n">F07</div><div class="tl-name">SEO Técnico</div><div class="tl-dot"></div></div>
+    <div class="tl-step upcoming"><div class="tl-n">F08</div><div class="tl-name">Analytics</div><div class="tl-dot"></div></div>
+    <div class="tl-step upcoming"><div class="tl-n">F09</div><div class="tl-name">Deploy</div><div class="tl-dot"></div></div>
+    <div class="tl-step upcoming"><div class="tl-n">F10</div><div class="tl-name">Optimización</div><div class="tl-dot"></div></div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══ 01 STACK ══ -->
+<div class="si reveal">
+  <div class="si-l">
+    <div class="si-tag">01 — Stack tecnológico</div>
+    <div class="si-title">EL STACK<br>ELEGIDO</div>
+  </div>
+  <div class="si-desc">Cada herramienta elegida por velocidad de desarrollo, performance real y costo mínimo. Este stack permite cobrar S/800–1,500 por una landing que se construye en 5–10 días con Cursor AI.</div>
+</div>
+
+<div class="stack-grid reveal">
+  <div class="sg-col">
+    <div class="sg-tag" style="color:#3B82F6"><div class="sg-dot" style="background:#3B82F6"></div>Framework Base</div>
+    <div class="sg-name" style="color:#3B82F6">Next.js 15<br>+ App Router</div>
+    <div class="sg-desc">SSR nativo para SEO perfecto. Server Components sin JS al cliente. LCP &lt;1.5s garantizado en móvil con Vercel Edge.</div>
+    <div class="sg-chips">
+      <span class="sg-chip">React 19</span><span class="sg-chip">TypeScript</span><span class="sg-chip">App Router</span><span class="sg-chip">Server Components</span>
+    </div>
+  </div>
+  <div class="sg-col" style="background:var(--surface2);">
+    <div class="sg-tag" style="color:#38BDF8"><div class="sg-dot" style="background:#38BDF8"></div>Estilos + UI</div>
+    <div class="sg-name" style="color:#38BDF8">Tailwind v4<br>+ shadcn/ui</div>
+    <div class="sg-desc">Utility-first CSS sin config. Componentes accesibles listos. Aceternity UI para efectos premium con código limpio.</div>
+    <div class="sg-chips">
+      <span class="sg-chip">Tailwind v4</span><span class="sg-chip">shadcn/ui</span><span class="sg-chip">Aceternity UI</span><span class="sg-chip">CSS Variables</span>
+    </div>
+  </div>
+  <div class="sg-col">
+    <div class="sg-tag" style="color:#F59E0B"><div class="sg-dot" style="background:#F59E0B"></div>Motion + Forms</div>
+    <div class="sg-name" style="color:#F59E0B">GSAP + RHF<br>+ Resend</div>
+    <div class="sg-desc">GSAP ScrollTrigger para animaciones premium. React Hook Form + Zod para validación. Resend para leads por email.</div>
+    <div class="sg-chips">
+      <span class="sg-chip">GSAP 3</span><span class="sg-chip">ScrollTrigger</span><span class="sg-chip">React Hook Form</span><span class="sg-chip">Zod</span><span class="sg-chip">Resend</span>
+    </div>
+  </div>
+</div>
+
+<!-- Compare table -->
+<div class="reveal">
+  <div class="si-tag" style="font-family:var(--font-m);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:8px;margin-bottom:14px;"><span style="width:14px;height:1px;background:var(--text3);display:block;"></span>Por qué no WordPress</div>
+  <table class="ctable">
+    <thead><tr><th>Característica</th><th>WordPress + Elementor</th><th>Wix / Webflow</th><th style="color:#3B82F6">Next.js 15 — tu stack</th></tr></thead>
+    <tbody>
+      <tr><td>PageSpeed móvil</td><td class="ct-b">30–55 / 100</td><td class="ct-m">55–70 / 100</td><td class="ct-g">90–100 / 100 ✓</td></tr>
+      <tr><td>LCP — velocidad de carga</td><td class="ct-b">&gt; 4 segundos</td><td class="ct-m">2–4 segundos</td><td class="ct-g">&lt; 1.5s con SSR ✓</td></tr>
+      <tr><td>Hosting mensual</td><td class="ct-b">$10–30/mes</td><td class="ct-b">$17–49/mes</td><td class="ct-g">$0 en Vercel Hobby ✓</td></tr>
+      <tr><td>GSAP + animaciones pro</td><td class="ct-b">Imposible</td><td class="ct-b">Imposible</td><td class="ct-g">Nativo y limpio ✓</td></tr>
+      <tr><td>Control 100% del código</td><td class="ct-b">No</td><td class="ct-b">No</td><td class="ct-g">Sí — propietario ✓</td></tr>
+      <tr><td>Precio cobrado al cliente</td><td class="ct-m">S/400–900</td><td class="ct-m">S/300–700</td><td class="ct-g">S/800–1,500+ ✓</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ 02 ESTRUCTURA ══ -->
+<div class="si reveal">
+  <div class="si-l">
+    <div class="si-tag">02 — Arquitectura</div>
+    <div class="si-title">ESTRUCTURA<br>DEL PROYECTO</div>
+  </div>
+  <div class="si-desc">Organización clara desde el día 1. Cada carpeta tiene su propósito. Así se escala sin caos con Cursor AI.</div>
+</div>
+
+<div class="ftree reveal">
+  <div class="ftree-bar">
+    <div class="ftree-dots"><div class="ftree-dot" style="background:#FF5F57"></div><div class="ftree-dot" style="background:#FFBD2E"></div><div class="ftree-dot" style="background:#28C840"></div></div>
+    <div class="ftree-label">dentista-pucallpa/ — Next.js 15 App Router</div>
+    <div style="font-family:var(--font-m);font-size:.55rem;background:rgba(59,130,246,.1);color:var(--a);padding:2px 9px;border-radius:100px;">TypeScript</div>
+  </div>
+  <div class="ftree-body">
+<div><span class="ft-f">📁 app/</span> <span class="ft-cm">— App Router (Next.js 15)</span></div>
+<div class="i1"><span class="ft-fi">📄 layout.tsx</span> <span class="ft-cm">— fuentes, meta globales, Schema JSON-LD, GA4</span></div>
+<div class="i1"><span class="ft-fi">📄 page.tsx</span> <span class="ft-cm">— landing principal (importa todos los componentes)</span></div>
+<div class="i1"><span class="ft-fi">📄 globals.css</span> <span class="ft-cm">— @import "tailwindcss" + variables CSS del sistema</span></div>
+<div class="i1"><span class="ft-f">📁 api/contact/</span></div>
+<div class="i2"><span class="ft-fi">📄 route.ts</span> <span class="ft-cm">— POST handler → Resend → email al consultorio</span></div>
+<div><span class="ft-f">📁 components/</span></div>
+<div class="i1"><span class="ft-fi">📄 Navbar.tsx</span> <span class="ft-cm">— sticky + blur + CTA "Agendar" desktop</span></div>
+<div class="i1"><span class="ft-fi">📄 Hero.tsx</span> <span class="ft-cm">— 'use client' · GSAP entrada · foto WebP · CTA WhatsApp</span></div>
+<div class="i1"><span class="ft-fi">📄 Services.tsx</span> <span class="ft-cm">— grid 3×2 · 6 servicios · ScrollTrigger stagger</span></div>
+<div class="i1"><span class="ft-fi">📄 WhyUs.tsx</span> <span class="ft-cm">— 4 diferenciadores USP · layout alternado</span></div>
+<div class="i1"><span class="ft-fi">📄 Gallery.tsx</span> <span class="ft-cm">— 'use client' · antes/después · dialog nativo lightbox</span></div>
+<div class="i1"><span class="ft-fi">📄 Testimonials.tsx</span> <span class="ft-cm">— 'use client' · Embla Carousel · autoplay · schema Review</span></div>
+<div class="i1"><span class="ft-fi">📄 Pricing.tsx</span> <span class="ft-cm">— 3 planes · precios en soles · CTA por plan</span></div>
+<div class="i1"><span class="ft-fi">📄 FAQ.tsx</span> <span class="ft-cm">— details/summary nativo · schema FAQPage JSON-LD</span></div>
+<div class="i1"><span class="ft-fi">📄 Contact.tsx</span> <span class="ft-cm">— 'use client' · RHF + Zod · POST a API · WhatsApp</span></div>
+<div class="i1"><span class="ft-fi">📄 FloatingCTA.tsx</span> <span class="ft-cm">— mobile-only · pulso verde · wa.me link · +60% conversión</span></div>
+<div><span class="ft-f">📁 lib/</span></div>
+<div class="i1"><span class="ft-fi">📄 gsap.ts</span> <span class="ft-cm">— registerPlugin(ScrollTrigger) · config global</span></div>
+<div class="i1"><span class="ft-fi">📄 schema.ts</span> <span class="ft-cm">— Dentist + FAQPage JSON-LD (rich snippets Google)</span></div>
+<div class="i1"><span class="ft-fi">📄 resend.ts</span> <span class="ft-cm">— instancia Resend con API key</span></div>
+<div><span class="ft-f">📁 public/images/</span> <span class="ft-cm">— todas WebP · hero &lt;80KB · galería &lt;60KB</span></div>
+<div><span class="ft-c">📄 next.config.ts</span> <span class="ft-cm">— image optimization · security headers</span></div>
+<div><span class="ft-c">📄 .env.local</span> <span class="ft-cm">— RESEND_API_KEY · NEXT_PUBLIC_WA=51XXXXXXXXX</span></div>
+  </div>
+</div>
+
+<!-- ══ 03 PASOS ══ -->
+<div class="si reveal">
+  <div class="si-l">
+    <div class="si-tag">03 — Proceso paso a paso</div>
+    <div class="si-title">LOS 7 PASOS<br>DEL DESARROLLO</div>
+  </div>
+  <div class="si-desc">Orden exacto para construir la landing sin rehacer trabajo. Cada paso tiene entregable concreto y tiempo estimado.</div>
+</div>
+
+<div class="steps">
+
+<div class="step reveal">
+  <div class="step-num-col"><div class="step-bubble" style="background:rgba(59,130,246,.15);color:#3B82F6;">01</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Setup · Día 1 · 2 horas</div>
+    <div class="step-title">INICIALIZAR CON CURSOR AI</div>
+    <div class="step-desc">Crear el proyecto base con todas las dependencias. Cursor AI acelera ×3 la configuración inicial.</div>
+    <div class="step-detail">
+      <code>npx create-next-app@latest dentista-pucallpa --typescript --tailwind --app</code><br><br>
+      <code>npm install gsap @gsap/react react-hook-form zod @hookform/resolvers resend lucide-react embla-carousel-react</code><br>
+      <code>npx shadcn@latest init</code><br><br>
+      · En <strong>globals.css</strong>: reemplazar config por <code>@import "tailwindcss"</code> (Tailwind v4 sin archivo config)<br>
+      · Crear <code>.env.local</code> con <code>RESEND_API_KEY=re_xxxx</code> y <code>NEXT_PUBLIC_WA=51XXXXXXXXX</code><br>
+      · En Cursor AI: pega el diseño de Fase 05 → "Construye estos componentes en Next.js 15 + Tailwind v4"
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(59,130,246,.12);color:#3B82F6;">Día 1</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">Setup</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-num-col"><div class="step-bubble" style="background:rgba(16,185,129,.15);color:#10B981;">02</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Layout · Día 1 · 3 horas</div>
+    <div class="step-title">LAYOUT GLOBAL + NAVBAR</div>
+    <div class="step-desc">El <code style="font-size:.72rem;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;">layout.tsx</code> carga fuentes, meta tags, GA4 y el Schema JSON-LD del consultorio en todo el sitio.</div>
+    <div class="step-detail">
+      · Fuentes con <code>next/font/google</code>: Playfair Display + DM Sans — <code>display: 'swap'</code> para evitar CLS<br>
+      · Variables CSS en <code>:root</code>: colores del sistema de diseño de Fase 05<br>
+      · <code>&lt;Script strategy="afterInteractive"&gt;</code> para GA4 — no bloquea el render<br>
+      · <code>dangerouslySetInnerHTML</code> para el Script JSON-LD del Schema Dentist<br>
+      · <strong>Navbar:</strong> sticky + backdrop-blur · Links de anclaje · Botón "Agendar Cita" verde siempre visible
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(16,185,129,.12);color:#10B981;">Día 1</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">Layout</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-num-col"><div class="step-bubble" style="background:rgba(245,158,11,.15);color:#F59E0B;">03</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Hero + GSAP · Día 2 · 4 horas</div>
+    <div class="step-title">HERO CON ANIMACIÓN GSAP</div>
+    <div class="step-desc">El Hero comunica el USP en 3 segundos. GSAP hace las animaciones de entrada sin afectar el LCP ni el CLS.</div>
+    <div class="step-detail">
+      · Estructura: badge confianza → H1 con keyword → subtítulo → 2 CTAs → stats (500+ pacientes)<br>
+      · <code>'use client'</code> obligatorio — GSAP accede al DOM<br>
+      · <code>gsap.from('[data-hero]', { opacity:0, y:24, stagger:0.1, duration:0.7, delay:0.2 })</code><br>
+      · <code>useEffect + ctx.revert()</code> para cleanup y evitar memory leaks<br>
+      · Foto real del consultorio con <code>&lt;Image priority={true}&gt;</code> — LCP element<br>
+      · CTA primario: <code>wa.me/51XXXXXXXXX?text=Hola+quiero+agendar</code>
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(245,158,11,.12);color:#F59E0B;">Día 2</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">GSAP</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-num-col"><div class="step-bubble" style="background:rgba(244,63,94,.15);color:#F43F5E;">04</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Secciones · Días 3–5 · 2–3h c/u</div>
+    <div class="step-title">LAS 8 SECCIONES DE CONTENIDO</div>
+    <div class="step-desc">Cada sección es un componente independiente. Se construyen en el orden del wireframe de Fase 04 con el copy de Fase 03.</div>
+    <div class="step-detail">
+      <strong>Orden de construcción:</strong><br>
+      1. <strong>Services.tsx:</strong> Grid 3×2 · 6 servicios · iconos Lucide · precio "Desde S/XX" · ScrollTrigger stagger<br>
+      2. <strong>WhyUs.tsx:</strong> 4 diferenciadores USP · layout alternado texto/imagen · ScrollTrigger pin<br>
+      3. <strong>Gallery.tsx:</strong> Slider antes/después · dialog nativo como lightbox · lazy load WebP<br>
+      4. <strong>Testimonials.tsx:</strong> Embla Carousel · autoplay · 5 testimonios reales · schema AggregateRating<br>
+      5. <strong>Pricing.tsx:</strong> 3 columnas · card central destacada · precios en soles realistas Pucallpa<br>
+      6. <strong>FAQ.tsx:</strong> &lt;details&gt;/&lt;summary&gt; nativo · 0KB JS · schema FAQPage integrado<br>
+      7. <strong>Contact.tsx:</strong> RHF + Zod · POST API Resend · apertura automática WhatsApp al enviar<br>
+      8. <strong>FloatingCTA.tsx:</strong> WhatsApp fijo mobile-only · aparece 3s después · animación pulso verde
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(244,63,94,.12);color:#F43F5E;">Días 3–5</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">Secciones</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-num-col"><div class="step-bubble" style="background:rgba(168,85,247,.15);color:#A855F7;">05</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Conversión · Día 5 · 3 horas</div>
+    <div class="step-title">FORMULARIO + WHATSAPP + RESEND</div>
+    <div class="step-desc">El formulario es el punto más crítico. Funciona en 2 canales simultáneos: email de respaldo (Resend) y apertura automática de WhatsApp.</div>
+    <div class="step-detail">
+      · Campos: Nombre · Teléfono · Servicio de interés (select) · Mensaje (opcional)<br>
+      · Zod schema con validación estricta: teléfono min 9 dígitos, nombre min 2 chars<br>
+      · Al enviar: 1) POST a <code>/api/contact</code> → Resend envía email · 2) Abre WhatsApp con datos prellenados<br>
+      · <strong>FloatingCTA:</strong> <code>className="md:hidden fixed bottom-6 right-6 z-50"</code><br>
+      · Animación pulso: <code>animate-ping</code> de Tailwind en círculo verde exterior<br>
+      · Responsable del 60%+ de las conversiones en móvil
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(168,85,247,.12);color:#A855F7;">Día 5</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">Conversión</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-num-col"><div class="step-bubble" style="background:rgba(34,211,238,.15);color:#22D3EE;">06</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Performance · Día 6 · 3 horas</div>
+    <div class="step-title">OPTIMIZACIÓN CORE WEB VITALS</div>
+    <div class="step-desc">En Pucallpa, el 75%+ llega en 4G con teléfono gama media. Una landing que carga en 1.5s convierte 3× más que una que carga en 4s.</div>
+    <div class="step-detail">
+      · <code>&lt;Image&gt;</code> de Next.js: WebP automático · Hero: &lt;80KB con <code>priority</code> · Galería: &lt;60KB<br>
+      · Siempre <code>width</code> + <code>height</code> en imágenes → CLS = 0<br>
+      · <code>'use client'</code> solo en: Hero, Gallery, Testimonials, Contact — el resto Server Components<br>
+      · GSAP: <code>import { gsap } from 'gsap'</code> solo en componentes que lo usan (tree shaking)<br>
+      · Slider: Embla (3KB gzip) vs Swiper (40KB) — misma funcionalidad, 13× menos peso<br>
+      · FAQ con <code>&lt;details&gt;</code> nativo: 0KB de JavaScript adicional<br>
+      · Target final: LCP &lt;2.5s · CLS=0 · INP&lt;200ms · PageSpeed &gt;90 móvil
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(34,211,238,.12);color:#22D3EE;">Día 6</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">Perf</span>
+  </div>
+</div>
+
+<div class="step reveal">
+  <div class="step-num-col"><div class="step-bubble" style="background:rgba(52,211,153,.15);color:#34D399;">07</div></div>
+  <div class="step-body">
+    <div class="step-lbl">Testing · Día 7 · 2 horas</div>
+    <div class="step-title">CROSS-BROWSER TESTING</div>
+    <div class="step-desc">Antes de SEO técnico (Fase 07), el frontend debe estar 100% sin errores en todos los dispositivos que usan los pacientes.</div>
+    <div class="step-detail">
+      · Chrome Android (75%+ tráfico Pucallpa) · Safari iOS · Chrome desktop<br>
+      · DevTools: Network throttle "4G lenta" — más realista para el mercado local<br>
+      · Verificar: todos los anclajes nav · formulario envía email · WhatsApp abre · galería sin CLS<br>
+      · Sin errores en consola del navegador (0 warnings)<br>
+      · <code>npx lighthouse https://preview.vercel.app --view</code> — score final &gt;90<br>
+      · BrowserStack gratis para Safari iOS sin necesitar Mac<br>
+      · Validar schema: <code>search.google.com/test/rich-results</code> — 0 errores
+    </div>
+  </div>
+  <div class="step-meta">
+    <span class="sbadge" style="background:rgba(52,211,153,.12);color:#34D399;">Día 7</span>
+    <span class="sbadge" style="background:rgba(255,255,255,.04);color:var(--text3);">QA</span>
+  </div>
+</div>
+
+</div>
+
+<!-- ══ 04 CÓDIGO ══ -->
+<div class="si reveal">
+  <div class="si-l">
+    <div class="si-tag">04 — Código de referencia</div>
+    <div class="si-title">FRAGMENTOS<br>ESENCIALES</div>
+  </div>
+  <div class="si-desc">Los snippets más importantes. Cursor AI genera el código completo a partir de estos ejemplos.</div>
+</div>
+
+<div class="code-file reveal">
+  <div class="code-bar">
+    <div class="cb-dots"><div class="cb-dot" style="background:#FF5F57"></div><div class="cb-dot" style="background:#FFBD2E"></div><div class="cb-dot" style="background:#28C840"></div></div>
+    <div class="cb-name">components/Hero.tsx — animación GSAP de entrada + CTA WhatsApp</div>
+    <div class="cb-lang">TSX</div>
+  </div>
+  <div class="code-body"><span class="ck">'use client'</span> <span class="cm">// obligatorio — GSAP accede al DOM</span>
+<span class="ck">import</span> { <span class="cv">useEffect</span>, <span class="cv">useRef</span> } <span class="ck">from</span> <span class="cs">'react'</span>
+<span class="ck">import</span> { <span class="cv">gsap</span> } <span class="ck">from</span> <span class="cs">'gsap'</span>
+<span class="ck">import</span> <span class="cv">Image</span> <span class="ck">from</span> <span class="cs">'next/image'</span>
+
+<span class="ck">export default function</span> <span class="cf">Hero</span>() {
+  <span class="ck">const</span> ref = <span class="cf">useRef</span>&lt;<span class="cv">HTMLElement</span>&gt;(<span class="cn">null</span>)
+
+  <span class="cf">useEffect</span>(() =&gt; {
+    <span class="ck">const</span> ctx = gsap.<span class="cf">context</span>(() =&gt; {
+      gsap.<span class="cf">from</span>(<span class="cs">'[data-hero]'</span>, {
+        <span class="cv">opacity</span>: <span class="cn">0</span>, <span class="cv">y</span>: <span class="cn">24</span>,
+        <span class="cv">stagger</span>: <span class="cn">0.1</span>, <span class="cv">duration</span>: <span class="cn">0.7</span>,
+        <span class="cv">ease</span>: <span class="cs">'power2.out'</span>, <span class="cv">delay</span>: <span class="cn">0.2</span>
+      })
+    }, ref)
+    <span class="ck">return</span> () =&gt; ctx.<span class="cf">revert</span>() <span class="cm">// cleanup esencial</span>
+  }, [])
+
+  <span class="ck">const</span> waLink = <span class="cs">`https://wa.me/${process.env.NEXT_PUBLIC_WA}?text=Hola+quiero+agendar`</span>
+
+  <span class="ck">return</span> (
+    &lt;<span class="cv">section</span> ref={ref} className=<span class="cs">"min-h-screen flex items-center px-6 lg:px-16"</span>&gt;
+      &lt;<span class="cv">span</span> data-hero className=<span class="cs">"badge"</span>&gt;⭐ +500 sonrisas restauradas en Pucallpa&lt;/<span class="cv">span</span>&gt;
+      &lt;<span class="cv">h1</span> data-hero className=<span class="cs">"text-5xl lg:text-7xl font-bold"</span>&gt;
+        Tu <span class="cv">&lt;em&gt;</span>Sonrisa Perfecta<span class="cv">&lt;/em&gt;</span> — Sin Dolor
+      &lt;/<span class="cv">h1</span>&gt;
+      &lt;<span class="cv">div</span> data-hero className=<span class="cs">"flex gap-4 mt-8"</span>&gt;
+        &lt;<span class="cv">a</span> href={waLink} className=<span class="cs">"btn-primary"</span>&gt;📱 Agendar por WhatsApp&lt;/<span class="cv">a</span>&gt;
+        &lt;<span class="cv">a</span> href=<span class="cs">"#servicios"</span> className=<span class="cs">"btn-secondary"</span>&gt;Ver servicios&lt;/<span class="cv">a</span>&gt;
+      &lt;/<span class="cv">div</span>&gt;
+      &lt;<span class="cm">{/* LCP image — siempre con priority */}</span>
+      &lt;<span class="cv">Image</span> src=<span class="cs">"/images/consultorio.webp"</span> data-hero
+        width={<span class="cn">600</span>} height={<span class="cn">450</span>} priority alt=<span class="cs">"Consultorio dental Pucallpa"</span> /&gt;
+    &lt;/<span class="cv">section</span>&gt;
+  )
+}</div>
+</div>
+
+<div class="code-file reveal">
+  <div class="code-bar">
+    <div class="cb-dots"><div class="cb-dot" style="background:#FF5F57"></div><div class="cb-dot" style="background:#FFBD2E"></div><div class="cb-dot" style="background:#28C840"></div></div>
+    <div class="cb-name">app/api/contact/route.ts — Resend + Zod validation</div>
+    <div class="cb-lang">TypeScript</div>
+  </div>
+  <div class="code-body"><span class="ck">import</span> { <span class="cv">Resend</span> } <span class="ck">from</span> <span class="cs">'resend'</span>
+<span class="ck">import</span> { <span class="cv">NextResponse</span> } <span class="ck">from</span> <span class="cs">'next/server'</span>
+<span class="ck">import</span> { <span class="cv">z</span> } <span class="ck">from</span> <span class="cs">'zod'</span>
+
+<span class="ck">const</span> resend = <span class="ck">new</span> <span class="cf">Resend</span>(process.env.<span class="cv">RESEND_API_KEY</span>)
+
+<span class="ck">const</span> schema = z.<span class="cf">object</span>({
+  nombre:   z.<span class="cf">string</span>().<span class="cf">min</span>(<span class="cn">2</span>),
+  telefono: z.<span class="cf">string</span>().<span class="cf">min</span>(<span class="cn">9</span>),
+  servicio: z.<span class="cf">string</span>(),
+  mensaje:  z.<span class="cf">string</span>().<span class="cf">optional</span>()
+})
+
+<span class="ck">export async function</span> <span class="cf">POST</span>(req: <span class="cv">Request</span>) {
+  <span class="ck">const</span> parsed = schema.<span class="cf">safeParse</span>(<span class="ck">await</span> req.<span class="cf">json</span>())
+  <span class="ck">if</span> (!parsed.success)
+    <span class="ck">return</span> NextResponse.<span class="cf">json</span>({ error: <span class="cs">'Datos inválidos'</span> }, { status: <span class="cn">400</span> })
+
+  <span class="ck">const</span> { nombre, telefono, servicio, mensaje } = parsed.data
+  <span class="ck">await</span> resend.emails.<span class="cf">send</span>({
+    from:    <span class="cs">'leads@tuconsultorio.pe'</span>,
+    to:      <span class="cs">'doctor@tuconsultorio.pe'</span>,
+    subject: <span class="cs">`🦷 Nuevo lead: ${nombre} — ${servicio}`</span>,
+    html:    <span class="cs">`&lt;p&gt;&lt;b&gt;Nombre:&lt;/b&gt; ${nombre}&lt;/p&gt;
+             &lt;p&gt;&lt;b&gt;Teléfono:&lt;/b&gt; ${telefono}&lt;/p&gt;
+             &lt;p&gt;&lt;b&gt;Servicio:&lt;/b&gt; ${servicio}&lt;/p&gt;
+             &lt;p&gt;&lt;b&gt;Mensaje:&lt;/b&gt; ${mensaje ?? 'Sin mensaje'}&lt;/p&gt;`</span>
+  })
+  <span class="ck">return</span> NextResponse.<span class="cf">json</span>({ ok: <span class="cn">true</span> })
+}</div>
+</div>
+
+<div class="code-file reveal">
+  <div class="code-bar">
+    <div class="cb-dots"><div class="cb-dot" style="background:#FF5F57"></div><div class="cb-dot" style="background:#FFBD2E"></div><div class="cb-dot" style="background:#28C840"></div></div>
+    <div class="cb-name">lib/schema.ts — Dentist + FAQPage JSON-LD (rich snippets Google)</div>
+    <div class="cb-lang">TypeScript</div>
+  </div>
+  <div class="code-body"><span class="cm">// Insertado en app/layout.tsx via &lt;script type="application/ld+json"&gt;</span>
+<span class="ck">export const</span> dentistSchema = {
+  <span class="cs">"@context"</span>: <span class="cs">"https://schema.org"</span>,
+  <span class="cs">"@type"</span>: <span class="cs">"Dentist"</span>,
+  <span class="cs">"name"</span>:      <span class="cs">"Consultorio Dental [Nombre] — Pucallpa"</span>,
+  <span class="cs">"telephone"</span>: <span class="cs">"+51 XXX XXX XXX"</span>,
+  <span class="cs">"address"</span>: {
+    <span class="cs">"@type"</span>:           <span class="cs">"PostalAddress"</span>,
+    <span class="cs">"streetAddress"</span>:   <span class="cs">"Jr. Callao XXX"</span>,
+    <span class="cs">"addressLocality"</span>: <span class="cs">"Pucallpa"</span>,
+    <span class="cs">"addressRegion"</span>:   <span class="cs">"Ucayali"</span>,
+    <span class="cs">"addressCountry"</span>:  <span class="cs">"PE"</span>
+  },
+  <span class="cs">"openingHours"</span>: [<span class="cs">"Mo-Fr 09:00-19:00"</span>, <span class="cs">"Sa 09:00-14:00"</span>],
+  <span class="cs">"aggregateRating"</span>: {
+    <span class="cs">"@type"</span>:       <span class="cs">"AggregateRating"</span>,
+    <span class="cs">"ratingValue"</span>: <span class="cs">"4.9"</span>,
+    <span class="cs">"reviewCount"</span>: <span class="cs">"127"</span> <span class="cm">// actualizar con reseñas Google reales</span>
+  }
+}
+<span class="cm">// En layout.tsx:</span>
+<span class="cm">// &lt;script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dentistSchema) }} /&gt;</span></div>
+</div>
+
+<!-- ══ 05 COMPONENTES ══ -->
+<div class="si reveal">
+  <div class="si-l">
+    <div class="si-tag">05 — Componentes</div>
+    <div class="si-title">LOS 10<br>COMPONENTES</div>
+  </div>
+  <div class="si-desc">Todos los componentes, su tipo (Server/Client), propósito y librerías. Server Components por defecto — Client solo cuando GSAP o estado lo requieren.</div>
+</div>
+
+<div class="two-rows reveal">
+  <div class="comp-row">
+    <div class="cc">
+      <div class="cc-tag">Componente 01</div>
+      <div class="cc-name">NAVBAR</div>
+      <div class="cc-type" style="border-color:rgba(16,185,129,.25);color:#10B981;">Server</div>
+      <div class="cc-desc">Sticky con backdrop-blur. CTA "Agendar" visible siempre en desktop. Hamburguesa en móvil.</div>
+      <div class="cc-chips"><span class="cc-chip">sticky</span><span class="cc-chip">backdrop-blur</span><span class="cc-chip">scroll-smooth</span></div>
+    </div>
+    <div class="cc">
+      <div class="cc-tag">Componente 02</div>
+      <div class="cc-name">HERO</div>
+      <div class="cc-type" style="border-color:rgba(59,130,246,.25);color:#3B82F6;">Client</div>
+      <div class="cc-desc">Badge + H1 + subtítulo + 2 CTAs + stats. GSAP entrada stagger. Foto real WebP.</div>
+      <div class="cc-chips"><span class="cc-chip">GSAP</span><span class="cc-chip">next/image priority</span><span class="cc-chip">WhatsApp CTA</span></div>
+    </div>
+    <div class="cc">
+      <div class="cc-tag">Componente 03</div>
+      <div class="cc-name">SERVICES</div>
+      <div class="cc-type" style="border-color:rgba(16,185,129,.25);color:#10B981;">Server</div>
+      <div class="cc-desc">Grid 3×2 · 6 servicios con icono, descripción y precio en soles. ScrollTrigger stagger al entrar.</div>
+      <div class="cc-chips"><span class="cc-chip">GSAP stagger</span><span class="cc-chip">Lucide icons</span><span class="cc-chip">S/ precios</span></div>
+    </div>
+    <div class="cc">
+      <div class="cc-tag">Componente 04</div>
+      <div class="cc-name">WHY US</div>
+      <div class="cc-type" style="border-color:rgba(16,185,129,.25);color:#10B981;">Server</div>
+      <div class="cc-desc">4 diferenciadores USP (Fase 01) con layout alternado texto/imagen y ScrollTrigger.</div>
+      <div class="cc-chips"><span class="cc-chip">ScrollTrigger</span><span class="cc-chip">alternating</span><span class="cc-chip">USP visual</span></div>
+    </div>
+    <div class="cc">
+      <div class="cc-tag">Componente 05</div>
+      <div class="cc-name">GALLERY</div>
+      <div class="cc-type" style="border-color:rgba(59,130,246,.25);color:#3B82F6;">Client</div>
+      <div class="cc-desc">Antes/Después con slider CSS. Lightbox con dialog nativo HTML5. Lazy load. Sin librerías pesadas.</div>
+      <div class="cc-chips"><span class="cc-chip">dialog API</span><span class="cc-chip">lazy load</span><span class="cc-chip">WebP &lt;60KB</span></div>
+    </div>
+  </div>
+  <div class="comp-row">
+    <div class="cc">
+      <div class="cc-tag">Componente 06</div>
+      <div class="cc-name">TESTIMONIALS</div>
+      <div class="cc-type" style="border-color:rgba(59,130,246,.25);color:#3B82F6;">Client</div>
+      <div class="cc-desc">Embla Carousel · autoplay · pausa en hover · 5 testimonios reales con foto y barrio de Pucallpa.</div>
+      <div class="cc-chips"><span class="cc-chip">Embla 3KB</span><span class="cc-chip">autoplay</span><span class="cc-chip">schema Review</span></div>
+    </div>
+    <div class="cc">
+      <div class="cc-tag">Componente 07</div>
+      <div class="cc-name">PRICING</div>
+      <div class="cc-type" style="border-color:rgba(16,185,129,.25);color:#10B981;">Server</div>
+      <div class="cc-desc">3 columnas · card central con borde azul destacado · precios reales · CTA por plan.</div>
+      <div class="cc-chips"><span class="cc-chip">3 planes</span><span class="cc-chip">soles</span><span class="cc-chip">CTA por plan</span></div>
+    </div>
+    <div class="cc">
+      <div class="cc-tag">Componente 08</div>
+      <div class="cc-name">FAQ</div>
+      <div class="cc-type" style="border-color:rgba(16,185,129,.25);color:#10B981;">Server</div>
+      <div class="cc-desc">Acordeón con &lt;details&gt;/&lt;summary&gt; nativo — 0KB JS. Schema FAQPage JSON-LD integrado. WCAG AA.</div>
+      <div class="cc-chips"><span class="cc-chip">details nativo</span><span class="cc-chip">FAQPage schema</span><span class="cc-chip">0KB JS</span></div>
+    </div>
+    <div class="cc">
+      <div class="cc-tag">Componente 09</div>
+      <div class="cc-name">CONTACT</div>
+      <div class="cc-type" style="border-color:rgba(59,130,246,.25);color:#3B82F6;">Client</div>
+      <div class="cc-desc">RHF + Zod · POST a API Resend · apertura automática WhatsApp con datos pre-llenados al enviar.</div>
+      <div class="cc-chips"><span class="cc-chip">RHF</span><span class="cc-chip">Zod</span><span class="cc-chip">Resend</span><span class="cc-chip">WhatsApp</span></div>
+    </div>
+    <div class="cc">
+      <div class="cc-tag">Componente 10</div>
+      <div class="cc-name">FLOAT CTA</div>
+      <div class="cc-type" style="border-color:rgba(59,130,246,.25);color:#3B82F6;">Client</div>
+      <div class="cc-desc">WhatsApp flotante · solo en móvil · aparece 3s después · pulso verde Tailwind · 60%+ conversiones.</div>
+      <div class="cc-chips"><span class="cc-chip">md:hidden</span><span class="cc-chip">animate-ping</span><span class="cc-chip">wa.me</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 06 PERFORMANCE ══ -->
+<div class="si reveal">
+  <div class="si-l">
+    <div class="si-tag">06 — Core Web Vitals</div>
+    <div class="si-title">PAGESPEED<br>&gt;90 MÓVIL</div>
+  </div>
+  <div class="si-desc">En Pucallpa, el 75%+ llega en 4G. Una landing a 1.5s convierte 3× más que una a 4s. Este stack lo garantiza sin esfuerzo extra.</div>
+</div>
+
+<div class="perf-grid reveal">
+  <div class="pg-card">
+    <div class="pg-icon" style="background:rgba(16,185,129,.1);">🖼️</div>
+    <div class="pg-title">IMÁGENES OPTIMIZADAS</div>
+    <div class="pg-items">
+      <div class="pi"><div class="pi-dot" style="background:#10B981"></div>Siempre <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">&lt;Image&gt;</code> de Next.js — WebP automático</div>
+      <div class="pi"><div class="pi-dot" style="background:#10B981"></div>Hero: max 80KB · Galería: max 60KB · Logos: SVG inline</div>
+      <div class="pi"><div class="pi-dot" style="background:#10B981"></div><code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">priority={true}</code> solo en Hero image (LCP element)</div>
+      <div class="pi"><div class="pi-dot" style="background:#10B981"></div>Siempre <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">width</code> + <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">height</code> → CLS = 0</div>
+      <div class="pi"><div class="pi-dot" style="background:#10B981"></div>Convertir con <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">squoosh.app</code> (gratis) antes de subir</div>
+    </div>
+  </div>
+  <div class="pg-card">
+    <div class="pg-icon" style="background:rgba(59,130,246,.1);">⚡</div>
+    <div class="pg-title">JAVASCRIPT MÍNIMO</div>
+    <div class="pg-items">
+      <div class="pi"><div class="pi-dot" style="background:#3B82F6"></div>Server Components por defecto — 0 JS al cliente</div>
+      <div class="pi"><div class="pi-dot" style="background:#3B82F6"></div><code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">'use client'</code> solo en Hero · Gallery · Testimonials · Contact</div>
+      <div class="pi"><div class="pi-dot" style="background:#3B82F6"></div>GSAP import solo en componentes que lo usan (tree shaking)</div>
+      <div class="pi"><div class="pi-dot" style="background:#3B82F6"></div>Embla (3KB) vs Swiper (40KB) — misma funcionalidad, 13× menos peso</div>
+      <div class="pi"><div class="pi-dot" style="background:#3B82F6"></div>FAQ con <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">&lt;details&gt;</code> nativo — 0KB JS adicional</div>
+    </div>
+  </div>
+  <div class="pg-card">
+    <div class="pg-icon" style="background:rgba(245,158,11,.1);">🔤</div>
+    <div class="pg-title">FUENTES SIN CLS</div>
+    <div class="pg-items">
+      <div class="pi"><div class="pi-dot" style="background:#F59E0B"></div><code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">next/font/google</code> con <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">display: 'swap'</code></div>
+      <div class="pi"><div class="pi-dot" style="background:#F59E0B"></div>Next.js descarga fuentes en build time — sin red en runtime</div>
+      <div class="pi"><div class="pi-dot" style="background:#F59E0B"></div>Solo 2 fuentes: display + body — no más</div>
+      <div class="pi"><div class="pi-dot" style="background:#F59E0B"></div>Variables CSS: <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">--font-display</code> + <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">--font-body</code></div>
+    </div>
+  </div>
+  <div class="pg-card">
+    <div class="pg-icon" style="background:rgba(244,63,94,.1);">📊</div>
+    <div class="pg-title">TARGETS VERIFICABLES</div>
+    <div class="pg-items">
+      <div class="pi"><div class="pi-dot" style="background:#F43F5E"></div><strong>LCP &lt; 2.5s</strong> — objetivo real: &lt;1.8s con Vercel Edge CDN</div>
+      <div class="pi"><div class="pi-dot" style="background:#F43F5E"></div><strong>CLS = 0.0</strong> — width/height en todas las imágenes</div>
+      <div class="pi"><div class="pi-dot" style="background:#F43F5E"></div><strong>INP &lt; 200ms</strong> — sin bloquear main thread con JS</div>
+      <div class="pi"><div class="pi-dot" style="background:#F43F5E"></div><strong>PageSpeed &gt;90 móvil</strong> — medir en URL de Vercel Preview</div>
+      <div class="pi"><div class="pi-dot" style="background:#F43F5E"></div>Verificar: <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">pagespeed.web.dev</code> + <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:3px;">lighthouse --view</code></div>
+    </div>
+  </div>
+</div>
+
+<div class="reveal">
+  <div class="tip tip-green"><div class="tip-icon">✅</div><div class="tip-body"><strong>Vercel hace el 80% del trabajo</strong>Al hacer deploy, el Edge CDN distribuye desde servidores cercanos. Con Cloudflare encima, TTFB &lt;200ms sin tocar código. Esto solo suma 15–20 puntos en PageSpeed automáticamente.</div></div>
+  <div class="tip tip-yellow"><div class="tip-icon">⚠️</div><div class="tip-body"><strong>GSAP en Server Components = error de hidratación</strong>GSAP accede al DOM — siempre necesita <code style="font-family:var(--font-m);font-size:.72rem;background:rgba(245,158,11,.1);padding:1px 5px;border-radius:3px;">'use client'</code> en el componente. Si lo olvidas, Next.js lanza un error difícil de debuggear en producción.</div></div>
+  <div class="tip tip-blue"><div class="tip-icon">💡</div><div class="tip-body"><strong>Cursor AI en modo Compositor = x3 velocidad</strong>Pega el screenshot del diseño de Fase 05 y escribe "Construye este componente en Next.js 15 + Tailwind v4 + GSAP". Genera el 80% del código. Solo ajustas los datos reales del cliente y los timings de animación.</div></div>
+</div>
+
+<!-- ══ 07 CHECKLIST ══ -->
+<div class="si reveal">
+  <div class="si-l">
+    <div class="si-tag">07 — Cierre de fase</div>
+    <div class="si-title">CHECKLIST<br>DE CIERRE</div>
+  </div>
+  <div class="si-desc">No avanzar a Fase 07 (SEO Técnico) hasta completar todos los items. Cada uno es no negociable.</div>
+</div>
+
+<div class="ckl reveal">
+  <div class="ckl-hd">
+    <div class="ckl-title">CHECKLIST — FASE 06 COMPLETADA CUANDO...</div>
+    <div class="ckl-prog">14 items para avanzar a Fase 07</div>
+  </div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Proyecto Next.js 15 corriendo sin errores en localhost:3000</div><div class="ckl-sub">TypeScript · Tailwind v4 · shadcn/ui configurados y funcionando</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">layout.tsx con fuentes next/font, meta tags y Schema JSON-LD</div><div class="ckl-sub">Dentist schema insertado · validar en Rich Results Test</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Hero con animación GSAP y CTA WhatsApp funcional</div><div class="ckl-sub">Número real del consultorio en .env.local verificado</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Sección Servicios con los 6 servicios reales y precios en soles</div><div class="ckl-sub">ScrollTrigger stagger funcionando al hacer scroll</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Galería Antes/Después con fotos reales del cliente</div><div class="ckl-sub">Mínimo 6 casos · todas WebP · &lt;60KB · lightbox funciona</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Testimonios reales con foto, nombre y barrio de Pucallpa</div><div class="ckl-sub">Mínimo 5 testimonios · Embla Carousel sin errores</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">FAQ con schema FAQPage JSON-LD integrado</div><div class="ckl-sub">8 preguntas del análisis de Fase 02 · 0KB JS adicional</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Formulario: RHF + Zod + Resend API probado con lead real</div><div class="ckl-sub">Email llegó al correo del consultorio · WhatsApp se abre</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Botón WhatsApp flotante visible solo en móvil</div><div class="ckl-sub">Aparece después de 3s · pulso animado · md:hidden correcto</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">PageSpeed Insights &gt;90 en móvil verificado</div><div class="ckl-sub">Medir con URL de Vercel Preview — no con localhost</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Testing Chrome Android en 4G throttled sin errores</div><div class="ckl-sub">DevTools → Network → "Slow 4G" · 0 errores en consola</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Testing Safari iOS (BrowserStack o iPhone real)</div><div class="ckl-sub">Todos los clics y animaciones funcionan en iOS</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Schema JSON-LD validado en Google Rich Results Test</div><div class="ckl-sub">search.google.com/test/rich-results · 0 errores · 0 warnings</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Deploy en Vercel Preview URL para revisión del cliente</div><div class="ckl-sub">URL preview compartida con el cliente para aprobación final</div></div></div>
+  </div>
+</div>
+
+<!-- DELIVERABLE -->
+<div class="del reveal">
+  <div>
+    <div class="del-lbl">Entregables de la Fase 06</div>
+    <div class="del-title">¿QUÉ RECIBES<br>AL TERMINAR?</div>
+    <div class="del-items">
+      <div class="di">Landing funcional en Next.js 15 — código propietario en GitHub</div>
+      <div class="di">Deploy Preview en Vercel para revisión del cliente antes del lanzamiento</div>
+      <div class="di">Formulario de leads activo: emails llegando al consultorio via Resend</div>
+      <div class="di">Botón WhatsApp flotante funcionando en todos los móviles Android/iOS</div>
+      <div class="di">PageSpeed &gt;90 verificado en móvil con 4G simulado</div>
+      <div class="di">Schema JSON-LD Dentist + FAQPage validado por Google Rich Results</div>
+      <div class="di">Reporte de testing cross-browser (Android + iOS + Desktop)</div>
+      <div class="di">Checklist de Fase 07 desbloqueado — SEO Técnico On-Page</div>
+    </div>
+  </div>
+  <div class="del-right">
+    <div class="dcard"><div class="dcard-lbl">Duración total</div><div class="dcard-val">5–10 días hábiles</div></div>
+    <div class="dcard"><div class="dcard-lbl">IA principal</div><div class="dcard-val">Cursor AI — ×3 velocidad</div></div>
+    <div class="dcard"><div class="dcard-lbl">Costo del stack</div><div class="dcard-val">$20/mes (solo Cursor AI)</div></div>
+    <div class="dcard" style="border-color:rgba(59,130,246,.25);background:rgba(59,130,246,.06);">
+      <div class="dcard-lbl">Siguiente fase</div>
+      <div class="dcard-val" style="color:#3B82F6;">Fase 07 → SEO Técnico</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-l">FASE 06 / 10 · DESARROLLO FRONTEND · NEXT.JS 15 + GSAP + CURSOR AI · PUCALLPA 2026</div>
+  <div class="footer-nav">
+    <a href="fase-05-diseno-ui-alta-fidelidad.html">← F05</a>
+    <a href="index.html">Índice</a>
+    <a href="fase-06-desarrollo-frontend.html" class="cur-page">F06</a>
+    <a href="fase-07-seo-tecnico.html">F07 →</a>
+  </div>
+  <div class="footer-r">SIGUIENTE → FASE 07: SEO TÉCNICO ON-PAGE ›</div>
+</footer>
+
+<script>
+/* CANVAS */
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();
+window.addEventListener('resize',rsz);
+const C=['#3B82F6','#00C2FF','#7C3AED','#10B981','#F43F5E'];
+const pts=Array.from({length:70},()=>({
+  x:Math.random()*cv.width,y:Math.random()*cv.height,
+  vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,
+  r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],
+  a:Math.random()*.4+.07
+}));
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;
+    if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();
+  });
+  cx.globalAlpha=1;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);
+    cx.strokeStyle=`rgba(59,130,246,${.02*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* CURSOR */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+
+/* REVEAL */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*50);});
+},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* STEP STAGGER */
+document.querySelectorAll('.step').forEach((s,i)=>{
+  s.style.opacity='0';s.style.transform='translateX(-10px)';
+  s.style.transition=`opacity .4s ease ${i*.08}s,transform .4s ease ${i*.08}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){s.style.opacity='1';s.style.transform='translateX(0)';}},{threshold:.08});
+  o.observe(s);
+});
+
+/* COMPONENT CARDS STAGGER */
+document.querySelectorAll('.cc').forEach((c,i)=>{
+  c.style.opacity='0';c.style.transform='translateY(10px)';
+  c.style.transition=`opacity .35s ease ${i*.055}s,transform .35s ease ${i*.055}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){c.style.opacity='1';c.style.transform='translateY(0)';}},{threshold:.1});
+  o.observe(c);
+});
+</script>
+</body>
+</html>

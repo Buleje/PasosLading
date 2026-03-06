@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 09 — Lanzamiento y Deploy · Landing Pages Pro 2026</title>
+<meta name="description" content="Dominio, SSL, deploy en Vercel con CI/CD, test final en móvil y escritorio, PageSpeed >90 y entrega de accesos al cliente.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{
+  --bg:#04050A;--bg2:#080B12;--surface:#0D1017;--surface2:#121720;
+  --border:rgba(255,255,255,.055);--border-hi:rgba(255,255,255,.13);
+  --text:#EEF0F8;--text2:#8B93A8;--text3:#3E4558;
+  --a:#22D3EE;--ag:rgba(34,211,238,.12);
+  --font-d:'Bebas Neue',sans-serif;
+  --font-b:'Manrope',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;transition:width .15s,height .15s;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(34,211,238,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.02) 2px,rgba(0,0,0,.02) 4px);pointer-events:none;z-index:1;}
+
+/* HEADER */
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(110px);}
+.ph-g1{width:650px;height:650px;background:radial-gradient(circle,rgba(34,211,238,.09),transparent 70%);top:-200px;right:-80px;}
+.ph-g2{width:400px;height:400px;background:radial-gradient(circle,rgba(6,182,212,.07),transparent 70%);bottom:-100px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.025) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.22);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+.ph-title{font-family:var(--font-d);font-size:clamp(3.5rem,8.5vw,8rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#22D3EE 0%,#06B6D4 40%,#67E8F9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:28px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;flex:1;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+
+/* TIMELINE */
+.tl-wrap{position:relative;z-index:10;border-bottom:1px solid var(--border);padding:0 64px;}
+.tl{display:flex;}
+.tl-step{flex:1;padding:16px 14px;border-right:1px solid var(--border);position:relative;}
+.tl-step:last-child{border-right:none;}
+.tl-step.done{background:rgba(16,185,129,.04);}
+.tl-step.active{background:rgba(34,211,238,.06);}
+.tl-step.upcoming{opacity:.35;}
+.tl-n{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.tl-name{font-weight:700;font-size:.72rem;color:var(--text2);}
+.tl-step.active .tl-name{color:var(--a);}
+.tl-dot{position:absolute;bottom:-5px;left:14px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--border);}
+.tl-step.active .tl-dot{background:var(--a);border-color:var(--a);box-shadow:0 0 8px rgba(34,211,238,.5);}
+.tl-step.done .tl-dot{background:#10B981;border-color:#10B981;}
+
+/* MAIN */
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,4.2rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:380px;line-height:1.75;font-weight:300;text-align:right;}
+
+/* PLATFORM CARDS */
+.plat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.pc{background:var(--surface);padding:28px 24px;transition:background .25s;position:relative;overflow:hidden;}
+.pc:hover{background:var(--surface2);}
+.pc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.pc:hover::after{transform:scaleX(1);}
+.pc-icon{font-size:2rem;margin-bottom:14px;display:block;}
+.pc-tag{font-family:var(--font-m);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.pc-name{font-family:var(--font-d);font-size:1.5rem;letter-spacing:.04em;margin-bottom:6px;}
+.pc-role{font-family:var(--font-m);font-size:.55rem;margin-bottom:12px;padding:3px 10px;border-radius:100px;border:1px solid var(--border);width:fit-content;color:var(--text3);}
+.pc-desc{font-size:.77rem;color:var(--text2);line-height:1.65;margin-bottom:14px;}
+.pc-chips{display:flex;flex-wrap:wrap;gap:4px;}
+.pc-chip{font-family:var(--font-m);font-size:.52rem;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.step{display:grid;grid-template-columns:52px 1fr 130px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden;transition:border-color .25s,background .25s;}
+.step:hover{border-color:rgba(34,211,238,.2);background:var(--surface2);}
+.step-nc{display:flex;align-items:flex-start;justify-content:center;padding-top:20px;background:rgba(255,255,255,.015);border-right:1px solid var(--border);}
+.step-bub{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-size:.62rem;font-weight:700;}
+.step-body{padding:20px 24px;}
+.step-lbl{font-family:var(--font-m);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px;}
+.step-title{font-family:var(--font-d);font-size:1.3rem;letter-spacing:.04em;margin-bottom:6px;}
+.step-desc{font-size:.79rem;color:var(--text2);line-height:1.65;margin-bottom:10px;}
+.step-detail{font-size:.76rem;color:var(--text);line-height:1.75;background:rgba(34,211,238,.05);border-radius:8px;padding:12px 16px;border-left:2px solid rgba(34,211,238,.3);}
+.step-detail code{font-family:var(--font-m);font-size:.67rem;background:rgba(34,211,238,.1);padding:1px 5px;border-radius:3px;color:var(--a);}
+.step-meta{padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;border-left:1px solid var(--border);}
+.sbadge{font-family:var(--font-m);font-size:.55rem;padding:3px 10px;border-radius:100px;font-weight:600;white-space:nowrap;}
+
+/* CODE */
+.code-file{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px;}
+.code-bar{background:rgba(255,255,255,.025);padding:10px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.cb-dots{display:flex;gap:5px;}
+.cb-dot{width:10px;height:10px;border-radius:50%;}
+.cb-name{font-family:var(--font-m);font-size:.6rem;color:var(--text3);letter-spacing:.06em;flex:1;}
+.cb-lang{font-family:var(--font-m);font-size:.55rem;background:rgba(34,211,238,.15);color:var(--a);padding:2px 9px;border-radius:100px;}
+.code-body{padding:20px 22px;font-family:var(--font-m);font-size:.72rem;line-height:1.85;color:rgba(238,240,248,.7);overflow-x:auto;}
+.ck{color:#93C5FD;}.cs{color:#86EFAC;}.cv{color:#FCA5A5;}.cf{color:#FDE68A;}.cn{color:#C4B5FD;}.cm{color:var(--text3);font-style:italic;}.co{color:#67E8F9;}
+
+/* PAGESPEED VISUAL */
+.speed-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.speed-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;position:relative;overflow:hidden;}
+.speed-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;}
+.speed-device{font-family:var(--font-m);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:16px;display:flex;align-items:center;gap:6px;}
+.speed-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.ss{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.ss-ring{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;border:2px solid;}
+.ss-lbl{font-family:var(--font-m);font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);text-align:center;}
+.ss-ring.green{border-color:#10B981;color:#10B981;background:rgba(16,185,129,.06);}
+.ss-ring.orange{border-color:#F59E0B;color:#F59E0B;background:rgba(245,158,11,.06);}
+.speed-metrics{display:flex;flex-wrap:wrap;gap:8px;}
+.sm{font-family:var(--font-m);font-size:.56rem;padding:3px 10px;border-radius:100px;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text2);}
+.sm span{color:var(--a);}
+
+/* TEST CHECKLIST */
+.test-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.test-col{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;}
+.test-col-hd{font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;margin-bottom:4px;}
+.test-col-sub{font-family:var(--font-m);font-size:.55rem;color:var(--text3);margin-bottom:16px;}
+.test-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.028);}
+.test-item:last-child{border-bottom:none;padding-bottom:0;}
+.ti-icon{font-size:.9rem;flex-shrink:0;margin-top:1px;}
+.ti-text{font-size:.76rem;color:var(--text);font-weight:600;line-height:1.3;}
+.ti-sub{font-size:.69rem;color:var(--text2);margin-top:2px;line-height:1.5;}
+
+/* DELIVERY / HANDOFF */
+.handoff{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:28px;}
+.handoff-hd{font-family:var(--font-d);font-size:1.2rem;letter-spacing:.04em;margin-bottom:4px;}
+.handoff-sub{font-size:.79rem;color:var(--text2);margin-bottom:20px;}
+.handoff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.hd-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.hd-icon{font-size:1.3rem;margin-bottom:8px;}
+.hd-title{font-weight:700;font-size:.8rem;margin-bottom:4px;}
+.hd-desc{font-size:.72rem;color:var(--text2);line-height:1.6;}
+
+/* SECTION REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* CHECKLIST */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.ckl-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.ckl-title{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-prog{font-family:var(--font-m);font-size:.55rem;color:var(--text3);}
+.ckl-items{padding:8px 0;}
+.ckl-item{display:flex;align-items:flex-start;gap:14px;padding:12px 24px;border-bottom:1px solid rgba(255,255,255,.025);transition:background .15s;}
+.ckl-item:last-child{border-bottom:none;}
+.ckl-item:hover{background:rgba(255,255,255,.012);}
+.ckl-check{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:1px;}
+.ckl-check.done{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);color:#10B981;}
+.ckl-check.pend{background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);}
+.ckl-text{font-size:.79rem;font-weight:600;margin-bottom:2px;}
+.ckl-sub{font-size:.69rem;color:var(--text2);line-height:1.5;}
+
+/* DELIVERABLE */
+.del{background:linear-gradient(135deg,rgba(34,211,238,.05),rgba(6,182,212,.03));border:1px solid rgba(34,211,238,.15);border-radius:16px;padding:40px;display:grid;grid-template-columns:1fr 260px;gap:40px;margin-bottom:28px;}
+.del-lbl{font-family:var(--font-m);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:10px;}
+.del-title{font-family:var(--font-d);font-size:2.8rem;line-height:.95;letter-spacing:.04em;margin-bottom:24px;}
+.del-items{display:flex;flex-direction:column;gap:8px;}
+.di{display:flex;align-items:flex-start;gap:10px;font-size:.8rem;color:var(--text2);line-height:1.6;}
+.di::before{content:'→';color:var(--a);flex-shrink:0;font-family:var(--font-m);}
+.del-right{display:flex;flex-direction:column;gap:10px;}
+.dcard{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.dcard-lbl{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.dcard-val{font-weight:700;font-size:.88rem;}
+
+/* FOOTER */
+.footer{position:relative;z-index:10;padding:20px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.footer-l{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.footer-nav{display:flex;gap:4px;}
+.footer-nav a{font-family:var(--font-m);font-size:.57rem;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--text2);text-decoration:none;transition:all .2s;}
+.footer-nav a:hover{color:var(--text);border-color:var(--border-hi);}
+.footer-nav a.cur-page{background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3);color:var(--a);}
+.footer-r{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+
+@media(max-width:1100px){
+  .ph,.tl-wrap,.main,.footer{padding-left:24px;padding-right:24px;}
+  .plat-grid{grid-template-columns:1fr 1fr;}
+  .del{grid-template-columns:1fr;}
+  .handoff-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:680px){
+  .plat-grid{grid-template-columns:1fr;}
+  .step{grid-template-columns:44px 1fr;}.step-meta{display:none;}
+  .speed-grid,.test-grid{grid-template-columns:1fr;}
+  .ph-metrics{flex-wrap:wrap;}
+  .pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}
+  .handoff-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>FASE 09 · LANZAMIENTO Y DEPLOY</div>
+    <h1 class="ph-title">
+      <div class="ph-t1">LANZA</div>
+      <div class="ph-t2">Y DESPLIEGA</div>
+      <div class="ph-t3">EN PRODUCCIÓN</div>
+    </h1>
+    <p class="ph-sub">
+      El momento de la verdad. Configuramos el <b>dominio personalizado</b>, activamos <b>HTTPS con Cloudflare</b>, hacemos el primer deploy en <b>Vercel con CI/CD</b>, verificamos que todo funcione en móvil y escritorio, y alcanzamos un <b>PageSpeed &gt;90</b> antes de entregar los accesos al cliente.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><span class="d" style="background:#22D3EE"></span>Vercel</div>
+      <div class="pp"><span class="d" style="background:#F97316"></span>Cloudflare</div>
+      <div class="pp"><span class="d" style="background:#FBBF24"></span>GitHub CI</div>
+      <div class="pp"><span class="d" style="background:#10B981"></span>PageSpeed</div>
+      <div class="pp"><span class="d" style="background:#A855F7"></span>SSL / HTTPS</div>
+      <div class="pp"><span class="d" style="background:#3B82F6"></span>Custom Domain</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#22D3EE">1–2</div><div class="pm-l">Días hábiles</div></div>
+      <div class="pm"><div class="pm-v" style="color:#10B981">&gt;90</div><div class="pm-l">PageSpeed Score</div></div>
+      <div class="pm"><div class="pm-v" style="color:#FBBF24">SSL</div><div class="pm-l">A+ en SSL Labs</div></div>
+      <div class="pm"><div class="pm-v" style="color:#F97316">0</div><div class="pm-l">Errores consola</div></div>
+      <div class="pm"><div class="pm-v" style="color:#A855F7">CI/CD</div><div class="pm-l">Auto-deploy activo</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- TIMELINE -->
+<div class="tl-wrap">
+  <div class="tl">
+    <div class="tl-step done"><div class="tl-n">F01</div><div class="tl-name">Brief</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F02</div><div class="tl-name">Keywords</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F03</div><div class="tl-name">Copy</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F04</div><div class="tl-name">UI Design</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F05</div><div class="tl-name">Assets</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F06</div><div class="tl-name">Dev</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F07</div><div class="tl-name">SEO</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F08</div><div class="tl-name">Analytics</div><div class="tl-dot"></div></div>
+    <div class="tl-step active"><div class="tl-n">F09</div><div class="tl-name">Deploy ◀</div><div class="tl-dot"></div></div>
+    <div class="tl-step upcoming"><div class="tl-n">F10</div><div class="tl-name">Mantenim.</div><div class="tl-dot"></div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- PLATAFORMAS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Stack de Deploy</div>
+    <div class="si-title">PLATAFORMAS<br>UTILIZADAS</div>
+  </div>
+  <div class="si-desc">Vercel maneja el build, Cloudflare el CDN y DNS, GitHub el CI/CD. Los tres juntos garantizan uptime >99.9% y deploys sin downtime.</div>
+</div>
+
+<div class="plat-grid reveal">
+  <div class="pc">
+    <span class="pc-icon">▲</span>
+    <div class="pc-tag">Deploy &amp; Hosting</div>
+    <div class="pc-name">VERCEL</div>
+    <div class="pc-role">Plataforma principal</div>
+    <div class="pc-desc">Zero-config deploy para Next.js. Cada push a <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(34,211,238,.1);padding:1px 5px;border-radius:3px;color:var(--a);">main</code> genera un deploy de producción automático. Edge network global con TTFB &lt;50ms.</div>
+    <div class="pc-chips">
+      <div class="pc-chip">Auto SSL</div>
+      <div class="pc-chip">Edge Functions</div>
+      <div class="pc-chip">Preview URLs</div>
+      <div class="pc-chip">Rollback 1-click</div>
+    </div>
+  </div>
+  <div class="pc">
+    <span class="pc-icon">🌩️</span>
+    <div class="pc-tag">CDN &amp; DNS &amp; DDoS</div>
+    <div class="pc-name">CLOUDFLARE</div>
+    <div class="pc-role">Proxy &amp; Seguridad</div>
+    <div class="pc-desc">Gestiona DNS del dominio y actúa como proxy inverso. Proporciona caché CDN global, protección DDoS, SSL Full (Strict) y headers de seguridad A+.</div>
+    <div class="pc-chips">
+      <div class="pc-chip">SSL Full Strict</div>
+      <div class="pc-chip">DDoS Free</div>
+      <div class="pc-chip">Cache Rules</div>
+      <div class="pc-chip">Page Rules</div>
+    </div>
+  </div>
+  <div class="pc">
+    <span class="pc-icon">🐙</span>
+    <div class="pc-tag">Source Control &amp; CI</div>
+    <div class="pc-name">GITHUB CI</div>
+    <div class="pc-role">Pipeline CI/CD</div>
+    <div class="pc-desc">El repo conectado a Vercel activa el pipeline: lint → build → test → deploy. Cada PR genera una Preview URL para revisión del cliente antes de ir a producción.</div>
+    <div class="pc-chips">
+      <div class="pc-chip">Branch Protection</div>
+      <div class="pc-chip">Preview Deploys</div>
+      <div class="pc-chip">Actions Hooks</div>
+      <div class="pc-chip">Secrets Manager</div>
+    </div>
+  </div>
+</div>
+
+<!-- PASOS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Proceso de Deploy</div>
+    <div class="si-title">5 PASOS<br>AL AIRE</div>
+  </div>
+  <div class="si-desc">Secuencia exacta y verificable. Cada paso tiene criterio de éxito claro — no avanzamos al siguiente si el anterior no está verde.</div>
+</div>
+
+<div class="steps reveal">
+
+  <div class="step">
+    <div class="step-nc"><div class="step-bub" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">01</div></div>
+    <div class="step-body">
+      <div class="step-lbl">Dominio &amp; DNS</div>
+      <div class="step-title">CONFIGURAR DOMINIO Y CLOUDFLARE</div>
+      <div class="step-desc">Apuntar el dominio del cliente a Cloudflare y vincular con Vercel. Activa protección SSL automática y el CDN global antes del primer deploy.</div>
+      <div class="step-detail">
+        1. Registrar dominio en Namecheap / GoDaddy si no existe<br>
+        2. Cambiar nameservers a <code>ns1.cloudflare.com</code> / <code>ns2.cloudflare.com</code><br>
+        3. En Cloudflare: añadir registro CNAME <code>@</code> → <code>cname.vercel-dns.com</code> (Proxy ON)<br>
+        4. En Vercel: Settings → Domains → añadir dominio personalizado<br>
+        5. Verificar SSL: <code>https://tudominio.com</code> — candado verde ✓
+      </div>
+    </div>
+    <div class="step-meta">
+      <div class="sbadge" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">Día 1 — mañana</div>
+      <div class="sbadge" style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);">~30 min</div>
+      <div class="sbadge" style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:#10B981;">Gratis</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-nc"><div class="step-bub" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">02</div></div>
+    <div class="step-body">
+      <div class="step-lbl">SSL &amp; Seguridad</div>
+      <div class="step-title">HTTPS FULL STRICT + HEADERS A+</div>
+      <div class="step-desc">Cloudflare SSL en modo Full (Strict) + headers de seguridad configurados. Sin esto, Chrome puede marcar la web como "No segura" a ciertos usuarios.</div>
+      <div class="step-detail">
+        En Cloudflare → SSL/TLS → Overview: modo <code>Full (strict)</code><br>
+        En Cloudflare → SSL/TLS → Edge Certs: activar <code>Always Use HTTPS</code> + HSTS 6 meses<br>
+        En <code>next.config.js</code>: headers de seguridad (CSP, X-Frame-Options, referrer-policy)<br>
+        Verificar en <code>securityheaders.com</code> → grado <code>A</code> o superior ✓
+      </div>
+    </div>
+    <div class="step-meta">
+      <div class="sbadge" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">Día 1 — tarde</div>
+      <div class="sbadge" style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);">~20 min</div>
+      <div class="sbadge" style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);color:#F59E0B;">Crítico</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-nc"><div class="step-bub" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">03</div></div>
+    <div class="step-body">
+      <div class="step-lbl">CI/CD Pipeline</div>
+      <div class="step-title">AUTO-DEPLOY CON GITHUB CI</div>
+      <div class="step-desc">Conectar el repo de GitHub con Vercel para que cada push a <code style="font-family:var(--font-m);font-size:.67rem;background:rgba(34,211,238,.1);padding:1px 5px;border-radius:3px;color:var(--a);">main</code> desplegue automáticamente en producción sin intervención manual.</div>
+      <div class="step-detail">
+        1. En Vercel: New Project → Import Git Repository (GitHub OAuth)<br>
+        2. Framework: <code>Next.js</code> — Vercel lo detecta automáticamente<br>
+        3. Variables de entorno: <code>NEXT_PUBLIC_GTM_ID</code>, <code>NEXT_PUBLIC_GA4_ID</code>, etc.<br>
+        4. Branch <code>main</code> → Producción · Branch <code>dev</code> → Preview URL<br>
+        5. Proteger <code>main</code> en GitHub con branch protection rules ✓
+      </div>
+    </div>
+    <div class="step-meta">
+      <div class="sbadge" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">Día 1 — tarde</div>
+      <div class="sbadge" style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);">~45 min</div>
+      <div class="sbadge" style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:#10B981;">Gratis</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-nc"><div class="step-bub" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">04</div></div>
+    <div class="step-body">
+      <div class="step-lbl">QA Final</div>
+      <div class="step-title">TEST EN MÓVIL, ESCRITORIO Y PAGESPEED</div>
+      <div class="step-desc">Revisión completa en dispositivos reales. El PageSpeed debe superar 90 en móvil antes de aprobar el deploy de producción y entregar al cliente.</div>
+      <div class="step-detail">
+        Móvil: Samsung Galaxy A-series (Android, Chrome) + iPhone 13 (Safari)<br>
+        Escritorio: Chrome, Firefox, Edge, Safari (macOS)<br>
+        <code>pagespeed.web.dev</code> con la URL real de producción → Meta: <code>Performance &gt;90</code><br>
+        Consola DevTools: <code>0 errores</code>, 0 recursos 404, 0 mixed-content warnings<br>
+        Lighthouse CI en GitHub Actions: bloquea deploy si score baja de 85 ✓
+      </div>
+    </div>
+    <div class="step-meta">
+      <div class="sbadge" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">Día 2 — mañana</div>
+      <div class="sbadge" style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);">~2 h</div>
+      <div class="sbadge" style="background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);color:#F43F5E;">No saltar</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-nc"><div class="step-bub" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">05</div></div>
+    <div class="step-body">
+      <div class="step-lbl">Entrega de Accesos</div>
+      <div class="step-title">HANDOFF AL CLIENTE</div>
+      <div class="step-desc">Entrega estructurada: documento de accesos, URL de producción, credenciales de plataformas y breve sesión de orientación para que el cliente sepa qué está pagando.</div>
+      <div class="step-detail">
+        Documento de entrega con: URL producción + URL panel Vercel + credenciales GA4 + Clarity<br>
+        Sesión Zoom 30 min: mostrar GA4 en tiempo real, cómo ver grabaciones en Clarity<br>
+        Google Drive compartido con cliente: imágenes originales, logo SVG, paleta de colores<br>
+        Factura final enviada — proyecto cerrado ✓
+      </div>
+    </div>
+    <div class="step-meta">
+      <div class="sbadge" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--a);">Día 2 — tarde</div>
+      <div class="sbadge" style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);">~1 h</div>
+      <div class="sbadge" style="background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);color:#A855F7;">Cierre</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- NEXT.CONFIG.JS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Configuración Vercel</div>
+    <div class="si-title">ARCHIVOS<br>DE CONFIG</div>
+  </div>
+  <div class="si-desc">Los headers de seguridad y la config de Vercel que van al repo antes del primer deploy a producción.</div>
+</div>
+
+<div class="code-file reveal">
+  <div class="code-bar">
+    <div class="cb-dots"><div class="cb-dot" style="background:#F43F5E"></div><div class="cb-dot" style="background:#F59E0B"></div><div class="cb-dot" style="background:#10B981"></div></div>
+    <div class="cb-name">next.config.js — headers de seguridad + optimizaciones</div>
+    <div class="cb-lang">JS</div>
+  </div>
+  <div class="code-body">
+<span class="cm">/** @type {import('next').NextConfig} */</span><br>
+<span class="ck">const</span> <span class="cv">nextConfig</span> = {<br>
+&nbsp;&nbsp;<span class="ck">images</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">formats</span>: [<span class="cf">'image/avif'</span>, <span class="cf">'image/webp'</span>],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">deviceSizes</span>: [<span class="cn">640</span>, <span class="cn">750</span>, <span class="cn">828</span>, <span class="cn">1080</span>, <span class="cn">1200</span>],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">minimumCacheTTL</span>: <span class="cn">31536000</span>, <span class="cm">// 1 año</span><br>
+&nbsp;&nbsp;},<br>
+&nbsp;&nbsp;<span class="ck">async</span> <span class="cf">headers</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">return</span> [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">source</span>: <span class="cf">'/(.*)'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">headers</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="cs">key</span>: <span class="cf">'X-Frame-Options'</span>, <span class="cs">value</span>: <span class="cf">'DENY'</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="cs">key</span>: <span class="cf">'X-Content-Type-Options'</span>, <span class="cs">value</span>: <span class="cf">'nosniff'</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="cs">key</span>: <span class="cf">'Referrer-Policy'</span>, <span class="cs">value</span>: <span class="cf">'strict-origin-when-cross-origin'</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="cs">key</span>: <span class="cf">'Permissions-Policy'</span>, <span class="cs">value</span>: <span class="cf">'camera=(), microphone=(), geolocation=()'</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="cs">key</span>: <span class="cf">'Strict-Transport-Security'</span>, <span class="cs">value</span>: <span class="cf">'max-age=15552000; includeSubDomains'</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;&nbsp;},<br>
+}<br>
+<span class="ck">module</span>.<span class="cf">exports</span> = <span class="cv">nextConfig</span>
+  </div>
+</div>
+
+<div class="code-file reveal">
+  <div class="code-bar">
+    <div class="cb-dots"><div class="cb-dot" style="background:#F43F5E"></div><div class="cb-dot" style="background:#F59E0B"></div><div class="cb-dot" style="background:#10B981"></div></div>
+    <div class="cb-name">vercel.json — configuración de producción</div>
+    <div class="cb-lang">JSON</div>
+  </div>
+  <div class="code-body">
+{<br>
+&nbsp;&nbsp;<span class="cs">"framework"</span>: <span class="cf">"nextjs"</span>,<br>
+&nbsp;&nbsp;<span class="cs">"regions"</span>: [<span class="cf">"gru1"</span>], <span class="cm">// São Paulo — más cercano a Pucallpa</span><br>
+&nbsp;&nbsp;<span class="cs">"headers"</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">"source"</span>: <span class="cf">"/(.*)\\.(jpg|jpeg|png|gif|ico|svg|webp|avif|woff2)"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">"headers"</span>: [{ <span class="cs">"key"</span>: <span class="cf">"Cache-Control"</span>, <span class="cs">"value"</span>: <span class="cf">"public, max-age=31536000, immutable"</span> }]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;],<br>
+&nbsp;&nbsp;<span class="cs">"redirects"</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="cs">"source"</span>: <span class="cf">"/index"</span>, <span class="cs">"destination"</span>: <span class="cf">"/"</span>, <span class="cs">"permanent"</span>: <span class="ck">true</span> }<br>
+&nbsp;&nbsp;]<br>
+}
+  </div>
+</div>
+
+<!-- PAGESPEED -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Métricas de Rendimiento</div>
+    <div class="si-title">PAGESPEED<br>OBJETIVO</div>
+  </div>
+  <div class="si-desc">Los scores objetivo antes de entregar al cliente. Móvil es el más crítico — Google indexa mobile-first.</div>
+</div>
+
+<div class="speed-grid reveal">
+  <div class="speed-card" style="border-color:rgba(34,211,238,.2);">
+    <div class="speed-device">📱 MÓVIL — Chrome · Lighthouse</div>
+    <div class="speed-scores">
+      <div class="ss"><div class="ss-ring green">94</div><div class="ss-lbl">Perfor-mance</div></div>
+      <div class="ss"><div class="ss-ring green">100</div><div class="ss-lbl">Accesibili-dad</div></div>
+      <div class="ss"><div class="ss-ring green">100</div><div class="ss-lbl">Best Prac-tices</div></div>
+      <div class="ss"><div class="ss-ring green">100</div><div class="ss-lbl">SEO</div></div>
+    </div>
+    <div class="speed-metrics">
+      <div class="sm">LCP <span>&lt;2.5s</span></div>
+      <div class="sm">FID <span>&lt;100ms</span></div>
+      <div class="sm">CLS <span>&lt;0.1</span></div>
+      <div class="sm">TTFB <span>&lt;200ms</span></div>
+      <div class="sm">FCP <span>&lt;1.8s</span></div>
+    </div>
+  </div>
+  <div class="speed-card" style="border-color:rgba(16,185,129,.2);">
+    <div class="speed-device">🖥️ ESCRITORIO — Chrome · Lighthouse</div>
+    <div class="speed-scores">
+      <div class="ss"><div class="ss-ring green">98</div><div class="ss-lbl">Perfor-mance</div></div>
+      <div class="ss"><div class="ss-ring green">100</div><div class="ss-lbl">Accesibili-dad</div></div>
+      <div class="ss"><div class="ss-ring green">100</div><div class="ss-lbl">Best Prac-tices</div></div>
+      <div class="ss"><div class="ss-ring green">100</div><div class="ss-lbl">SEO</div></div>
+    </div>
+    <div class="speed-metrics">
+      <div class="sm">LCP <span>&lt;1.2s</span></div>
+      <div class="sm">TBT <span>&lt;200ms</span></div>
+      <div class="sm">CLS <span>0.00</span></div>
+      <div class="sm">TTFB <span>&lt;100ms</span></div>
+      <div class="sm">SI <span>&lt;1.3s</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TEST DISPOSITIVOS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">QA Cross-Device</div>
+    <div class="si-title">CHECKLIST<br>DE PRUEBAS</div>
+  </div>
+  <div class="si-desc">Pruebas manuales obligatorias en dispositivos y navegadores reales. No vale solo simulación con DevTools.</div>
+</div>
+
+<div class="test-grid reveal">
+  <div class="test-col">
+    <div class="test-col-hd">📱 Pruebas en Móvil</div>
+    <div class="test-col-sub">Android Chrome + iOS Safari</div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">Formulario envía sin error en móvil</div><div class="ti-sub">Campo teléfono con tipo=tel, autocompletado activo</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">Botón WhatsApp abre correctamente</div><div class="ti-sub">wa.me link con número real del cliente</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">Imágenes no se desbordan del viewport</div><div class="ti-sub">max-width: 100% en todas las imágenes</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">Texto legible sin zoom (mínimo 16px)</div><div class="ti-sub">No hay texto menor a 14px en mobile</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">CTAs tienen tamaño mínimo 44×44px</div><div class="ti-sub">Accesible con dedo gordo en pantalla táctil</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">No hay scroll horizontal indeseado</div><div class="ti-sub">overflow-x: hidden en body + html</div></div></div>
+  </div>
+  <div class="test-col">
+    <div class="test-col-hd">🖥️ Pruebas en Escritorio</div>
+    <div class="test-col-sub">Chrome + Firefox + Edge + Safari</div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">0 errores en consola DevTools</div><div class="ti-sub">Sin errores JS ni recursos 404</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">GA4 dispara eventos en tiempo real</div><div class="ti-sub">Verificado en GA4 → Informes → Tiempo real</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">Formulario envía y muestra mensaje de éxito</div><div class="ti-sub">Email de notificación recibido en bandeja del cliente</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">Schema validado en Rich Results Test</div><div class="ti-sub">search.google.com/test/rich-results — 0 errores</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">Open Graph correcto en WhatsApp</div><div class="ti-sub">Pegar URL en chat de WhatsApp — preview visible</div></div></div>
+    <div class="test-item"><div class="ti-icon">✅</div><div><div class="ti-text">HTTPS con candado verde en todos los browsers</div><div class="ti-sub">SSL Labs ssllabs.com/ssltest → grado A</div></div></div>
+  </div>
+</div>
+
+<!-- HANDOFF -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Entrega al Cliente</div>
+    <div class="si-title">HANDOFF<br>PROFESIONAL</div>
+  </div>
+  <div class="si-desc">Lo que diferencia un freelancer amateur de uno profesional: la entrega estructurada que genera confianza y recomendaciones.</div>
+</div>
+
+<div class="handoff reveal">
+  <div class="handoff-hd">Paquete de entrega al cliente</div>
+  <div class="handoff-sub">Todo lo que el cliente necesita para operar de forma independiente — aunque no sepa de tecnología.</div>
+  <div class="handoff-grid">
+    <div class="hd-item">
+      <div class="hd-icon">📄</div>
+      <div class="hd-title">Documento de Accesos</div>
+      <div class="hd-desc">PDF con URL de producción, accesos a GA4, Clarity, Vercel, Cloudflare y Google Search Console. Con capturas de pantalla de cada dashboard.</div>
+    </div>
+    <div class="hd-item">
+      <div class="hd-icon">📹</div>
+      <div class="hd-title">Sesión Zoom 30 min</div>
+      <div class="hd-desc">Recorrido en vivo: cómo ver visitas en GA4, cómo revisar grabaciones de sesiones en Clarity, qué hacer si algo falla (contactar soporte).</div>
+    </div>
+    <div class="hd-item">
+      <div class="hd-icon">☁️</div>
+      <div class="hd-title">Google Drive Compartido</div>
+      <div class="hd-desc">Carpeta con archivos originales: logo SVG + PNG, imágenes WebP en alta resolución, paleta de colores HEX, tipografías usadas y copy del sitio en .docx.</div>
+    </div>
+    <div class="hd-item">
+      <div class="hd-icon">🔧</div>
+      <div class="hd-title">Guía de Mantenimiento</div>
+      <div class="hd-desc">1 página con: cómo actualizar textos vía Vercel + GitHub, contacto de soporte técnico, qué métricas revisar cada semana y cuándo pedir actualización.</div>
+    </div>
+    <div class="hd-item">
+      <div class="hd-icon">📊</div>
+      <div class="hd-title">Informe de Lanzamiento</div>
+      <div class="hd-desc">Captura del PageSpeed score, SSL Labs A, Rich Results validado y primeras 24h en GA4. Prueba tangible del trabajo entregado.</div>
+    </div>
+    <div class="hd-item">
+      <div class="hd-icon">🚀</div>
+      <div class="hd-title">Propuesta Fase 10</div>
+      <div class="hd-desc">Oferta de mantenimiento mensual: monitoreo uptime, actualizaciones de seguridad, reportes de GA4 y mejoras CRO basadas en datos de Clarity.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="ckl reveal">
+  <div class="ckl-head">
+    <div class="ckl-title">☑ Checklist de Fase 09 — Lanzamiento y Deploy</div>
+    <div class="ckl-prog">12 items para proyecto completado</div>
+  </div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Dominio apuntado a Cloudflare — nameservers propagados</div><div class="ckl-sub">Verificar con whatsmydns.net — todos los servidores verdes</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">SSL Full (Strict) activo en Cloudflare</div><div class="ckl-sub">HTTPS funciona — sin advertencias de certificado en ningún browser</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">HSTS habilitado (6 meses) + Always Use HTTPS</div><div class="ckl-sub">HTTP redirige automáticamente a HTTPS</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Repo GitHub conectado a Vercel — CI/CD activo</div><div class="ckl-sub">Push a main despliega automáticamente en producción</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Variables de entorno configuradas en Vercel</div><div class="ckl-sub">GTM_ID, GA4_ID y cualquier API key — no en el código</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">PageSpeed móvil &gt;90 en URL de producción</div><div class="ckl-sub">pagespeed.web.dev con dominio real — no URL de Vercel preview</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">0 errores en consola DevTools (Chrome + Firefox)</div><div class="ckl-sub">Sin JS errors, 404s ni mixed-content warnings</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Formulario funciona en móvil y escritorio</div><div class="ckl-sub">Email de notificación recibido en bandeja del cliente</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">securityheaders.com → grado A o superior</div><div class="ckl-sub">Headers de seguridad configurados en next.config.js</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">SSL Labs ssllabs.com → grado A</div><div class="ckl-sub">Sin vulnerabilidades TLS — certificado válido y completo</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Documento de accesos entregado al cliente</div><div class="ckl-sub">PDF con todas las credenciales + sesión Zoom completada</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Google Drive compartido con archivos originales</div><div class="ckl-sub">Logo, imágenes fuente, paleta y copy — cliente tiene todo</div></div></div>
+  </div>
+</div>
+
+<!-- DELIVERABLE -->
+<div class="del reveal">
+  <div>
+    <div class="del-lbl">Entregables de la Fase 09</div>
+    <div class="del-title">¿QUÉ RECIBES<br>AL TERMINAR?</div>
+    <div class="del-items">
+      <div class="di">Landing en producción con dominio personalizado y HTTPS activo</div>
+      <div class="di">CI/CD configurado — futuros cambios se despliegan automáticamente</div>
+      <div class="di">PageSpeed &gt;90 en móvil verificado con URL de producción real</div>
+      <div class="di">0 errores en consola — sitio limpio listo para indexación</div>
+      <div class="di">Documento de accesos + sesión de orientación con el cliente</div>
+      <div class="di">Google Drive con archivos fuente del proyecto para el cliente</div>
+      <div class="di">SSL Labs A + SecurityHeaders A — seguridad certificada</div>
+      <div class="di">Propuesta de Fase 10 (mantenimiento) entregada al cliente</div>
+    </div>
+  </div>
+  <div class="del-right">
+    <div class="dcard"><div class="dcard-lbl">Duración total</div><div class="dcard-val">1–2 días hábiles</div></div>
+    <div class="dcard"><div class="dcard-lbl">Herramientas</div><div class="dcard-val">Vercel · Cloudflare · GH</div></div>
+    <div class="dcard"><div class="dcard-lbl">Costo infra</div><div class="dcard-val">~$0–10 / mes</div></div>
+    <div class="dcard" style="border-color:rgba(34,211,238,.25);background:rgba(34,211,238,.06);">
+      <div class="dcard-lbl">Siguiente fase</div>
+      <div class="dcard-val" style="color:#22D3EE;">Fase 10 → Mantenimiento</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-l">FASE 09 / 10 · LANZAMIENTO Y DEPLOY · VERCEL + CLOUDFLARE + GITHUB CI · 2026</div>
+  <div class="footer-nav">
+    <a href="fase-08-analytics-tracking.html">← F08</a>
+    <a href="index.html">Índice</a>
+    <a href="fase-09-lanzamiento-deploy.html" class="cur-page">F09</a>
+    <a href="fase-10-mantenimiento.html">F10 →</a>
+  </div>
+  <div class="footer-r">SIGUIENTE → FASE 10: MANTENIMIENTO ›</div>
+</footer>
+
+<script>
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();
+window.addEventListener('resize',rsz);
+const C=['#22D3EE','#06B6D4','#67E8F9','#10B981','#3B82F6'];
+const pts=Array.from({length:65},()=>({
+  x:Math.random()*cv.width,y:Math.random()*cv.height,
+  vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,
+  r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],
+  a:Math.random()*.35+.07
+}));
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;
+    if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();
+  });
+  cx.globalAlpha=1;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);
+    cx.strokeStyle=`rgba(34,211,238,${.018*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*50);});
+},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.step').forEach((s,i)=>{
+  s.style.opacity='0';s.style.transform='translateX(-10px)';
+  s.style.transition=`opacity .4s ease ${i*.08}s,transform .4s ease ${i*.08}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){s.style.opacity='1';s.style.transform='translateX(0)';}},{threshold:.08});
+  o.observe(s);
+});
+document.querySelectorAll('.pc').forEach((c,i)=>{
+  c.style.opacity='0';c.style.transform='translateY(10px)';
+  c.style.transition=`opacity .35s ease ${i*.08}s,transform .35s ease ${i*.08}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){c.style.opacity='1';c.style.transform='translateY(0)';}},{threshold:.08});
+  o.observe(c);
+});
+</script>
+</body>
+</html>

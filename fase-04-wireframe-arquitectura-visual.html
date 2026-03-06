@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 04 — Wireframe & Arquitectura Visual · Landing Page Odontología</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{
+  --bg:#F0F2F5;--bg2:#E4E8EE;--paper:#FAFBFC;
+  --ink:#0E1623;--ink2:#1A2535;--muted:#6B7A90;
+  --border:rgba(14,22,35,.1);--border2:rgba(14,22,35,.05);
+  --blue:#1A5ECC;--blue-l:#E8F0FF;--blue-d:#0F3D8A;
+  --cyan:#0B9EBC;--cyan-l:#DFF6FC;--cyan-d:#076E84;
+  --violet:#5B3FC8;--violet-l:#EEE9FF;--violet-d:#3B2899;
+  --slate:#334E72;--slate-l:#E5EAF2;
+  --coral:#D94F2A;--coral-l:#FFF0EB;
+  --green:#1C7A45;--green-l:#E0F5E8;--green-d:#124D2C;
+  --gold:#B8860B;--gold-l:#FEF8E0;
+  --font-display:'Playfair Display',serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:14px;--shadow:0 4px 20px rgba(14,22,35,.08);
+  --shadow-lg:0 16px 48px rgba(14,22,35,.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;}
+
+/* ── HEADER ── */
+.doc-header{background:var(--ink2);color:#F0F2F5;padding:56px 64px 52px;margin-top:86px;position:relative;overflow:hidden;}
+.doc-header::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 20%,rgba(26,94,204,.25) 0%,transparent 55%),
+             radial-gradient(ellipse at 10% 85%,rgba(91,63,200,.18) 0%,transparent 50%);}
+.doc-header::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--violet));}
+.header-inner{position:relative;z-index:1;max-width:980px;}
+.header-meta{display:flex;align-items:center;gap:16px;margin-bottom:26px;}
+.phase-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(26,94,204,.2);
+  border:1px solid rgba(26,94,204,.4);color:#6CA8FF;padding:6px 16px;border-radius:100px;
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
+.phase-chip::before{content:'🎨';font-size:.7rem;}
+.dv{width:1px;height:20px;background:rgba(255,255,255,.12);}
+.bc{font-family:var(--font-mono);font-size:.6rem;color:rgba(240,242,245,.27);letter-spacing:.08em;}
+.header-title{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:14px;}
+.header-title em{font-style:italic;color:#6CA8FF;}
+.header-sub{font-size:.95rem;color:rgba(240,242,245,.5);max-width:580px;line-height:1.7;font-weight:300;margin-bottom:28px;}
+.header-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.htag{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:rgba(240,242,245,.5);padding:4px 12px;border-radius:6px;
+  font-family:var(--font-mono);font-size:.59rem;letter-spacing:.06em;}
+.header-stats{display:flex;gap:36px;margin-top:32px;padding-top:26px;border-top:1px solid rgba(255,255,255,.07);}
+.h-stat-num{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:#6CA8FF;line-height:1;}
+.h-stat-label{font-family:var(--font-mono);font-size:.57rem;color:rgba(240,242,245,.27);letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+
+/* ── LAYOUT ── */
+.main{max-width:1120px;margin:0 auto;padding:60px 48px 96px;}
+.sec-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;}
+.sec-num{font-family:var(--font-display);font-size:5rem;font-weight:900;line-height:1;opacity:.04;flex-shrink:0;margin-top:-8px;letter-spacing:-.04em;}
+.sec-tag{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.sec-tag::before{content:'';width:14px;height:1.5px;background:var(--blue);}
+.sec-title{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--ink2);}
+.sec-desc{color:var(--muted);font-size:.87rem;line-height:1.7;margin-top:7px;max-width:700px;font-weight:300;}
+.divider-line{height:1px;background:var(--border2);margin:60px 0;}
+
+/* ── MINI TL ── */
+.mini-tl{display:flex;gap:0;margin-bottom:52px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--paper);}
+.mt-step{flex:1;padding:16px 14px;position:relative;border-right:1px solid var(--border);transition:background .2s;}
+.mt-step:last-child{border-right:none;}
+.mt-step.active{background:var(--blue-l);}
+.mt-step.done{background:var(--bg2);}
+.mt-step.upcoming{opacity:.4;}
+.mt-day{font-family:var(--font-mono);font-size:.54rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.mt-name{font-weight:600;font-size:.76rem;color:var(--ink2);line-height:1.3;}
+.mt-dot{position:absolute;bottom:-7px;left:14px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--border);}
+.mt-step.active .mt-dot{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,94,204,.15);}
+.mt-step.done .mt-dot{background:var(--green);border-color:var(--green);}
+
+/* ── QUOTE ── */
+.quote-box{background:var(--ink2);color:rgba(240,242,245,.8);border-radius:12px;padding:26px 32px;margin-bottom:48px;position:relative;}
+.quote-box::before{content:'"';font-family:var(--font-display);font-size:5rem;color:#6CA8FF;opacity:.25;position:absolute;top:8px;left:22px;line-height:1;}
+.quote-text{font-size:.87rem;line-height:1.7;padding-left:18px;font-style:italic;}
+.quote-text strong{font-style:normal;color:#6CA8FF;}
+.quote-author{font-family:var(--font-mono);font-size:.57rem;color:rgba(240,242,245,.28);margin-top:10px;letter-spacing:.08em;}
+
+/* ── PATTERN CARDS ── */
+.pattern-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px;}
+.pattern-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s;}
+.pattern-card:hover{box-shadow:var(--shadow);}
+.pc-header{padding:18px 22px;border-bottom:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between;}
+.pc-title{font-family:var(--font-display);font-weight:700;font-size:1.05rem;}
+.pc-badge{font-family:var(--font-mono);font-size:.6rem;padding:3px 10px;border-radius:100px;font-weight:700;}
+.pc-body{padding:22px;}
+.pc-diagram{margin-bottom:16px;padding:16px;background:var(--bg);border-radius:8px;border:1px solid var(--border2);}
+.pc-desc{font-size:.78rem;color:var(--muted);line-height:1.6;}
+.pc-use{font-size:.73rem;margin-top:10px;padding:8px 12px;border-radius:7px;border-left:2.5px solid var(--blue);background:var(--blue-l);color:var(--blue-d);line-height:1.5;}
+
+/* ── WIREFRAME VISUAL ── */
+.wireframe-container{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:48px;box-shadow:var(--shadow-lg);}
+.wf-toolbar{background:var(--ink2);padding:14px 22px;display:flex;align-items:center;gap:10px;}
+.wf-dot{width:10px;height:10px;border-radius:50%;}
+.wf-title-bar{flex:1;text-align:center;font-family:var(--font-mono);font-size:.62rem;color:rgba(240,242,245,.35);letter-spacing:.06em;}
+.wf-view-badge{font-family:var(--font-mono);font-size:.58rem;background:rgba(26,94,204,.2);color:#6CA8FF;padding:3px 10px;border-radius:100px;}
+.wf-body{display:grid;grid-template-columns:3fr 1fr;gap:0;}
+.wf-main{padding:24px;border-right:1px solid var(--border);}
+.wf-sidebar{padding:20px;background:var(--bg);}
+
+/* Wireframe block elements */
+.wf-section{border-radius:8px;margin-bottom:12px;position:relative;overflow:hidden;}
+.wf-label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;position:absolute;top:8px;left:12px;font-weight:600;}
+.wf-section-num{font-family:var(--font-display);font-size:3rem;font-weight:900;opacity:.04;position:absolute;right:12px;bottom:4px;line-height:1;}
+
+/* NAV */
+.wf-nav{height:48px;background:rgba(26,94,204,.06);border:1.5px dashed rgba(26,94,204,.3);display:flex;align-items:center;padding:0 16px;gap:12px;margin-bottom:12px;border-radius:8px;}
+.wf-nav-logo{width:80px;height:16px;background:rgba(26,94,204,.2);border-radius:3px;}
+.wf-nav-spacer{flex:1;}
+.wf-nav-btn{width:100px;height:28px;background:rgba(26,94,204,.2);border-radius:4px;}
+
+/* HERO */
+.wf-hero{height:340px;background:linear-gradient(135deg,rgba(26,94,204,.07) 0%,rgba(91,63,200,.04) 100%);border:1.5px dashed rgba(26,94,204,.25);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;}
+.wf-hero-badge{width:120px;height:18px;background:rgba(26,94,204,.15);border-radius:100px;}
+.wf-hero-h1{width:85%;height:28px;background:rgba(14,22,35,.15);border-radius:4px;}
+.wf-hero-h1b{width:70%;height:28px;background:rgba(14,22,35,.12);border-radius:4px;}
+.wf-hero-sub{width:65%;height:14px;background:rgba(14,22,35,.07);border-radius:3px;margin-top:4px;}
+.wf-hero-sub2{width:55%;height:14px;background:rgba(14,22,35,.05);border-radius:3px;}
+.wf-hero-cta{width:200px;height:44px;background:rgba(37,211,102,.3);border-radius:8px;margin-top:8px;border:1.5px dashed rgba(37,211,102,.5);}
+.wf-hero-micro{width:180px;height:11px;background:rgba(14,22,35,.06);border-radius:3px;}
+.wf-hero-stats{display:flex;gap:12px;margin-top:8px;}
+.wf-hero-stat{width:60px;height:36px;background:rgba(14,22,35,.06);border-radius:6px;}
+
+/* LOGOS */
+.wf-logos{height:56px;background:rgba(14,22,35,.03);border:1.5px dashed rgba(14,22,35,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px;}
+.wf-logo-item{width:60px;height:22px;background:rgba(14,22,35,.1);border-radius:3px;}
+
+/* SERVICIOS */
+.wf-services{background:rgba(11,158,188,.04);border:1.5px dashed rgba(11,158,188,.3);border-radius:8px;padding:16px;position:relative;}
+.wf-services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:32px;}
+.wf-service-card{height:80px;background:rgba(255,255,255,.8);border-radius:6px;border:1px solid rgba(11,158,188,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;}
+.wf-service-icon{width:24px;height:24px;background:rgba(11,158,188,.2);border-radius:50%;}
+.wf-service-line{width:70%;height:8px;background:rgba(14,22,35,.1);border-radius:2px;}
+.wf-service-line2{width:50%;height:7px;background:rgba(14,22,35,.06);border-radius:2px;}
+
+/* USP */
+.wf-usp{background:rgba(91,63,200,.04);border:1.5px dashed rgba(91,63,200,.25);border-radius:8px;padding:16px;position:relative;}
+.wf-usp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:32px;}
+.wf-usp-item{height:64px;background:rgba(255,255,255,.8);border-radius:6px;border:1px solid rgba(91,63,200,.12);display:flex;align-items:center;gap:10px;padding:10px;}
+.wf-usp-icon{width:28px;height:28px;background:rgba(91,63,200,.15);border-radius:7px;flex-shrink:0;}
+.wf-usp-lines{flex:1;display:flex;flex-direction:column;gap:4px;}
+.wf-usp-line1{height:9px;background:rgba(14,22,35,.12);border-radius:2px;}
+.wf-usp-line2{height:7px;width:75%;background:rgba(14,22,35,.07);border-radius:2px;}
+
+/* STATS */
+.wf-stats{height:80px;background:rgba(26,92,51,.04);border:1.5px dashed rgba(26,92,51,.2);border-radius:8px;display:flex;align-items:center;justify-content:space-around;padding:0 16px;position:relative;}
+.wf-stat-item{text-align:center;}
+.wf-stat-num{width:48px;height:22px;background:rgba(28,122,69,.2);border-radius:3px;margin:0 auto 5px;}
+.wf-stat-lbl{width:60px;height:9px;background:rgba(14,22,35,.07);border-radius:2px;margin:0 auto;}
+
+/* GALLERY */
+.wf-gallery{background:rgba(184,134,11,.04);border:1.5px dashed rgba(184,134,11,.25);border-radius:8px;padding:16px;position:relative;}
+.wf-gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:32px;}
+.wf-gal-item{height:90px;background:rgba(184,134,11,.1);border-radius:6px;border:1px solid rgba(184,134,11,.15);position:relative;overflow:hidden;}
+.wf-gal-item::after{content:'ANTES / DESPUÉS';position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:var(--font-mono);font-size:.44rem;color:rgba(184,134,11,.6);letter-spacing:.04em;}
+
+/* TESTIMONIALS */
+.wf-testi{background:rgba(14,22,35,.02);border:1.5px dashed rgba(14,22,35,.12);border-radius:8px;padding:16px;position:relative;}
+.wf-testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:32px;}
+.wf-testi-card{height:110px;background:rgba(255,255,255,.9);border-radius:6px;border:1px solid rgba(14,22,35,.1);padding:10px;display:flex;flex-direction:column;gap:5px;}
+.wf-testi-stars{display:flex;gap:2px;}
+.wf-testi-star{width:10px;height:10px;background:rgba(184,134,11,.4);border-radius:1px;}
+.wf-testi-line{height:7px;background:rgba(14,22,35,.08);border-radius:2px;}
+.wf-testi-line.short{width:75%;}
+.wf-testi-author{display:flex;align-items:center;gap:6px;margin-top:auto;}
+.wf-testi-av{width:22px;height:22px;background:rgba(26,94,204,.2);border-radius:50%;}
+.wf-testi-nm{height:8px;width:60px;background:rgba(14,22,35,.1);border-radius:2px;}
+
+/* PRICES */
+.wf-prices{background:rgba(14,22,35,.02);border:1.5px dashed rgba(14,22,35,.12);border-radius:8px;padding:16px;position:relative;}
+.wf-prices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:32px;}
+.wf-price-card{height:100px;background:rgba(255,255,255,.9);border-radius:6px;border:1px solid rgba(14,22,35,.1);padding:12px;display:flex;flex-direction:column;justify-content:space-between;}
+.wf-price-name{height:9px;background:rgba(14,22,35,.1);border-radius:2px;width:80%;}
+.wf-price-amount{height:18px;width:50%;background:rgba(26,94,204,.2);border-radius:3px;}
+.wf-price-btn{height:24px;background:rgba(37,211,102,.2);border-radius:4px;border:1px dashed rgba(37,211,102,.4);}
+
+/* FAQ */
+.wf-faq{background:rgba(14,22,35,.02);border:1.5px dashed rgba(14,22,35,.1);border-radius:8px;padding:16px;position:relative;}
+.wf-faq-items{margin-top:32px;display:flex;flex-direction:column;gap:5px;}
+.wf-faq-item{height:38px;background:rgba(255,255,255,.9);border-radius:5px;border:1px solid rgba(14,22,35,.09);display:flex;align-items:center;padding:0 12px;gap:10px;}
+.wf-faq-q{flex:1;height:9px;background:rgba(14,22,35,.1);border-radius:2px;}
+.wf-faq-arrow{width:16px;height:16px;background:rgba(14,22,35,.06);border-radius:3px;}
+
+/* CONTACT */
+.wf-contact{background:rgba(26,94,204,.06);border:1.5px dashed rgba(26,94,204,.25);border-radius:8px;padding:16px;position:relative;}
+.wf-contact-inner{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.wf-form{background:rgba(255,255,255,.9);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;}
+.wf-form-field{height:32px;background:rgba(14,22,35,.04);border-radius:4px;border:1px solid rgba(14,22,35,.1);}
+.wf-form-btn{height:40px;background:rgba(37,211,102,.3);border-radius:6px;border:1.5px dashed rgba(37,211,102,.5);}
+.wf-map{background:rgba(26,94,204,.08);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(26,94,204,.15);}
+.wf-map-icon{font-size:1.5rem;opacity:.4;}
+.wf-map-label{font-family:var(--font-mono);font-size:.58rem;color:rgba(26,94,204,.5);letter-spacing:.06em;}
+
+/* WF FOOTER */
+.wf-footer-block{height:64px;background:rgba(14,22,35,.85);border-radius:8px;display:flex;align-items:center;justify-content:space-around;padding:0 16px;}
+.wf-footer-col{display:flex;flex-direction:column;gap:4px;align-items:center;}
+.wf-footer-line{height:8px;background:rgba(255,255,255,.2);border-radius:2px;}
+
+/* WF FLOATING */
+.wf-float{position:absolute;bottom:16px;right:16px;width:44px;height:44px;background:rgba(37,211,102,.3);border-radius:50%;border:1.5px dashed rgba(37,211,102,.6);display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+
+/* SIDEBAR - annotations */
+.wf-annotation{margin-bottom:16px;padding:10px 12px;background:var(--paper);border:1px solid var(--border);border-radius:8px;position:relative;}
+.wf-ann-color{width:8px;height:8px;border-radius:50%;margin-bottom:6px;}
+.wf-ann-section{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;font-weight:600;}
+.wf-ann-note{font-size:.7rem;color:var(--muted);line-height:1.5;}
+.wf-ann-priority{font-family:var(--font-mono);font-size:.54rem;margin-top:6px;padding:2px 7px;border-radius:100px;}
+
+/* ── HIERARCHY SECTION ── */
+.hierarchy-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:48px;box-shadow:var(--shadow);}
+.hc-header{background:var(--ink2);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;}
+.hc-title{font-family:var(--font-mono);font-size:.65rem;color:#6CA8FF;letter-spacing:.08em;}
+.hc-badge{font-family:var(--font-mono);font-size:.58rem;background:rgba(26,94,204,.2);color:#6CA8FF;padding:3px 10px;border-radius:100px;}
+.hc-body{padding:32px;}
+
+/* Eye flow diagram */
+.eye-flow{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.ef-pattern{border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.ef-header{padding:12px 16px;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;font-weight:600;}
+.ef-diagram{padding:16px;position:relative;height:220px;background:var(--bg);}
+.ef-zone{position:absolute;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.52rem;letter-spacing:.04em;text-align:center;line-height:1.3;}
+.ef-arrow{position:absolute;font-size:1rem;}
+.ef-desc{padding:12px 16px;font-size:.75rem;color:var(--muted);line-height:1.5;border-top:1px solid var(--border2);}
+
+/* ── SECTION ORDER TABLE ── */
+.order-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;background:var(--paper);margin-bottom:48px;box-shadow:var(--shadow);}
+.order-table thead tr{background:var(--ink2);}
+.order-table thead th{padding:13px 18px;text-align:left;font-family:var(--font-mono);font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(240,242,245,.45);font-weight:500;}
+.order-table tbody tr{transition:background .15s;}
+.order-table tbody tr:nth-child(even){background:var(--bg);}
+.order-table tbody tr:hover td{background:rgba(26,94,204,.03);}
+.order-table tbody td{padding:12px 18px;font-size:.78rem;border-bottom:1px solid var(--border2);vertical-align:middle;line-height:1.5;}
+.order-table tbody tr:last-child td{border-bottom:none;}
+
+/* ── SPACING SYSTEM ── */
+.spacing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:48px;}
+.sp-card{background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:18px 16px;text-align:center;transition:box-shadow .2s;}
+.sp-card:hover{box-shadow:var(--shadow);}
+.sp-visual{background:var(--blue-l);border:1px solid rgba(26,94,204,.2);border-radius:4px;margin-bottom:12px;}
+.sp-value{font-family:var(--font-display);font-size:1.4rem;font-weight:900;color:var(--blue);line-height:1;margin-bottom:4px;}
+.sp-label{font-family:var(--font-mono);font-size:.62rem;color:var(--muted);letter-spacing:.06em;}
+.sp-use{font-size:.68rem;color:var(--ink2);margin-top:6px;line-height:1.4;}
+
+/* ── MOBILE WIREFRAME ── */
+.mobile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:48px;}
+.mobile-frame{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.mf-header{background:var(--ink2);padding:10px 14px;display:flex;align-items:center;gap:8px;}
+.mf-dots{display:flex;gap:4px;}
+.mf-dot{width:6px;height:6px;border-radius:50%;}
+.mf-title{font-family:var(--font-mono);font-size:.52rem;color:rgba(240,242,245,.35);flex:1;text-align:center;}
+.mf-screen{padding:10px 8px;background:var(--bg2);min-height:280px;}
+.mf-nav-bar{height:32px;background:rgba(14,22,35,.85);border-radius:4px;margin-bottom:6px;display:flex;align-items:center;padding:0 8px;gap:6px;}
+.mf-hamburger{display:flex;flex-direction:column;gap:2px;}
+.mf-hline{width:12px;height:1.5px;background:rgba(255,255,255,.5);border-radius:1px;}
+.mf-logo-m{flex:1;height:10px;background:rgba(255,255,255,.3);border-radius:2px;margin:0 4px;}
+.mf-block{border-radius:4px;margin-bottom:5px;}
+.mf-btn{height:32px;background:rgba(37,211,102,.25);border-radius:4px;border:1px dashed rgba(37,211,102,.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.46rem;color:rgba(37,211,102,.7);letter-spacing:.04em;}
+.mf-float{width:28px;height:28px;background:rgba(37,211,102,.3);border-radius:50%;border:1px dashed rgba(37,211,102,.5);position:absolute;bottom:8px;right:8px;display:flex;align-items:center;justify-content:center;font-size:.65rem;}
+
+/* ── STEPS ── */
+.steps-list{display:flex;flex-direction:column;gap:2px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:48px;background:var(--paper);box-shadow:var(--shadow);}
+.step-item{display:grid;grid-template-columns:52px 1fr auto;align-items:start;border-bottom:1px solid var(--border2);transition:background .2s;}
+.step-item:last-child{border-bottom:none;}
+.step-item:hover{background:rgba(26,94,204,.02);}
+.step-num-col{display:flex;align-items:center;justify-content:center;padding:20px 0;border-right:1px solid var(--border2);}
+.step-bubble{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.62rem;font-weight:600;}
+.step-content{padding:18px 20px;}
+.step-label{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.step-title{font-weight:700;font-size:.9rem;color:var(--ink2);margin-bottom:6px;}
+.step-desc{font-size:.77rem;color:var(--muted);line-height:1.65;}
+.step-detail{font-size:.74rem;color:var(--ink2);background:var(--bg2);border-radius:8px;padding:10px 14px;margin-top:10px;border-left:3px solid var(--blue);line-height:1.65;}
+.step-meta-col{padding:18px 16px 18px 0;display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.step-badge{font-family:var(--font-mono);font-size:.57rem;padding:3px 8px;border-radius:100px;white-space:nowrap;}
+
+/* ── CHECKLIST ── */
+.checklist-final{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.cf-header{padding:18px 24px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cf-title{font-family:var(--font-display);font-weight:700;font-size:.93rem;}
+.cf-progress{font-family:var(--font-mono);font-size:.62rem;color:var(--blue);}
+.cf-items{display:grid;grid-template-columns:1fr 1fr;}
+.cf-item{display:flex;align-items:flex-start;gap:11px;padding:14px 20px;border-bottom:1px solid var(--border2);border-right:1px solid var(--border2);font-size:.77rem;transition:background .15s;}
+.cf-item:hover{background:rgba(26,94,204,.02);}
+.cf-item:nth-child(even){border-right:none;}
+.cf-item:nth-last-child(-n+2){border-bottom:none;}
+.cf-check{width:19px;height:19px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.56rem;flex-shrink:0;margin-top:2px;}
+.cf-check.done{background:var(--blue);color:white;}
+.cf-check.pending{border:1.5px solid var(--border);color:transparent;}
+.cf-item-text{line-height:1.5;color:var(--ink2);}
+.cf-item-sub{font-size:.67rem;color:var(--muted);margin-top:2px;}
+
+/* ── DELIVERABLE ── */
+.deliverable-box{background:var(--cyan-l);border:1.5px solid rgba(11,158,188,.2);border-radius:var(--radius);padding:32px 36px;margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;}
+.del-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan-d);margin-bottom:8px;}
+.del-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink2);margin-bottom:10px;}
+.del-items{display:flex;flex-direction:column;gap:7px;}
+.del-item{display:flex;align-items:flex-start;gap:10px;font-size:.78rem;color:var(--ink2);line-height:1.5;}
+.del-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex-shrink:0;margin-top:6px;}
+.del-right{display:flex;flex-direction:column;gap:10px;}
+.del-time-card{background:white;border:1px solid rgba(11,158,188,.15);border-radius:9px;padding:13px 17px;display:flex;justify-content:space-between;align-items:center;}
+.del-time-label{font-size:.72rem;color:var(--muted);}
+.del-time-val{font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--cyan-d);}
+
+/* FOOTER */
+.doc-footer{background:var(--ink2);padding:28px 64px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.footer-info{font-family:var(--font-mono);font-size:.59rem;color:rgba(240,242,245,.27);letter-spacing:.07em;}
+.footer-next{display:flex;align-items:center;gap:10px;background:rgba(26,94,204,.15);border:1px solid rgba(26,94,204,.3);color:#6CA8FF;padding:9px 18px;border-radius:7px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.07em;cursor:pointer;transition:background .2s;text-decoration:none;}
+.footer-next:hover{background:rgba(26,94,204,.25);}
+.footer-prev{font-family:var(--font-mono);font-size:.62rem;color:rgba(240,242,245,.5);letter-spacing:.07em;text-decoration:none;}
+.footer-prev:hover{color:rgba(240,242,245,.85);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .doc-header{margin-top:74px;}
+  .doc-header{padding:36px 20px;}
+  .main{padding:36px 18px 72px;}
+  .pattern-grid,.eye-flow{grid-template-columns:1fr;}
+  .spacing-grid{grid-template-columns:1fr 1fr;}
+  .mobile-grid{grid-template-columns:1fr 1fr;}
+  .wf-body{grid-template-columns:1fr;}
+  .cf-items{grid-template-columns:1fr;}
+  .cf-item{border-right:none;}
+  .deliverable-box{grid-template-columns:1fr;}
+  .doc-footer{padding:20px;flex-direction:column;gap:12px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════ HEADER ════ -->
+<header class="doc-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <div class="phase-chip">FASE 04 · WIREFRAME</div>
+      <div class="dv"></div>
+      <div class="bc">LANDING PAGE ODONTOLOGÍA · WIREFRAME & ARQUITECTURA VISUAL</div>
+    </div>
+    <h1 class="header-title">Wireframe &<br><em>Arquitectura Visual</em></h1>
+    <p class="header-sub">Blueprint completo de la landing page: wireframe de baja fidelidad, patrones de lectura F/Z, jerarquía visual, flujo del usuario, estructura de secciones y validación con el cliente.</p>
+    <div class="header-tags">
+      <span class="htag">DURACIÓN: 2–3 DÍAS</span>
+      <span class="htag">HERRAMIENTA: FIGMA / PAPEL</span>
+      <span class="htag">FIDELIDAD: BAJA → MEDIA</span>
+      <span class="htag">SECCIONES: 9 BLOQUES</span>
+      <span class="htag">PATRONES: F-PATTERN + Z-PATTERN</span>
+      <span class="htag"><a href="index.html" style="color:inherit;text-decoration:none;">VOLVER A INICIO</a></span>
+    </div>
+    <div class="header-stats">
+      <div><div class="h-stat-num">9</div><div class="h-stat-label">Secciones mapeadas</div></div>
+      <div><div class="h-stat-num">2</div><div class="h-stat-label">Patrones de lectura</div></div>
+      <div><div class="h-stat-num">4</div><div class="h-stat-label">Pantallas móvil</div></div>
+      <div><div class="h-stat-num">1</div><div class="h-stat-label">Flujo de conversión</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ════ MAIN ════ -->
+<main class="main">
+
+  <!-- MINI TL -->
+  <div class="mini-tl reveal">
+    <div class="mt-step done"><div class="mt-day">Completada</div><div class="mt-name">Fase 01: Briefing</div><div class="mt-dot"></div></div>
+    <div class="mt-step done"><div class="mt-day">Completada</div><div class="mt-name">Fase 02: SEO</div><div class="mt-dot"></div></div>
+    <div class="mt-step done"><div class="mt-day">Completada</div><div class="mt-name">Fase 03: Copy</div><div class="mt-dot"></div></div>
+    <div class="mt-step active"><div class="mt-day">Día 1</div><div class="mt-name">Wireframe Desktop</div><div class="mt-dot"></div></div>
+    <div class="mt-step active"><div class="mt-day">Día 2</div><div class="mt-name">Wireframe Móvil</div><div class="mt-dot"></div></div>
+    <div class="mt-step upcoming"><div class="mt-day">Siguiente</div><div class="mt-name">Fase 05: Diseño UI</div><div class="mt-dot"></div></div>
+  </div>
+
+  <div class="quote-box reveal">
+    <div class="quote-text">El wireframe es el <strong>esqueleto de la landing</strong>. Antes de elegir colores, tipografías o imágenes, hay que saber exactamente <strong>qué va dónde, por qué, y cómo el ojo del paciente va a recorrerlo.</strong> Diseñar sin wireframe es construir una casa sin planos.</div>
+    <div class="quote-author">— PRINCIPIO DE ARQUITECTURA VISUAL · FASE 04 · ODONTOLOGÍA PUCALLPA 2025</div>
+  </div>
+
+  <!-- ══ A: PATRONES DE LECTURA ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">A</div>
+    <div class="sec-info">
+      <div class="sec-tag">Psicología visual</div>
+      <h2 class="sec-title">Patrones de Lectura: F-Pattern y Z-Pattern</h2>
+      <p class="sec-desc">El ojo humano no lee las páginas web linealmente. Sigue patrones predecibles estudiados con eye-tracking. La estructura de la landing debe alinearse a estos patrones para que el CTA aparezca en el momento exacto de mayor atención.</p>
+    </div>
+  </div>
+
+  <div class="pattern-grid reveal">
+    <div class="pattern-card">
+      <div class="pc-header">
+        <div class="pc-title">F-Pattern</div>
+        <span class="pc-badge" style="background:var(--blue-l);color:var(--blue-d);">SECCIONES DE TEXTO LARGO</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-diagram">
+          <svg viewBox="0 0 260 180" width="100%" style="display:block;">
+            <rect x="10" y="10" width="240" height="160" fill="rgba(26,94,204,.03)" rx="4"/>
+            <rect x="20" y="25" width="200" height="14" fill="rgba(26,94,204,.25)" rx="2"/>
+            <text x="228" y="35" font-family="monospace" font-size="8" fill="rgba(26,94,204,.7)">→1</text>
+            <rect x="20" y="52" width="140" height="10" fill="rgba(26,94,204,.18)" rx="2"/>
+            <text x="168" y="60" font-family="monospace" font-size="8" fill="rgba(26,94,204,.6)">→2</text>
+            <rect x="20" y="75" width="30" height="80" fill="rgba(26,94,204,.12)" rx="2"/>
+            <text x="56" y="115" font-family="monospace" font-size="8" fill="rgba(26,94,204,.5)">↓3</text>
+            <rect x="20" y="85" width="100" height="7" fill="rgba(26,94,204,.06)" rx="2"/>
+            <rect x="20" y="100" width="80" height="7" fill="rgba(26,94,204,.05)" rx="2"/>
+            <rect x="20" y="115" width="120" height="7" fill="rgba(26,94,204,.04)" rx="2"/>
+            <rect x="20" y="130" width="70" height="7" fill="rgba(26,94,204,.03)" rx="2"/>
+            <text x="130" y="170" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(14,22,35,.35)" letter-spacing="0.5">MOVIMIENTO OCULAR DEL USUARIO</text>
+          </svg>
+        </div>
+        <div class="pc-desc">El usuario lee el primer párrafo completo (línea 1), luego una parte del segundo (línea 2), y después baja verticalmente por el margen izquierdo (línea 3). La atención disminuye hacia abajo y hacia la derecha.</div>
+        <div class="pc-use"><strong>Usar en:</strong> Sección de servicios, FAQ, diferenciadores. Colocar la keyword y el beneficio principal al inicio de cada línea. El copy al margen izquierdo siempre se lee primero.</div>
+      </div>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pc-header">
+        <div class="pc-title">Z-Pattern</div>
+        <span class="pc-badge" style="background:var(--violet-l);color:var(--violet-d);">HERO Y SECCIONES VISUALES</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-diagram">
+          <svg viewBox="0 0 260 180" width="100%" style="display:block;">
+            <rect x="10" y="10" width="240" height="160" fill="rgba(91,63,200,.03)" rx="4"/>
+            <rect x="20" y="25" width="220" height="12" fill="rgba(91,63,200,.2)" rx="2"/>
+            <line x1="240" y1="37" x2="20" y2="115" stroke="rgba(91,63,200,.2)" stroke-width="10" stroke-linecap="round"/>
+            <rect x="20" y="115" width="220" height="12" fill="rgba(91,63,200,.2)" rx="2"/>
+            <circle cx="20" cy="25" r="8" fill="rgba(91,63,200,.35)"/>
+            <circle cx="240" cy="25" r="8" fill="rgba(91,63,200,.25)"/>
+            <circle cx="20" cy="121" r="8" fill="rgba(91,63,200,.2)"/>
+            <circle cx="240" cy="121" r="12" fill="rgba(91,63,200,.45)"/>
+            <text x="224" y="148" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(91,63,200,.7)">CTA AQUÍ</text>
+            <text x="130" y="170" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(14,22,35,.35)" letter-spacing="0.5">EL CTA VA EN EL PUNTO FINAL DEL Z</text>
+          </svg>
+        </div>
+        <div class="pc-desc">El ojo hace un barrido horizontal arriba, diagonal al centro-izquierda, y otro horizontal abajo. Los 4 extremos del Z son los puntos de mayor atención. El CTA debe vivir en el extremo inferior derecho.</div>
+        <div class="pc-use"><strong>Usar en:</strong> Hero section, sección de urgencias, CTA final. Logo arriba-izquierda, badge arriba-derecha, propuesta izquierda, <strong>CTA abajo-derecha</strong> (punto más fuerte del Z).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ B: WIREFRAME COMPLETO ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">B</div>
+    <div class="sec-info">
+      <div class="sec-tag">Blueprint de la landing</div>
+      <h2 class="sec-title">Wireframe de Baja Fidelidad — Desktop</h2>
+      <p class="sec-desc">Representación visual de la estructura completa de la landing page. Cada bloque gris representa una sección real. Las anotaciones laterales explican el objetivo de cada sección.</p>
+    </div>
+  </div>
+
+  <div class="wireframe-container reveal">
+    <div class="wf-toolbar">
+      <div class="wf-dot" style="background:#FF5F57;"></div>
+      <div class="wf-dot" style="background:#FEBC2E;"></div>
+      <div class="wf-dot" style="background:#28C840;"></div>
+      <div class="wf-title-bar">WIREFRAME — LANDING PAGE ODONTOLOGÍA PUCALLPA — DESKTOP 1440px</div>
+      <div class="wf-view-badge">LOW FIDELITY</div>
+    </div>
+    <div class="wf-body">
+      <div class="wf-main">
+
+        <div class="wf-nav">
+          <div class="wf-nav-logo"></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div style="width:60px;height:10px;background:rgba(14,22,35,.12);border-radius:2px;"></div>
+            <div style="width:60px;height:10px;background:rgba(14,22,35,.12);border-radius:2px;"></div>
+            <div style="width:60px;height:10px;background:rgba(14,22,35,.12);border-radius:2px;"></div>
+          </div>
+          <div class="wf-nav-spacer"></div>
+          <div class="wf-nav-btn"></div>
+        </div>
+
+        <div class="wf-hero wf-section">
+          <div class="wf-label" style="color:rgba(26,94,204,.6);">// 01 · HERO · Z-PATTERN</div>
+          <div class="wf-section-num" style="color:var(--blue);">01</div>
+          <div class="wf-hero-badge"></div>
+          <div class="wf-hero-h1"></div>
+          <div class="wf-hero-h1b"></div>
+          <div class="wf-hero-sub"></div>
+          <div class="wf-hero-sub2"></div>
+          <div class="wf-hero-cta">
+            <span style="font-family:var(--font-mono);font-size:.56rem;color:rgba(37,211,102,.8);letter-spacing:.04em;">💬 AGENDAR CITA AHORA</span>
+          </div>
+          <div class="wf-hero-micro"></div>
+          <div class="wf-hero-stats">
+            <div class="wf-hero-stat"></div>
+            <div class="wf-hero-stat"></div>
+            <div class="wf-hero-stat"></div>
+            <div class="wf-hero-stat"></div>
+          </div>
+        </div>
+
+        <div class="wf-logos">
+          <div style="font-family:var(--font-mono);font-size:.52rem;color:rgba(14,22,35,.3);letter-spacing:.06em;margin-right:8px;">TRUST BAR</div>
+          <div class="wf-logo-item"></div>
+          <div class="wf-logo-item"></div>
+          <div class="wf-logo-item"></div>
+          <div class="wf-logo-item"></div>
+          <div class="wf-logo-item"></div>
+        </div>
+
+        <div class="wf-services wf-section">
+          <div class="wf-label" style="color:rgba(11,158,188,.7);">// 02 · SERVICIOS · F-PATTERN</div>
+          <div class="wf-section-num" style="color:var(--cyan);">02</div>
+          <div style="margin-top:28px;display:flex;flex-direction:column;gap:6px;">
+            <div style="width:40%;height:16px;background:rgba(11,158,188,.2);border-radius:3px;"></div>
+            <div style="width:60%;height:10px;background:rgba(14,22,35,.07);border-radius:2px;"></div>
+          </div>
+          <div class="wf-services-grid">
+            <div class="wf-service-card"><div class="wf-service-icon"></div><div class="wf-service-line"></div><div class="wf-service-line2"></div></div>
+            <div class="wf-service-card"><div class="wf-service-icon"></div><div class="wf-service-line"></div><div class="wf-service-line2"></div></div>
+            <div class="wf-service-card"><div class="wf-service-icon"></div><div class="wf-service-line"></div><div class="wf-service-line2"></div></div>
+            <div class="wf-service-card"><div class="wf-service-icon"></div><div class="wf-service-line"></div><div class="wf-service-line2"></div></div>
+            <div class="wf-service-card"><div class="wf-service-icon"></div><div class="wf-service-line"></div><div class="wf-service-line2"></div></div>
+            <div class="wf-service-card"><div class="wf-service-icon"></div><div class="wf-service-line"></div><div class="wf-service-line2"></div></div>
+          </div>
+        </div>
+
+        <div class="wf-usp wf-section">
+          <div class="wf-label" style="color:rgba(91,63,200,.7);">// 03 · DIFERENCIADORES USP</div>
+          <div class="wf-section-num" style="color:var(--violet);">03</div>
+          <div style="margin-top:28px;width:45%;height:16px;background:rgba(91,63,200,.18);border-radius:3px;"></div>
+          <div class="wf-usp-grid">
+            <div class="wf-usp-item"><div class="wf-usp-icon"></div><div class="wf-usp-lines"><div class="wf-usp-line1"></div><div class="wf-usp-line2"></div></div></div>
+            <div class="wf-usp-item"><div class="wf-usp-icon"></div><div class="wf-usp-lines"><div class="wf-usp-line1"></div><div class="wf-usp-line2"></div></div></div>
+            <div class="wf-usp-item"><div class="wf-usp-icon"></div><div class="wf-usp-lines"><div class="wf-usp-line1"></div><div class="wf-usp-line2"></div></div></div>
+            <div class="wf-usp-item"><div class="wf-usp-icon"></div><div class="wf-usp-lines"><div class="wf-usp-line1"></div><div class="wf-usp-line2"></div></div></div>
+          </div>
+        </div>
+
+        <div class="wf-stats wf-section">
+          <div class="wf-label" style="color:rgba(28,122,69,.7);">// 04 · ESTADÍSTICAS</div>
+          <div class="wf-stat-item"><div class="wf-stat-num" style="width:54px;"></div><div class="wf-stat-lbl"></div></div>
+          <div style="width:1px;height:40px;background:rgba(14,22,35,.08);"></div>
+          <div class="wf-stat-item"><div class="wf-stat-num" style="width:46px;"></div><div class="wf-stat-lbl"></div></div>
+          <div style="width:1px;height:40px;background:rgba(14,22,35,.08);"></div>
+          <div class="wf-stat-item"><div class="wf-stat-num" style="width:50px;"></div><div class="wf-stat-lbl"></div></div>
+          <div style="width:1px;height:40px;background:rgba(14,22,35,.08);"></div>
+          <div class="wf-stat-item"><div class="wf-stat-num" style="width:44px;"></div><div class="wf-stat-lbl"></div></div>
+        </div>
+
+        <div class="wf-gallery wf-section">
+          <div class="wf-label" style="color:rgba(184,134,11,.7);">// 05 · GALERÍA ANTES / DESPUÉS</div>
+          <div class="wf-section-num" style="color:var(--gold);">05</div>
+          <div style="margin-top:28px;width:50%;height:14px;background:rgba(184,134,11,.2);border-radius:3px;"></div>
+          <div class="wf-gallery-grid">
+            <div class="wf-gal-item"></div>
+            <div class="wf-gal-item"></div>
+            <div class="wf-gal-item"></div>
+            <div class="wf-gal-item"></div>
+          </div>
+        </div>
+
+        <div class="wf-testi wf-section">
+          <div class="wf-label" style="color:rgba(14,22,35,.4);">// 06 · TESTIMONIOS · SOCIAL PROOF</div>
+          <div class="wf-section-num">06</div>
+          <div style="margin-top:28px;width:48%;height:14px;background:rgba(14,22,35,.1);border-radius:3px;"></div>
+          <div class="wf-testi-grid">
+            <div class="wf-testi-card">
+              <div class="wf-testi-stars"><div class="wf-testi-star"></div><div class="wf-testi-star"></div><div class="wf-testi-star"></div><div class="wf-testi-star"></div><div class="wf-testi-star"></div></div>
+              <div class="wf-testi-line"></div><div class="wf-testi-line short"></div><div class="wf-testi-line"></div>
+              <div class="wf-testi-author"><div class="wf-testi-av"></div><div class="wf-testi-nm"></div></div>
+            </div>
+            <div class="wf-testi-card">
+              <div class="wf-testi-stars"><div class="wf-testi-star"></div><div class="wf-testi-star"></div><div class="wf-testi-star"></div><div class="wf-testi-star"></div><div class="wf-testi-star"></div></div>
+              <div class="wf-testi-line"></div><div class="wf-testi-line short"></div><div class="wf-testi-line"></div>
+              <div class="wf-testi-author"><div class="wf-testi-av"></div><div class="wf-testi-nm"></div></div>
+            </div>
+            <div class="wf-testi-card">
+              <div class="wf-testi-stars"><div class="wf-testi-star"></div><div class="wf-testi-star"></div><div class="wf-testi-star"></div><div class="wf-testi-star"></div><div class="wf-testi-star"></div></div>
+              <div class="wf-testi-line"></div><div class="wf-testi-line short"></div><div class="wf-testi-line"></div>
+              <div class="wf-testi-author"><div class="wf-testi-av"></div><div class="wf-testi-nm"></div></div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:12px;">
+            <div style="display:inline-block;width:180px;height:36px;background:rgba(37,211,102,.2);border-radius:6px;border:1.5px dashed rgba(37,211,102,.4);"></div>
+          </div>
+        </div>
+
+        <div class="wf-prices wf-section">
+          <div class="wf-label" style="color:rgba(14,22,35,.4);">// 07 · PRECIOS Y PAGOS</div>
+          <div class="wf-section-num">07</div>
+          <div style="margin-top:28px;width:40%;height:14px;background:rgba(14,22,35,.1);border-radius:3px;"></div>
+          <div class="wf-prices-grid">
+            <div class="wf-price-card"><div class="wf-price-name"></div><div class="wf-price-amount"></div><div style="height:8px;width:90%;background:rgba(14,22,35,.06);border-radius:2px;"></div><div class="wf-price-btn"></div></div>
+            <div class="wf-price-card"><div class="wf-price-name"></div><div class="wf-price-amount"></div><div style="height:8px;width:90%;background:rgba(14,22,35,.06);border-radius:2px;"></div><div class="wf-price-btn"></div></div>
+            <div class="wf-price-card"><div class="wf-price-name"></div><div class="wf-price-amount"></div><div style="height:8px;width:90%;background:rgba(14,22,35,.06);border-radius:2px;"></div><div class="wf-price-btn"></div></div>
+          </div>
+        </div>
+
+        <div class="wf-faq wf-section">
+          <div class="wf-label" style="color:rgba(14,22,35,.4);">// 08 · FAQ · F-PATTERN</div>
+          <div class="wf-section-num">08</div>
+          <div style="margin-top:28px;width:35%;height:14px;background:rgba(14,22,35,.1);border-radius:3px;"></div>
+          <div class="wf-faq-items">
+            <div class="wf-faq-item"><div class="wf-faq-q"></div><div class="wf-faq-arrow"></div></div>
+            <div class="wf-faq-item"><div class="wf-faq-q"></div><div class="wf-faq-arrow"></div></div>
+            <div class="wf-faq-item"><div class="wf-faq-q"></div><div class="wf-faq-arrow"></div></div>
+            <div class="wf-faq-item"><div class="wf-faq-q"></div><div class="wf-faq-arrow"></div></div>
+            <div class="wf-faq-item"><div class="wf-faq-q"></div><div class="wf-faq-arrow"></div></div>
+          </div>
+        </div>
+
+        <div class="wf-contact wf-section" style="position:relative;">
+          <div class="wf-label" style="color:rgba(26,94,204,.7);">// 09 · CONTACTO + MAPA · CTA FINAL</div>
+          <div class="wf-section-num" style="color:var(--blue);">09</div>
+          <div style="margin-top:28px;width:50%;height:14px;background:rgba(26,94,204,.15);border-radius:3px;"></div>
+          <div class="wf-contact-inner">
+            <div class="wf-form">
+              <div class="wf-form-field"></div>
+              <div class="wf-form-field"></div>
+              <div class="wf-form-field"></div>
+              <div class="wf-form-btn"><span style="font-family:var(--font-mono);font-size:.52rem;color:rgba(37,211,102,.7);">RESERVAR MI CITA</span></div>
+            </div>
+            <div class="wf-map">
+              <div class="wf-map-icon">📍</div>
+              <div class="wf-map-label">GOOGLE MAPS</div>
+              <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;align-items:center;">
+                <div style="width:100px;height:8px;background:rgba(26,94,204,.15);border-radius:2px;"></div>
+                <div style="width:80px;height:8px;background:rgba(26,94,204,.1);border-radius:2px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-float">💬</div>
+        </div>
+
+        <div class="wf-footer-block">
+          <div class="wf-footer-col">
+            <div class="wf-footer-line" style="width:70px;"></div>
+            <div class="wf-footer-line" style="width:50px;"></div>
+          </div>
+          <div class="wf-footer-col">
+            <div class="wf-footer-line" style="width:60px;"></div>
+            <div class="wf-footer-line" style="width:80px;"></div>
+          </div>
+          <div class="wf-footer-col">
+            <div style="width:100px;height:28px;background:rgba(37,211,102,.2);border-radius:4px;"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="wf-sidebar">
+        <div style="font-family:var(--font-mono);font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">ANOTACIONES</div>
+
+        <div class="wf-annotation">
+          <div class="wf-ann-color" style="background:rgba(26,94,204,.5);"></div>
+          <div class="wf-ann-section" style="color:var(--blue);">HERO</div>
+          <div class="wf-ann-note">Z-Pattern. CTA verde en punto final del Z. Stats de credibilidad debajo.</div>
+          <span class="wf-ann-priority" style="background:var(--blue-l);color:var(--blue-d);">★ CRÍTICO</span>
+        </div>
+        <div class="wf-annotation">
+          <div class="wf-ann-color" style="background:rgba(14,22,35,.3);"></div>
+          <div class="wf-ann-section" style="color:var(--muted);">TRUST BAR</div>
+          <div class="wf-ann-note">Logos Google, WhatsApp Business, años experiencia. Genera confianza inmediata.</div>
+          <span class="wf-ann-priority" style="background:var(--bg2);color:var(--muted);">ALTA</span>
+        </div>
+        <div class="wf-annotation">
+          <div class="wf-ann-color" style="background:rgba(11,158,188,.5);"></div>
+          <div class="wf-ann-section" style="color:var(--cyan-d);">SERVICIOS</div>
+          <div class="wf-ann-note">Grid 3×2. Ícono + nombre + precio ancla + CTA por card.</div>
+          <span class="wf-ann-priority" style="background:var(--cyan-l);color:var(--cyan-d);">★ CRÍTICO</span>
+        </div>
+        <div class="wf-annotation">
+          <div class="wf-ann-color" style="background:rgba(91,63,200,.4);"></div>
+          <div class="wf-ann-section" style="color:var(--violet-d);">USP</div>
+          <div class="wf-ann-note">4 items en grid 2×2. Ícono + título + descripción breve.</div>
+          <span class="wf-ann-priority" style="background:var(--violet-l);color:var(--violet-d);">ALTA</span>
+        </div>
+        <div class="wf-annotation">
+          <div class="wf-ann-color" style="background:rgba(28,122,69,.4);"></div>
+          <div class="wf-ann-section" style="color:var(--green-d);">STATS</div>
+          <div class="wf-ann-note">4 números grandes en fila. Solo números reales y verificables.</div>
+          <span class="wf-ann-priority" style="background:var(--green-l);color:var(--green-d);">ALTA</span>
+        </div>
+        <div class="wf-annotation">
+          <div class="wf-ann-color" style="background:rgba(184,134,11,.4);"></div>
+          <div class="wf-ann-section" style="color:var(--gold);">GALERÍA</div>
+          <div class="wf-ann-note">4 fotos antes/después reales. Con título del tratamiento.</div>
+          <span class="wf-ann-priority" style="background:var(--gold-l);color:var(--gold);">MEDIA</span>
+        </div>
+        <div class="wf-annotation">
+          <div class="wf-ann-color" style="background:rgba(14,22,35,.25);"></div>
+          <div class="wf-ann-section">TESTIMONIOS</div>
+          <div class="wf-ann-note">Grid 3. Stars + texto + avatar + nombre + barrio Pucallpa.</div>
+          <span class="wf-ann-priority" style="background:var(--bg2);color:var(--muted);">★ CRÍTICO</span>
+        </div>
+        <div class="wf-annotation">
+          <div class="wf-ann-color" style="background:rgba(26,94,204,.25);"></div>
+          <div class="wf-ann-section" style="color:var(--blue-d);">CONTACTO</div>
+          <div class="wf-ann-note">Formulario + Mapa. Botón flotante WhatsApp siempre visible.</div>
+          <span class="wf-ann-priority" style="background:var(--blue-l);color:var(--blue-d);">★ CRÍTICO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ C: WIREFRAME MÓVIL ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">C</div>
+    <div class="sec-info">
+      <div class="sec-tag">Mobile first · 375px</div>
+      <h2 class="sec-title">Wireframe Móvil — 4 Pantallas Clave</h2>
+      <p class="sec-desc">El 72% del tráfico de Pucallpa llegará desde móvil. El wireframe móvil se diseña primero. Estas 4 pantallas cubren las secciones de mayor impacto en conversión.</p>
+    </div>
+  </div>
+
+  <div class="mobile-grid reveal">
+    <div class="mobile-frame">
+      <div class="mf-header">
+        <div class="mf-dots"><div class="mf-dot" style="background:#FF5F57;"></div><div class="mf-dot" style="background:#FEBC2E;"></div><div class="mf-dot" style="background:#28C840;"></div></div>
+        <div class="mf-title">HERO · 375px</div>
+      </div>
+      <div class="mf-screen">
+        <div class="mf-nav-bar">
+          <div class="mf-hamburger"><div class="mf-hline"></div><div class="mf-hline"></div><div class="mf-hline"></div></div>
+          <div class="mf-logo-m"></div>
+          <div style="width:28px;height:28px;background:rgba(37,211,102,.25);border-radius:4px;"></div>
+        </div>
+        <div style="padding:6px 0;">
+          <div class="mf-block" style="height:14px;background:rgba(26,94,204,.15);border-radius:100px;width:60%;margin-bottom:6px;"></div>
+          <div class="mf-block" style="height:22px;background:rgba(14,22,35,.12);border-radius:3px;width:95%;"></div>
+          <div class="mf-block" style="height:22px;background:rgba(14,22,35,.1);border-radius:3px;width:80%;margin-bottom:8px;"></div>
+          <div class="mf-block" style="height:11px;background:rgba(14,22,35,.06);border-radius:2px;width:85%;"></div>
+          <div class="mf-block" style="height:11px;background:rgba(14,22,35,.05);border-radius:2px;width:70%;margin-bottom:10px;"></div>
+          <div class="mf-btn">💬 AGENDAR MI CITA AHORA</div>
+          <div style="text-align:center;margin-top:5px;height:8px;background:rgba(14,22,35,.05);border-radius:2px;width:70%;margin-left:auto;margin-right:auto;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;">
+            <div style="height:36px;background:rgba(26,94,204,.07);border-radius:5px;border:1px solid rgba(26,94,204,.1);"></div>
+            <div style="height:36px;background:rgba(26,94,204,.07);border-radius:5px;border:1px solid rgba(26,94,204,.1);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-frame">
+      <div class="mf-header">
+        <div class="mf-dots"><div class="mf-dot" style="background:#FF5F57;"></div><div class="mf-dot" style="background:#FEBC2E;"></div><div class="mf-dot" style="background:#28C840;"></div></div>
+        <div class="mf-title">SERVICIOS · 375px</div>
+      </div>
+      <div class="mf-screen">
+        <div style="padding:4px 0;">
+          <div style="height:16px;background:rgba(11,158,188,.18);border-radius:3px;width:80%;margin-bottom:5px;"></div>
+          <div style="height:9px;background:rgba(14,22,35,.06);border-radius:2px;width:95%;margin-bottom:10px;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+            <div style="height:72px;background:white;border-radius:6px;border:1px solid rgba(11,158,188,.15);padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:20px;height:20px;background:rgba(11,158,188,.2);border-radius:50%;"></div><div style="width:80%;height:7px;background:rgba(14,22,35,.1);border-radius:2px;"></div><div style="width:55%;height:6px;background:rgba(26,94,204,.2);border-radius:2px;"></div></div>
+            <div style="height:72px;background:white;border-radius:6px;border:1px solid rgba(11,158,188,.15);padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:20px;height:20px;background:rgba(11,158,188,.2);border-radius:50%;"></div><div style="width:80%;height:7px;background:rgba(14,22,35,.1);border-radius:2px;"></div><div style="width:55%;height:6px;background:rgba(26,94,204,.2);border-radius:2px;"></div></div>
+            <div style="height:72px;background:white;border-radius:6px;border:1px solid rgba(11,158,188,.15);padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:20px;height:20px;background:rgba(11,158,188,.2);border-radius:50%;"></div><div style="width:80%;height:7px;background:rgba(14,22,35,.1);border-radius:2px;"></div><div style="width:55%;height:6px;background:rgba(26,94,204,.2);border-radius:2px;"></div></div>
+            <div style="height:72px;background:white;border-radius:6px;border:1px solid rgba(11,158,188,.15);padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:20px;height:20px;background:rgba(11,158,188,.2);border-radius:50%;"></div><div style="width:80%;height:7px;background:rgba(14,22,35,.1);border-radius:2px;"></div><div style="width:55%;height:6px;background:rgba(26,94,204,.2);border-radius:2px;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-frame">
+      <div class="mf-header">
+        <div class="mf-dots"><div class="mf-dot" style="background:#FF5F57;"></div><div class="mf-dot" style="background:#FEBC2E;"></div><div class="mf-dot" style="background:#28C840;"></div></div>
+        <div class="mf-title">TESTIMONIOS · 375px</div>
+      </div>
+      <div class="mf-screen">
+        <div style="padding:4px 0;">
+          <div style="height:14px;background:rgba(14,22,35,.1);border-radius:3px;width:75%;margin-bottom:10px;"></div>
+          <div style="background:white;border-radius:8px;padding:12px;border:1px solid rgba(14,22,35,.08);margin-bottom:6px;">
+            <div style="display:flex;gap:2px;margin-bottom:6px;">
+              <div style="width:10px;height:10px;background:rgba(184,134,11,.4);border-radius:1px;"></div>
+              <div style="width:10px;height:10px;background:rgba(184,134,11,.4);border-radius:1px;"></div>
+              <div style="width:10px;height:10px;background:rgba(184,134,11,.4);border-radius:1px;"></div>
+              <div style="width:10px;height:10px;background:rgba(184,134,11,.4);border-radius:1px;"></div>
+              <div style="width:10px;height:10px;background:rgba(184,134,11,.4);border-radius:1px;"></div>
+            </div>
+            <div style="height:8px;background:rgba(14,22,35,.08);border-radius:2px;width:100%;margin-bottom:4px;"></div>
+            <div style="height:8px;background:rgba(14,22,35,.06);border-radius:2px;width:90%;margin-bottom:4px;"></div>
+            <div style="height:8px;background:rgba(14,22,35,.05);border-radius:2px;width:75%;margin-bottom:10px;"></div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="width:26px;height:26px;background:rgba(26,94,204,.18);border-radius:50%;"></div>
+              <div><div style="height:8px;width:60px;background:rgba(14,22,35,.1);border-radius:2px;"></div><div style="height:6px;width:80px;background:rgba(14,22,35,.06);border-radius:2px;margin-top:3px;"></div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;justify-content:center;margin-bottom:8px;">
+            <div style="width:16px;height:5px;background:rgba(26,94,204,.5);border-radius:100px;"></div>
+            <div style="width:5px;height:5px;background:rgba(26,94,204,.15);border-radius:50%;"></div>
+            <div style="width:5px;height:5px;background:rgba(26,94,204,.15);border-radius:50%;"></div>
+          </div>
+          <div class="mf-btn">RESERVAR MI PRIMERA CITA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-frame">
+      <div class="mf-header">
+        <div class="mf-dots"><div class="mf-dot" style="background:#FF5F57;"></div><div class="mf-dot" style="background:#FEBC2E;"></div><div class="mf-dot" style="background:#28C840;"></div></div>
+        <div class="mf-title">CONTACTO · 375px</div>
+      </div>
+      <div class="mf-screen" style="position:relative;">
+        <div style="padding:4px 0;">
+          <div style="height:14px;background:rgba(26,94,204,.15);border-radius:3px;width:80%;margin-bottom:10px;"></div>
+          <div style="height:80px;background:rgba(26,94,204,.07);border-radius:7px;border:1px solid rgba(26,94,204,.12);display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:1.2rem;color:rgba(26,94,204,.4);">📍</div>
+          <div style="display:flex;flex-direction:column;gap:5px;background:white;border-radius:7px;padding:10px;border:1px solid rgba(14,22,35,.08);">
+            <div style="height:30px;background:rgba(14,22,35,.04);border-radius:4px;border:1px solid rgba(14,22,35,.08);"></div>
+            <div style="height:30px;background:rgba(14,22,35,.04);border-radius:4px;border:1px solid rgba(14,22,35,.08);"></div>
+            <div class="mf-btn" style="margin-top:2px;">RESERVAR CITA</div>
+          </div>
+        </div>
+        <div class="mf-float">💬</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ D: ORDEN Y JUSTIFICACIÓN ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">D</div>
+    <div class="sec-info">
+      <div class="sec-tag">Psicología del flujo</div>
+      <h2 class="sec-title">Estructura de Secciones y Justificación del Orden</h2>
+      <p class="sec-desc">El orden de las secciones no es aleatorio. Sigue la psicología del viaje del paciente: Captar atención → Generar interés → Crear deseo → Facilitar la acción.</p>
+    </div>
+  </div>
+
+  <table class="order-table reveal">
+    <thead><tr>
+      <th>#</th><th>Sección</th><th>Objetivo psicológico</th><th>Patrón lectura</th><th>CTA incluido</th><th>Tiempo atención</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--blue);">01</td>
+        <td style="font-weight:700;">🦷 Hero + NAV</td>
+        <td style="color:var(--muted);font-size:.75rem;">Captar en 3 seg. Comunicar el USP completo. Activar CTA inmediato.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--violet-l);color:var(--violet-d);padding:2px 7px;border-radius:4px;">Z-PATTERN</span></td>
+        <td style="font-size:.72rem;color:var(--green);">✓ Principal</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--coral);">0–8 seg</td>
+      </tr>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--blue);">02</td>
+        <td style="font-weight:700;">🏅 Trust Bar</td>
+        <td style="color:var(--muted);font-size:.75rem;">Validar credibilidad instantáneamente. Google Stars, WhatsApp Business, años.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--bg2);color:var(--muted);padding:2px 7px;border-radius:4px;">LINEAL</span></td>
+        <td style="font-size:.72rem;color:var(--muted);">—</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);">2–4 seg</td>
+      </tr>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--cyan);">03</td>
+        <td style="font-weight:700;">📋 Servicios</td>
+        <td style="color:var(--muted);font-size:.75rem;">Confirmar que ofreces lo que necesitan. Precio ancla reduce barrera de entrada.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--blue-l);color:var(--blue-d);padding:2px 7px;border-radius:4px;">F-PATTERN</span></td>
+        <td style="font-size:.72rem;color:var(--green);">✓ Por card</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);">15–30 seg</td>
+      </tr>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--violet);">04</td>
+        <td style="font-weight:700;">🌟 Diferenciadores</td>
+        <td style="color:var(--muted);font-size:.75rem;">Responder "¿por qué este y no otro?" Atacar objeciones principales.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--blue-l);color:var(--blue-d);padding:2px 7px;border-radius:4px;">F-PATTERN</span></td>
+        <td style="font-size:.72rem;color:var(--muted);">—</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);">10–20 seg</td>
+      </tr>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--green);">05</td>
+        <td style="font-weight:700;">📊 Estadísticas</td>
+        <td style="color:var(--muted);font-size:.75rem;">Construir autoridad con números reales. +400 pacientes = prueba social cuantitativa.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--bg2);color:var(--muted);padding:2px 7px;border-radius:4px;">LINEAL</span></td>
+        <td style="font-size:.72rem;color:var(--muted);">—</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);">3–6 seg</td>
+      </tr>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--gold);">06</td>
+        <td style="font-weight:700;">📸 Galería</td>
+        <td style="color:var(--muted);font-size:.75rem;">Mostrar resultados tangibles. "Ver para creer." Fotos reales de pacientes de Pucallpa.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--bg2);color:var(--muted);padding:2px 7px;border-radius:4px;">VISUAL</span></td>
+        <td style="font-size:.72rem;color:var(--muted);">—</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);">10–20 seg</td>
+      </tr>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--slate);">07</td>
+        <td style="font-weight:700;">⭐ Testimonios</td>
+        <td style="color:var(--muted);font-size:.75rem;">Prueba social emocional. Paciente se identifica con alguien como él. Empuja hacia CTA.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--blue-l);color:var(--blue-d);padding:2px 7px;border-radius:4px;">F-PATTERN</span></td>
+        <td style="font-size:.72rem;color:var(--green);">✓ Post-testi</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);">20–40 seg</td>
+      </tr>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--slate);">08</td>
+        <td style="font-weight:700;">💰 Precios</td>
+        <td style="color:var(--muted);font-size:.75rem;">Eliminar la objeción del precio desconocido. Transparencia = confianza final.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--blue-l);color:var(--blue-d);padding:2px 7px;border-radius:4px;">F-PATTERN</span></td>
+        <td style="font-size:.72rem;color:var(--green);">✓ Por precio</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);">15–25 seg</td>
+      </tr>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--slate);">09</td>
+        <td style="font-weight:700;">❓ FAQ</td>
+        <td style="color:var(--muted);font-size:.75rem;">Resolver las últimas dudas. Schema FAQ = rich snippets en Google. SEO potente.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--blue-l);color:var(--blue-d);padding:2px 7px;border-radius:4px;">F-PATTERN</span></td>
+        <td style="font-size:.72rem;color:var(--muted);">—</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);">Variable</td>
+      </tr>
+      <tr>
+        <td style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--blue);">10</td>
+        <td style="font-weight:700;">📍 Contacto + Mapa</td>
+        <td style="color:var(--muted);font-size:.75rem;">CTA final para quien llegó hasta aquí. Formulario + WhatsApp + Mapa. Máxima conversión.</td>
+        <td><span style="font-family:var(--font-mono);font-size:.62rem;background:var(--violet-l);color:var(--violet-d);padding:2px 7px;border-radius:4px;">Z-PATTERN</span></td>
+        <td style="font-size:.72rem;color:var(--green);">✓ DOBLE CTA</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;color:var(--coral);">20–45 seg</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ E: SISTEMA DE ESPACIADO ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">E</div>
+    <div class="sec-info">
+      <div class="sec-tag">Sistema de diseño base</div>
+      <h2 class="sec-title">Sistema de Espaciado y Grilla</h2>
+      <p class="sec-desc">Antes de pasar a diseño UI, se define el sistema de espaciado en múltiplos de 8px. Esto garantiza consistencia visual en toda la landing y acelera el trabajo del diseñador.</p>
+    </div>
+  </div>
+
+  <div class="spacing-grid reveal">
+    <div class="sp-card">
+      <div class="sp-visual" style="height:8px;"></div>
+      <div class="sp-value">8px</div>
+      <div class="sp-label">BASE UNIT</div>
+      <div class="sp-use">Padding interno de componentes pequeños · Gap entre elementos inline</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-visual" style="height:16px;"></div>
+      <div class="sp-value">16px</div>
+      <div class="sp-label">SMALL SPACE</div>
+      <div class="sp-use">Padding de cards · Separación entre elementos de un mismo grupo</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-visual" style="height:24px;"></div>
+      <div class="sp-value">24px</div>
+      <div class="sp-label">MEDIUM SPACE</div>
+      <div class="sp-use">Gap entre cards · Padding de secciones en móvil · Margen entre H2 y contenido</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-visual" style="height:32px;"></div>
+      <div class="sp-value">32px</div>
+      <div class="sp-label">LARGE SPACE</div>
+      <div class="sp-use">Separación entre sub-secciones · Padding de secciones tablet</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-visual" style="height:48px;"></div>
+      <div class="sp-value">48px</div>
+      <div class="sp-label">XL SPACE</div>
+      <div class="sp-use">Padding vertical de secciones desktop · Espacio entre secciones importantes</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-visual" style="height:64px;"></div>
+      <div class="sp-value">64px</div>
+      <div class="sp-label">2XL SPACE</div>
+      <div class="sp-use">Padding top/bottom de secciones hero · Separación entre secciones mayores</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-visual" style="height:80px;background:var(--violet-l);border:1px solid rgba(91,63,200,.15);"></div>
+      <div class="sp-value" style="color:var(--violet);">80px</div>
+      <div class="sp-label">3XL SPACE</div>
+      <div class="sp-use">Padding máximo Hero desktop · Secciones de impacto visual alto</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-visual" style="height:20px;background:var(--cyan-l);border:1px solid rgba(11,158,188,.15);"></div>
+      <div class="sp-value" style="color:var(--cyan);font-size:1rem;">1200px</div>
+      <div class="sp-label">MAX WIDTH</div>
+      <div class="sp-use">Ancho máximo del contenido centrado · Sidebar y contenido dentro de este límite</div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ F: PASOS ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">F</div>
+    <div class="sec-info">
+      <div class="sec-tag">Proceso paso a paso</div>
+      <h2 class="sec-title">Etapas Detalladas del Wireframe</h2>
+    </div>
+  </div>
+
+  <div class="steps-list reveal">
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--blue-l);color:var(--blue-d);">01</div></div>
+      <div class="step-content">
+        <div class="step-label">Preparación · 1h · Día 1</div>
+        <div class="step-title">Reunir todo el material de las fases anteriores</div>
+        <div class="step-desc">El wireframe es la traducción visual del copy y la estrategia. Necesitas tener a mano todo lo definido en las fases 01, 02 y 03.</div>
+        <div class="step-detail">
+          <strong>Material necesario antes de empezar:</strong><br>
+          · Documento de copy completo (Fase 03) — saber exactamente cuánto texto hay en cada sección<br>
+          · Mapa de keywords por sección (Fase 02) — confirmar que H1, H2, H3 estén posicionados correctamente<br>
+          · Lista de CTAs (Fase 03) — saber dónde va cada botón y qué dice<br>
+          · Buyer personas (Fase 01) — recordar para quién estás diseñando el flujo<br>
+          · Herramienta: Figma (gratis) o incluso papel cuadriculado para wireframe inicial
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--blue-l);color:var(--blue-d);">Día 1</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">1 hora</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--cyan-l);color:var(--cyan-d);">02</div></div>
+      <div class="step-content">
+        <div class="step-label">Wireframe de baja fidelidad · 3h · Día 1</div>
+        <div class="step-title">Dibujar el esqueleto de la landing en cajas grises</div>
+        <div class="step-desc">Usar solo rectángulos, líneas y texto descriptivo. Sin colores, sin tipografías reales, sin imágenes. Solo estructura.</div>
+        <div class="step-detail">
+          <strong>Reglas del wireframe de baja fidelidad:</strong><br>
+          · Solo grises (0%, 20%, 40%, 60% de negro) — los colores distraen y generan debate innecesario<br>
+          · Etiqueta cada bloque con su nombre (HERO, SERVICIOS, CTA, etc.)<br>
+          · Usa texto placeholder tipo "Headline principal del consultorio" en lugar del copy real<br>
+          · Marcar explícitamente: dónde van las imágenes, dónde va el CTA, dónde va el formulario<br>
+          · Primero desktop, luego adaptar a móvil (375px)
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--cyan-l);color:var(--cyan-d);">Día 1</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">3 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--violet-l);color:var(--violet-d);">03</div></div>
+      <div class="step-content">
+        <div class="step-label">Flujo de usuario · 2h · Día 1</div>
+        <div class="step-title">Trazar el camino del paciente desde que llega hasta que agendó</div>
+        <div class="step-desc">El wireframe no es solo "cómo se ve" — es "cómo se mueve". Trazar el flujo ideal del usuario revela si hay fricción o pasos innecesarios.</div>
+        <div class="step-detail">
+          <strong>Flujo de conversión definido para esta landing:</strong><br>
+          Llega por Google → Lee H1 (3s) → Desplaza hacia servicios → Ve el suyo → Clic "Quiero este tratamiento" → WhatsApp se abre con texto pre-escrito → Escribe al consultorio → Recibe confirmación → Agenda cita<br>
+          <br>
+          <strong>Alternativa 2 (quien quiere más info primero):</strong><br>
+          Llega → Lee Hero → Desplaza → Testimonios → FAQ → Formulario → Email de confirmación → Cita agendada
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--violet-l);color:var(--violet-d);">Día 1</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">2 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--green-l);color:var(--green-d);">04</div></div>
+      <div class="step-content">
+        <div class="step-label">Wireframe móvil · 2h · Día 2</div>
+        <div class="step-title">Adaptar cada sección a pantalla de 375px (iPhone SE)</div>
+        <div class="step-desc">En móvil, los grids de 3 columnas se convierten en 1 o 2. El formulario se apila. El CTA flotante aparece siempre en pantalla.</div>
+        <div class="step-detail">
+          <strong>Reglas de adaptación móvil:</strong><br>
+          · Grid 3 columnas (servicios, testimonios) → 2 columnas en móvil<br>
+          · Grid 2 columnas (diferenciadores, contacto) → 1 columna en móvil<br>
+          · Hero: imagen de fondo opcional, texto al 100% del ancho, CTA ancho completo<br>
+          · Formulario: 1 campo por fila, botón 100% ancho, mínimo 44px de altura<br>
+          · Botón WhatsApp flotante: siempre visible, fijo en esquina inferior derecha<br>
+          · Trust bar: scroll horizontal o solo 3 elementos visibles
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--green-l);color:var(--green-d);">Día 2</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">2 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--coral-l);color:var(--coral);">05</div></div>
+      <div class="step-content">
+        <div class="step-label">Validación con el cliente · 1h · Día 2–3</div>
+        <div class="step-title">Presentar el wireframe y obtener aprobación antes de diseñar</div>
+        <div class="step-desc">Este es el momento más importante antes de comenzar el diseño UI. Cambiar el wireframe cuesta 30 minutos. Cambiar el diseño terminado cuesta 3 días.</div>
+        <div class="step-detail">
+          <strong>Preguntas de validación con el cliente:</strong><br>
+          · "¿Falta algún servicio que quieras destacar?" → Ajustar sección de servicios<br>
+          · "¿El orden te parece lógico para un paciente de Pucallpa?" → Validar flujo<br>
+          · "¿Tienes las fotos de antes/después para esta sección?" → Confirmar activos disponibles<br>
+          · "¿Estás de acuerdo con este botón de WhatsApp siempre visible?" → Confirmar CTA<br>
+          → Una vez aprobado, firmar/confirmar por escrito. No hay cambios de estructura en fases siguientes.
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--coral-l);color:var(--coral);">Día 2–3</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">1 hora</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+  <div style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-d);display:flex;align-items:center;gap:8px;margin-bottom:20px;" class="reveal">
+    <span style="width:14px;height:1.5px;background:var(--blue-d);display:block;"></span>
+    CHECKLIST — FASE 04 COMPLETADA CUANDO TODOS ESTOS ÍTEMS ESTÁN LISTOS
+  </div>
+  <div class="checklist-final reveal">
+    <div class="cf-header">
+      <div class="cf-title">Checklist de Cierre — Fase 04: Wireframe & Arquitectura Visual</div>
+      <div class="cf-progress">10 / 10 items para avanzar a Fase 05</div>
+    </div>
+    <div class="cf-items">
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Wireframe desktop completo (9 secciones)</div><div class="cf-item-sub">En Figma o herramienta equivalente</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Wireframe móvil 375px (4 pantallas clave)</div><div class="cf-item-sub">Hero, Servicios, Testimonios, Contacto</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Patrones F/Z asignados a cada sección</div><div class="cf-item-sub">CTAs en puntos de mayor atención del Z</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Flujo de usuario trazado (2 rutas)</div><div class="cf-item-sub">Ruta directa WhatsApp + Ruta formulario</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Orden de secciones justificado (tabla)</div><div class="cf-item-sub">Basado en psicología de conversión</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Sistema de espaciado 8pt definido</div><div class="cf-item-sub">Múltiplos de 8 para toda la landing</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Grid definido por sección (1/2/3/4 col.)</div><div class="cf-item-sub">Con adaptación móvil especificada</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Posición del CTA flotante móvil definida</div><div class="cf-item-sub">WhatsApp fijo esquina inferior derecha</div></div></div>
+      <div class="cf-item"><div class="cf-check pending">✓</div><div><div class="cf-item-text">Wireframe presentado al cliente</div><div class="cf-item-sub">Con recorrido guiado de cada sección</div></div></div>
+      <div class="cf-item"><div class="cf-check pending">✓</div><div><div class="cf-item-text">Wireframe aprobado por el cliente (por escrito)</div><div class="cf-item-sub">Sin aprobación no se avanza a Fase 05</div></div></div>
+    </div>
+  </div>
+
+  <div class="deliverable-box reveal">
+    <div>
+      <div class="del-label">Entregables de la Fase 04</div>
+      <div class="del-title">¿Qué recibes al terminar esta fase?</div>
+      <div class="del-items">
+        <div class="del-item"><div class="del-dot"></div>Wireframe desktop completo en Figma (9 secciones)</div>
+        <div class="del-item"><div class="del-dot"></div>Wireframe móvil 375px (4 pantallas principales)</div>
+        <div class="del-item"><div class="del-dot"></div>Mapa de patrones F/Z por sección</div>
+        <div class="del-item"><div class="del-dot"></div>Diagrama de flujo de usuario (2 rutas de conversión)</div>
+        <div class="del-item"><div class="del-dot"></div>Tabla de orden de secciones justificada</div>
+        <div class="del-item"><div class="del-dot"></div>Sistema de espaciado 8pt documentado</div>
+        <div class="del-item"><div class="del-dot"></div>Aprobación escrita del cliente</div>
+        <div class="del-item"><div class="del-dot"></div>Brief de diseño para Fase 05 (UI/Alta Fidelidad)</div>
+      </div>
+    </div>
+    <div class="del-right">
+      <div class="del-time-card">
+        <div class="del-time-label">Duración total de la fase</div>
+        <div class="del-time-val">2–3 días hábiles</div>
+      </div>
+      <div class="del-time-card">
+        <div class="del-time-label">Horas de trabajo</div>
+        <div class="del-time-val">9–12 horas</div>
+      </div>
+      <div class="del-time-card">
+        <div class="del-time-label">Herramienta recomendada</div>
+        <div class="del-time-val">Figma (gratis)</div>
+      </div>
+      <div class="del-time-card" style="background:var(--blue-l);border-color:rgba(26,94,204,.15);">
+        <div class="del-time-label">Siguiente fase</div>
+        <div class="del-time-val" style="color:var(--blue-d);">Fase 05 → Diseño UI</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="doc-footer">
+  <a class="footer-prev" href="fase-03-copywriting-contenido.html">‹ FASE 03: Copywriting</a>
+  <div class="footer-info">FASE 04 / 10 · WIREFRAME & ARQUITECTURA VISUAL · ODONTOLOGÍA PUCALLPA 2025</div>
+  <a class="footer-next" href="fase-05-diseno-ui-alta-fidelidad.html">SIGUIENTE → FASE 05: DISEÑO UI ›</a>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*40);});
+},{threshold:.07,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+document.querySelectorAll('.step-item').forEach((item,i)=>{
+  item.style.cssText=`opacity:0;transform:translateX(-10px);transition:opacity .4s ease ${i*.07}s,transform .4s ease ${i*.07}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){item.style.opacity='1';item.style.transform='translateX(0)';}},{threshold:.08});
+  o.observe(item);
+});
+
+document.querySelectorAll('.order-table tbody tr').forEach((row,i)=>{
+  row.style.cssText=`opacity:0;transform:translateY(6px);transition:opacity .3s ease ${i*.04}s,transform .3s ease ${i*.04}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){row.style.opacity='1';row.style.transform='translateY(0)';}},{threshold:.1});
+  o.observe(row);
+});
+</script>
+</body>
+</html>

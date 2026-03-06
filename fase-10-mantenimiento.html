@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 10 — Optimización Post-Lanzamiento · Landing Pages Pro 2026</title>
+<meta name="description" content="Revisión de métricas a 7 y 30 días, A/B Testing, mapas de calor Clarity, ajuste de copy y CRO continuo. Guía completa de optimización post-lanzamiento.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{
+  --bg:#04050A;--bg2:#080B12;--surface:#0D1017;--surface2:#121720;
+  --border:rgba(255,255,255,.055);--border-hi:rgba(255,255,255,.13);
+  --text:#EEF0F8;--text2:#8B93A8;--text3:#3E4558;
+  --a:#10B981;--ag:rgba(16,185,129,.12);
+  --font-d:'Bebas Neue',sans-serif;
+  --font-b:'Manrope',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;transition:width .15s,height .15s;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(16,185,129,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.02) 2px,rgba(0,0,0,.02) 4px);pointer-events:none;z-index:1;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* HEADER */
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(110px);}
+.ph-g1{width:650px;height:650px;background:radial-gradient(circle,rgba(16,185,129,.1),transparent 70%);top:-200px;right:-80px;}
+.ph-g2{width:400px;height:400px;background:radial-gradient(circle,rgba(5,150,105,.07),transparent 70%);bottom:-100px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(16,185,129,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,.025) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.22);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+.ph-title{font-family:var(--font-d);font-size:clamp(3.2rem,8vw,7.5rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#10B981 0%,#059669 40%,#34D399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:28px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;flex:1;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+
+/* TIMELINE */
+.tl-wrap{position:relative;z-index:10;border-bottom:1px solid var(--border);padding:0 64px;}
+.tl{display:flex;}
+.tl-step{flex:1;padding:16px 14px;border-right:1px solid var(--border);position:relative;}
+.tl-step:last-child{border-right:none;}
+.tl-step.done{background:rgba(16,185,129,.04);}
+.tl-step.active{background:rgba(16,185,129,.07);}
+.tl-step.upcoming{opacity:.35;}
+.tl-n{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.tl-name{font-weight:700;font-size:.72rem;color:var(--text2);}
+.tl-step.active .tl-name{color:var(--a);}
+.tl-dot{position:absolute;bottom:-5px;left:14px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--border);}
+.tl-step.active .tl-dot{background:var(--a);border-color:var(--a);box-shadow:0 0 8px rgba(16,185,129,.6);}
+.tl-step.done .tl-dot{background:#10B981;border-color:#10B981;}
+
+/* MAIN */
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.5rem,5vw,4.2rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:380px;line-height:1.75;font-weight:300;text-align:right;}
+
+/* TIMELINE REVIEW — 7 y 30 días */
+.review-tl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.rt-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.rt-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.rt-badge{font-family:var(--font-d);font-size:2rem;letter-spacing:.04em;}
+.rt-info{}
+.rt-label{font-family:var(--font-m);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:2px;}
+.rt-title{font-weight:700;font-size:.9rem;}
+.rt-items{padding:8px 0;}
+.ri{display:flex;align-items:flex-start;gap:12px;padding:10px 22px;border-bottom:1px solid rgba(255,255,255,.025);}
+.ri:last-child{border-bottom:none;}
+.ri-icon{font-size:.9rem;flex-shrink:0;margin-top:1px;}
+.ri-text{font-size:.77rem;font-weight:600;line-height:1.3;}
+.ri-sub{font-size:.68rem;color:var(--text2);margin-top:2px;line-height:1.5;}
+
+/* TOOL CARDS */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.tc{background:var(--surface);padding:26px 22px;transition:background .25s;position:relative;overflow:hidden;}
+.tc:hover{background:var(--surface2);}
+.tc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.tc:hover::after{transform:scaleX(1);}
+.tc-icon{font-size:1.8rem;margin-bottom:14px;display:block;}
+.tc-tag{font-family:var(--font-m);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.tc-name{font-family:var(--font-d);font-size:1.3rem;letter-spacing:.04em;margin-bottom:6px;}
+.tc-role{font-family:var(--font-m);font-size:.55rem;margin-bottom:12px;padding:3px 10px;border-radius:100px;border:1px solid var(--border);width:fit-content;color:var(--text3);}
+.tc-desc{font-size:.76rem;color:var(--text2);line-height:1.65;margin-bottom:12px;}
+.tc-chips{display:flex;flex-wrap:wrap;gap:4px;}
+.tc-chip{font-family:var(--font-m);font-size:.52rem;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);}
+
+/* A/B TEST VISUAL */
+.ab-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:28px;}
+.ab-title{font-family:var(--font-d);font-size:1.2rem;letter-spacing:.04em;margin-bottom:4px;}
+.ab-sub{font-size:.78rem;color:var(--text2);margin-bottom:22px;}
+.ab-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;}
+.ab-variant{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.ab-var-label{font-family:var(--font-m);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.ab-var-label.va{color:#22D3EE;}
+.ab-var-label.vb{color:#F97316;}
+.ab-headline{font-family:var(--font-d);font-size:1.3rem;letter-spacing:.03em;margin-bottom:8px;line-height:1.1;}
+.ab-cta{display:inline-block;padding:8px 18px;border-radius:8px;font-family:var(--font-m);font-size:.65rem;font-weight:700;letter-spacing:.06em;margin-bottom:12px;}
+.ab-cta.va{background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.3);color:#22D3EE;}
+.ab-cta.vb{background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);color:#F97316;}
+.ab-stats{display:flex;flex-direction:column;gap:6px;}
+.ab-stat{font-family:var(--font-m);font-size:.58rem;display:flex;justify-content:space-between;align-items:center;}
+.ab-stat-k{color:var(--text3);}
+.ab-stat-v{font-weight:700;}
+.ab-vs{display:flex;align-items:center;justify-content:center;}
+.ab-vs-badge{font-family:var(--font-d);font-size:1.5rem;letter-spacing:.04em;color:var(--text3);background:var(--bg2);border:1px solid var(--border);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;}
+.ab-winner{margin-top:14px;padding:10px 14px;border-radius:8px;font-family:var(--font-m);font-size:.6rem;display:flex;align-items:center;gap:8px;}
+.ab-winner.win{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:#10B981;}
+.ab-winner.lose{background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);}
+
+/* HEATMAP VISUAL */
+.hm-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:28px;}
+.hm-title{font-family:var(--font-d);font-size:1.2rem;letter-spacing:.04em;margin-bottom:4px;}
+.hm-sub{font-size:.78rem;color:var(--text2);margin-bottom:22px;}
+.hm-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.hm-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.hm-card-label{font-family:var(--font-m);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.hm-card-title{font-weight:700;font-size:.82rem;margin-bottom:4px;}
+.hm-card-desc{font-size:.71rem;color:var(--text2);line-height:1.6;margin-bottom:10px;}
+.hm-bar-wrap{background:rgba(255,255,255,.04);border-radius:100px;height:6px;overflow:hidden;}
+.hm-bar{height:100%;border-radius:100px;}
+.hm-pct{font-family:var(--font-d);font-size:1.4rem;letter-spacing:.04em;margin-top:8px;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.step{display:grid;grid-template-columns:52px 1fr 130px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden;transition:border-color .25s,background .25s;}
+.step:hover{border-color:rgba(16,185,129,.2);background:var(--surface2);}
+.step-nc{display:flex;align-items:flex-start;justify-content:center;padding-top:20px;background:rgba(255,255,255,.015);border-right:1px solid var(--border);}
+.step-bub{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-size:.62rem;font-weight:700;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:var(--a);}
+.step-body{padding:20px 24px;}
+.step-lbl{font-family:var(--font-m);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px;}
+.step-title{font-family:var(--font-d);font-size:1.3rem;letter-spacing:.04em;margin-bottom:6px;}
+.step-desc{font-size:.79rem;color:var(--text2);line-height:1.65;margin-bottom:10px;}
+.step-detail{font-size:.76rem;color:var(--text);line-height:1.75;background:rgba(16,185,129,.05);border-radius:8px;padding:12px 16px;border-left:2px solid rgba(16,185,129,.3);}
+.step-detail code{font-family:var(--font-m);font-size:.67rem;background:rgba(16,185,129,.1);padding:1px 5px;border-radius:3px;color:var(--a);}
+.step-meta{padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;border-left:1px solid var(--border);}
+.sbadge{font-family:var(--font-m);font-size:.55rem;padding:3px 10px;border-radius:100px;font-weight:600;white-space:nowrap;}
+
+/* METRICS TABLE */
+.mt-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.mt-head{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.mt-title{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.mt-sub{font-family:var(--font-m);font-size:.55rem;color:var(--text3);}
+.mt-table{width:100%;border-collapse:separate;border-spacing:0;}
+.mt-table th{padding:10px 18px;font-family:var(--font-m);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);text-align:left;background:rgba(255,255,255,.015);border-bottom:1px solid var(--border);}
+.mt-table td{padding:12px 18px;font-size:.77rem;border-bottom:1px solid rgba(255,255,255,.025);vertical-align:middle;}
+.mt-table tr:last-child td{border-bottom:none;}
+.mt-table tr:hover td{background:rgba(255,255,255,.012);}
+.mt-table td:first-child{font-weight:700;}
+.mt-table td:nth-child(2){font-family:var(--font-m);font-size:.7rem;color:var(--text2);}
+.mt-badge{font-family:var(--font-m);font-size:.52rem;padding:2px 9px;border-radius:100px;}
+.mt-badge.up{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:#10B981;}
+.mt-badge.warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);color:#F59E0B;}
+.mt-badge.crit{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.2);color:#F43F5E;}
+
+/* REPORT CARD */
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:28px;}
+.rcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;}
+.rcard-icon{font-size:1.6rem;margin-bottom:12px;}
+.rcard-title{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;margin-bottom:4px;}
+.rcard-sub{font-size:.74rem;color:var(--text2);line-height:1.65;margin-bottom:14px;}
+.rcard-items{display:flex;flex-direction:column;gap:6px;}
+.rci{font-size:.74rem;color:var(--text2);display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.rci::before{content:'›';color:var(--a);flex-shrink:0;font-family:var(--font-m);}
+
+/* CHECKLIST */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.ckl-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.ckl-title{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-prog{font-family:var(--font-m);font-size:.55rem;color:var(--text3);}
+.ckl-items{padding:8px 0;}
+.ckl-item{display:flex;align-items:flex-start;gap:14px;padding:12px 24px;border-bottom:1px solid rgba(255,255,255,.025);transition:background .15s;}
+.ckl-item:last-child{border-bottom:none;}
+.ckl-item:hover{background:rgba(255,255,255,.012);}
+.ckl-check{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:1px;}
+.ckl-check.done{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);color:#10B981;}
+.ckl-check.pend{background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);}
+.ckl-text{font-size:.79rem;font-weight:600;margin-bottom:2px;}
+.ckl-sub{font-size:.69rem;color:var(--text2);line-height:1.5;}
+
+/* DELIVERABLE */
+.del{background:linear-gradient(135deg,rgba(16,185,129,.06),rgba(5,150,105,.03));border:1px solid rgba(16,185,129,.18);border-radius:16px;padding:40px;display:grid;grid-template-columns:1fr 260px;gap:40px;margin-bottom:28px;}
+.del-lbl{font-family:var(--font-m);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:10px;}
+.del-title{font-family:var(--font-d);font-size:2.8rem;line-height:.95;letter-spacing:.04em;margin-bottom:24px;}
+.del-items{display:flex;flex-direction:column;gap:8px;}
+.di{display:flex;align-items:flex-start;gap:10px;font-size:.8rem;color:var(--text2);line-height:1.6;}
+.di::before{content:'→';color:var(--a);flex-shrink:0;font-family:var(--font-m);}
+.del-right{display:flex;flex-direction:column;gap:10px;}
+.dcard{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.dcard-lbl{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.dcard-val{font-weight:700;font-size:.88rem;}
+
+/* COMPLETION BANNER */
+.done-banner{background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(34,211,238,.05));border:1px solid rgba(16,185,129,.3);border-radius:16px;padding:36px 40px;margin-bottom:28px;display:flex;align-items:center;gap:32px;overflow:hidden;position:relative;}
+.done-banner::before{content:'10';position:absolute;right:40px;font-family:var(--font-d);font-size:9rem;color:rgba(16,185,129,.06);letter-spacing:.04em;pointer-events:none;line-height:1;}
+.done-icon{font-size:3rem;flex-shrink:0;}
+.done-content{}
+.done-tag{font-family:var(--font-m);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:8px;}
+.done-title{font-family:var(--font-d);font-size:2.5rem;letter-spacing:.04em;line-height:.95;margin-bottom:8px;}
+.done-desc{font-size:.82rem;color:var(--text2);line-height:1.7;max-width:560px;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+.footer{position:relative;z-index:10;padding:20px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.footer-l{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.footer-nav{display:flex;gap:4px;}
+.footer-nav a{font-family:var(--font-m);font-size:.57rem;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--text2);text-decoration:none;transition:all .2s;}
+.footer-nav a:hover{color:var(--text);border-color:var(--border-hi);}
+.footer-nav a.cur-page{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:var(--a);}
+.footer-r{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+
+@media(max-width:1100px){
+  .ph,.tl-wrap,.main,.footer{padding-left:24px;padding-right:24px;}
+  .del{grid-template-columns:1fr;}
+  .review-tl,.ab-grid{grid-template-columns:1fr;}
+  .ab-vs{display:none;}
+}
+@media(max-width:680px){
+  .tools-grid,.hm-grid,.report-grid{grid-template-columns:1fr;}
+  .step{grid-template-columns:44px 1fr;}.step-meta{display:none;}
+  .ph-metrics{flex-wrap:wrap;}
+  .pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}
+  .mt-table th:nth-child(n+4),.mt-table td:nth-child(n+4){display:none;}
+}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>FASE 10 · OPTIMIZACIÓN POST-LANZAMIENTO</div>
+    <h1 class="ph-title">
+      <div class="ph-t1">OPTIMIZACIÓN</div>
+      <div class="ph-t2">POST-LANZAMIENTO</div>
+      <div class="ph-t3">DATOS · CRO · MEJORA CONTINUA</div>
+    </h1>
+    <p class="ph-sub">
+      La landing está en producción, pero el trabajo real empieza ahora. Revisamos métricas a <b>7 y 30 días</b>, corremos <b>A/B tests</b> en headlines y CTAs, analizamos <b>mapas de calor</b> con Clarity, ajustamos el copy según datos reales y entregamos un <b>informe mensual</b> al cliente con resultados concretos.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><span class="d" style="background:#10B981"></span>PostHog A/B</div>
+      <div class="pp"><span class="d" style="background:#22D3EE"></span>Clarity</div>
+      <div class="pp"><span class="d" style="background:#F59E0B"></span>GA4 Reports</div>
+      <div class="pp"><span class="d" style="background:#A855F7"></span>CRO</div>
+      <div class="pp"><span class="d" style="background:#3B82F6"></span>Search Console</div>
+      <div class="pp"><span class="d" style="background:#F97316"></span>Copy Iteration</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#10B981">7d</div><div class="pm-l">Primera revisión</div></div>
+      <div class="pm"><div class="pm-v" style="color:#34D399">30d</div><div class="pm-l">Informe completo</div></div>
+      <div class="pm"><div class="pm-v" style="color:#FBBF24">+30%</div><div class="pm-l">CVR objetivo</div></div>
+      <div class="pm"><div class="pm-v" style="color:#22D3EE">A/B</div><div class="pm-l">Tests activos</div></div>
+      <div class="pm"><div class="pm-v" style="color:#A855F7">∞</div><div class="pm-l">Ciclo de mejora</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- TIMELINE -->
+<div class="tl-wrap">
+  <div class="tl">
+    <div class="tl-step done"><div class="tl-n">F01</div><div class="tl-name">Brief</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F02</div><div class="tl-name">Keywords</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F03</div><div class="tl-name">Copy</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F04</div><div class="tl-name">UI Design</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F05</div><div class="tl-name">Assets</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F06</div><div class="tl-name">Dev</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F07</div><div class="tl-name">SEO</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F08</div><div class="tl-name">Analytics</div><div class="tl-dot"></div></div>
+    <div class="tl-step done"><div class="tl-n">F09</div><div class="tl-name">Deploy</div><div class="tl-dot"></div></div>
+    <div class="tl-step active"><div class="tl-n">F10</div><div class="tl-name">Optimización ◀</div><div class="tl-dot"></div></div>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- REVISIONES 7 Y 30 DÍAS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Calendario de Revisión</div>
+    <div class="si-title">REVISIONES<br>7 Y 30 DÍAS</div>
+  </div>
+  <div class="si-desc">Dos checkpoints obligatorios después del lanzamiento. Los primeros 7 días son los más críticos — detectamos problemas antes de que se conviertan en pérdidas.</div>
+</div>
+
+<div class="review-tl reveal">
+  <div class="rt-card">
+    <div class="rt-head" style="border-left:3px solid #F59E0B;">
+      <div class="rt-badge" style="color:#F59E0B;">D+7</div>
+      <div class="rt-info">
+        <div class="rt-label">Primera revisión</div>
+        <div class="rt-title">Check rápido — detectar problemas</div>
+      </div>
+    </div>
+    <div class="rt-items">
+      <div class="ri"><div class="ri-icon">📊</div><div><div class="ri-text">GA4: sesiones, bounce rate, tiempo en página</div><div class="ri-sub">Benchmark: bounce rate &lt;65%, tiempo &gt;45 seg</div></div></div>
+      <div class="ri"><div class="ri-icon">🎯</div><div><div class="ri-text">Tasa de conversión del formulario</div><div class="ri-sub">Meta: &gt;3% visitantes completan el formulario</div></div></div>
+      <div class="ri"><div class="ri-icon">🔥</div><div><div class="ri-text">Primera revisión de grabaciones Clarity</div><div class="ri-sub">¿Hay usuarios que se van antes del CTA?</div></div></div>
+      <div class="ri"><div class="ri-icon">🔍</div><div><div class="ri-text">Search Console: impressiones e indexación</div><div class="ri-sub">Verificar que Google ya indexó la URL principal</div></div></div>
+      <div class="ri"><div class="ri-icon">⚡</div><div><div class="ri-text">Re-check PageSpeed en producción real</div><div class="ri-sub">Validar que Cloudflare no rompe ningún script</div></div></div>
+    </div>
+  </div>
+  <div class="rt-card">
+    <div class="rt-head" style="border-left:3px solid #10B981;">
+      <div class="rt-badge" style="color:#10B981;">D+30</div>
+      <div class="rt-info">
+        <div class="rt-label">Revisión completa</div>
+        <div class="rt-title">Informe mensual + plan de mejoras</div>
+      </div>
+    </div>
+    <div class="rt-items">
+      <div class="ri"><div class="ri-icon">📈</div><div><div class="ri-text">Informe GA4: tráfico orgánico, fuentes, CVR</div><div class="ri-sub">Comparar con benchmarks del sector — dentistas Perú</div></div></div>
+      <div class="ri"><div class="ri-icon">🗺️</div><div><div class="ri-text">Análisis completo de mapas de calor</div><div class="ri-sub">Scroll depth, clicks en zonas ciegas, rage clicks</div></div></div>
+      <div class="ri"><div class="ri-icon">🧪</div><div><div class="ri-text">Resultados del primer A/B test</div><div class="ri-sub">Si hay tráfico suficiente: declarar ganador</div></div></div>
+      <div class="ri"><div class="ri-icon">🔑</div><div><div class="ri-text">Search Console: keywords que posicionan</div><div class="ri-sub">Identificar keywords con CTR bajo para optimizar title</div></div></div>
+      <div class="ri"><div class="ri-icon">📋</div><div><div class="ri-text">Entrega de informe PDF al cliente</div><div class="ri-sub">Visitas, leads generados, tasa de conversión, recomendaciones</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HERRAMIENTAS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Stack de Optimización</div>
+    <div class="si-title">HERRAMIENTAS<br>DE CRO</div>
+  </div>
+  <div class="si-desc">PostHog para A/B testing, Clarity para comportamiento visual y GA4 Reports para métricas de negocio. Los tres juntos cubren todo el ciclo de mejora.</div>
+</div>
+
+<div class="tools-grid reveal">
+  <div class="tc">
+    <span class="tc-icon">🦔</span>
+    <div class="tc-tag">A/B Testing · Feature Flags</div>
+    <div class="tc-name">POSTHOG</div>
+    <div class="tc-role">Experimentos + Eventos</div>
+    <div class="tc-desc">Plataforma open source para A/B tests sin necesidad de estadístico. Define variantes de headline y CTA, PostHog distribuye el tráfico 50/50 y declara ganador automáticamente con significancia estadística.</div>
+    <div class="tc-chips">
+      <div class="tc-chip">Feature Flags</div>
+      <div class="tc-chip">Session Replay</div>
+      <div class="tc-chip">Funnels</div>
+      <div class="tc-chip">Free tier</div>
+    </div>
+  </div>
+  <div class="tc">
+    <span class="tc-icon">🌡️</span>
+    <div class="tc-tag">Mapas de Calor · Grabaciones</div>
+    <div class="tc-name">CLARITY</div>
+    <div class="tc-role">Comportamiento Visual</div>
+    <div class="tc-desc">Muestra exactamente dónde hacen clic los usuarios, hasta dónde hacen scroll y dónde se frustran (rage clicks). Identifica zonas ciegas donde ningún usuario llega y elementos que confunden.</div>
+    <div class="tc-chips">
+      <div class="tc-chip">Scroll Maps</div>
+      <div class="tc-chip">Click Maps</div>
+      <div class="tc-chip">Rage Clicks</div>
+      <div class="tc-chip">100% gratis</div>
+    </div>
+  </div>
+  <div class="tc">
+    <span class="tc-icon">📊</span>
+    <div class="tc-tag">Métricas · Informes · KPIs</div>
+    <div class="tc-name">GA4 REPORTS</div>
+    <div class="tc-role">Dashboard de Negocio</div>
+    <div class="tc-desc">Informes personalizados en GA4 Explorar: embudo de conversión completo, tráfico orgánico vs pagado, dispositivos top y keyword de Search Console. Base de datos para el informe mensual del cliente.</div>
+    <div class="tc-chips">
+      <div class="tc-chip">Explorar</div>
+      <div class="tc-chip">Funnels</div>
+      <div class="tc-chip">Cohortes</div>
+      <div class="tc-chip">Looker Studio</div>
+    </div>
+  </div>
+</div>
+
+<!-- A/B TEST VISUAL -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Experimentos</div>
+    <div class="si-title">A/B TESTING<br>EN PRÁCTICA</div>
+  </div>
+  <div class="si-desc">Ejemplo real de A/B test en headline y CTA para una landing de dentista. Resultado tras 14 días y 320 sesiones.</div>
+</div>
+
+<div class="ab-wrap reveal">
+  <div class="ab-title">Test #1 — Headline principal + CTA color</div>
+  <div class="ab-sub">Hipótesis: un headline más específico con beneficio concreto y CTA verde generan mayor CVR que el genérico.</div>
+  <div class="ab-grid">
+    <div class="ab-variant">
+      <div class="ab-var-label va">▲ VARIANTE A — Control</div>
+      <div class="ab-headline">Dentista en Pucallpa — Atención de Calidad</div>
+      <div class="ab-cta va">AGENDAR CITA</div>
+      <div class="ab-stats">
+        <div class="ab-stat"><span class="ab-stat-k">Sesiones</span><span class="ab-stat-v">160</span></div>
+        <div class="ab-stat"><span class="ab-stat-k">Conversiones</span><span class="ab-stat-v">6</span></div>
+        <div class="ab-stat"><span class="ab-stat-k">CVR</span><span class="ab-stat-v" style="color:#F59E0B;">3.75%</span></div>
+        <div class="ab-stat"><span class="ab-stat-k">Scroll 50%+</span><span class="ab-stat-v">58%</span></div>
+      </div>
+      <div class="ab-winner lose">❌ No ganador — menor CVR</div>
+    </div>
+    <div class="ab-vs"><div class="ab-vs-badge">VS</div></div>
+    <div class="ab-variant" style="border-color:rgba(16,185,129,.25);">
+      <div class="ab-var-label vb">◆ VARIANTE B — Challenger</div>
+      <div class="ab-headline">Blanqueamiento sin dolor en 1 sola cita</div>
+      <div class="ab-cta vb" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3);color:#10B981;">QUIERO MI CITA HOY →</div>
+      <div class="ab-stats">
+        <div class="ab-stat"><span class="ab-stat-k">Sesiones</span><span class="ab-stat-v">160</span></div>
+        <div class="ab-stat"><span class="ab-stat-k">Conversiones</span><span class="ab-stat-v">11</span></div>
+        <div class="ab-stat"><span class="ab-stat-k">CVR</span><span class="ab-stat-v" style="color:#10B981;">6.88%</span></div>
+        <div class="ab-stat"><span class="ab-stat-k">Scroll 50%+</span><span class="ab-stat-v">74%</span></div>
+      </div>
+      <div class="ab-winner win">✓ GANADOR — +83% CVR · p&lt;0.05</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAPAS DE CALOR -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Microsoft Clarity</div>
+    <div class="si-title">ANÁLISIS DE<br>MAPAS DE CALOR</div>
+  </div>
+  <div class="si-desc">Lo que los mapas de calor revelan que GA4 nunca te dirá. Patrones de comportamiento que llevan directamente a decisiones de diseño.</div>
+</div>
+
+<div class="hm-wrap reveal">
+  <div class="hm-title">Hallazgos típicos — 30 días post-lanzamiento</div>
+  <div class="hm-sub">Cada hallazgo genera una hipótesis de mejora que se convierte en el próximo A/B test.</div>
+  <div class="hm-grid">
+    <div class="hm-card">
+      <div class="hm-card-label">Scroll Depth</div>
+      <div class="hm-card-title">Punto de abandono</div>
+      <div class="hm-card-desc">El 68% de usuarios no llega a ver el formulario. El hero es demasiado largo — hay que subir el CTA secundario.</div>
+      <div class="hm-bar-wrap"><div class="hm-bar" style="width:68%;background:linear-gradient(90deg,#10B981,#F59E0B);"></div></div>
+      <div class="hm-pct" style="color:#F59E0B;">68%</div>
+    </div>
+    <div class="hm-card">
+      <div class="hm-card-label">Click Map</div>
+      <div class="hm-card-title">Zona ciega detectada</div>
+      <div class="hm-card-desc">Los usuarios hacen clic en el logo del dentista esperando que lleve a "quiénes somos" — no hace nada. Confusión acumulada.</div>
+      <div class="hm-bar-wrap"><div class="hm-bar" style="width:34%;background:linear-gradient(90deg,#F43F5E,#F97316);"></div></div>
+      <div class="hm-pct" style="color:#F43F5E;">34%</div>
+    </div>
+    <div class="hm-card">
+      <div class="hm-card-label">Rage Clicks</div>
+      <div class="hm-card-title">Frustración en móvil</div>
+      <div class="hm-card-desc">El 12% de usuarios móviles hace rage clicks en el número de teléfono porque no está configurado como enlace tel:// en escritorio.</div>
+      <div class="hm-bar-wrap"><div class="hm-bar" style="width:12%;background:linear-gradient(90deg,#F43F5E,#A855F7);"></div></div>
+      <div class="hm-pct" style="color:#F43F5E;">12%</div>
+    </div>
+    <div class="hm-card">
+      <div class="hm-card-label">Engagement Zone</div>
+      <div class="hm-card-title">Sección más leída</div>
+      <div class="hm-card-desc">La sección de reseñas Google tiene el mayor tiempo de atención. Ampliarla y añadir fotos de pacientes reales puede aumentar la confianza.</div>
+      <div class="hm-bar-wrap"><div class="hm-bar" style="width:91%;background:linear-gradient(90deg,#10B981,#22D3EE);"></div></div>
+      <div class="hm-pct" style="color:#10B981;">91%</div>
+    </div>
+    <div class="hm-card">
+      <div class="hm-card-label">Form Completion</div>
+      <div class="hm-card-title">Drop en campo mensaje</div>
+      <div class="hm-card-desc">El 43% de usuarios que llegan al formulario lo abandonan en el campo "Mensaje". Eliminar ese campo aumenta la tasa de envíos.</div>
+      <div class="hm-bar-wrap"><div class="hm-bar" style="width:43%;background:linear-gradient(90deg,#F59E0B,#F97316);"></div></div>
+      <div class="hm-pct" style="color:#F59E0B;">43%</div>
+    </div>
+    <div class="hm-card">
+      <div class="hm-card-label">Session Replay</div>
+      <div class="hm-card-title">Patrón de conversión</div>
+      <div class="hm-card-desc">Los usuarios que convierten hacen el mismo recorrido: Hero → Reseñas → Precios → Formulario. Resaltar esa ruta en el diseño.</div>
+      <div class="hm-bar-wrap"><div class="hm-bar" style="width:78%;background:linear-gradient(90deg,#3B82F6,#22D3EE);"></div></div>
+      <div class="hm-pct" style="color:#3B82F6;">78%</div>
+    </div>
+  </div>
+</div>
+
+<!-- MÉTRICAS TABLE -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">KPIs del Proyecto</div>
+    <div class="si-title">MÉTRICAS<br>A MONITOREAR</div>
+  </div>
+  <div class="si-desc">Las métricas que importan para el cliente, con sus rangos de alerta y acción correctiva si no se alcanzan.</div>
+</div>
+
+<div class="mt-wrap reveal">
+  <div class="mt-head">
+    <div class="mt-title">Dashboard de métricas clave — revisión mensual</div>
+    <div class="mt-sub">Actualizar en el informe PDF mensual al cliente</div>
+  </div>
+  <table class="mt-table">
+    <thead>
+      <tr>
+        <th>Métrica</th>
+        <th>Fuente</th>
+        <th>Objetivo</th>
+        <th>Alerta</th>
+        <th>Acción si falla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Tasa de conversión (CVR)</td>
+        <td>GA4 → Conversiones</td>
+        <td><span class="mt-badge up">&gt;4%</span></td>
+        <td><span class="mt-badge crit">&lt;2%</span></td>
+        <td>A/B test en CTA + eliminar campos del formulario</td>
+      </tr>
+      <tr>
+        <td>Posición media en Google</td>
+        <td>Search Console</td>
+        <td><span class="mt-badge up">Top 5</span></td>
+        <td><span class="mt-badge warn">Pos 8+</span></td>
+        <td>Revisar title tag, añadir contenido a la página</td>
+      </tr>
+      <tr>
+        <td>CTR orgánico</td>
+        <td>Search Console</td>
+        <td><span class="mt-badge up">&gt;5%</span></td>
+        <td><span class="mt-badge warn">&lt;3%</span></td>
+        <td>Reescribir meta description + añadir emojis al title</td>
+      </tr>
+      <tr>
+        <td>Bounce Rate móvil</td>
+        <td>GA4 → Engagement</td>
+        <td><span class="mt-badge up">&lt;55%</span></td>
+        <td><span class="mt-badge crit">&gt;75%</span></td>
+        <td>Revisar LCP móvil y primer mensaje del hero</td>
+      </tr>
+      <tr>
+        <td>LCP (Largest Contentful Paint)</td>
+        <td>PageSpeed / CrUX</td>
+        <td><span class="mt-badge up">&lt;2.5s</span></td>
+        <td><span class="mt-badge crit">&gt;4s</span></td>
+        <td>Optimizar imagen hero, preload de fuentes</td>
+      </tr>
+      <tr>
+        <td>Scroll depth 50%+</td>
+        <td>GA4 · Clarity</td>
+        <td><span class="mt-badge up">&gt;65%</span></td>
+        <td><span class="mt-badge warn">&lt;40%</span></td>
+        <td>Acortar secciones superiores, subir CTA</td>
+      </tr>
+      <tr>
+        <td>Leads generados / mes</td>
+        <td>GA4 · Email notif.</td>
+        <td><span class="mt-badge up">&gt;15</span></td>
+        <td><span class="mt-badge warn">&lt;5</span></td>
+        <td>Revisar fuentes de tráfico — invertir en Google Ads</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- PASOS DEL CICLO CRO -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Proceso Continuo</div>
+    <div class="si-title">CICLO DE<br>MEJORA CRO</div>
+  </div>
+  <div class="si-desc">Un ciclo repetible de 4 semanas que convierte datos en mejoras concretas mes a mes.</div>
+</div>
+
+<div class="steps reveal">
+  <div class="step">
+    <div class="step-nc"><div class="step-bub">S1</div></div>
+    <div class="step-body">
+      <div class="step-lbl">Semana 1</div>
+      <div class="step-title">RECOLECTAR DATOS</div>
+      <div class="step-desc">Revisar GA4, Clarity y Search Console. Exportar el embudo de conversión y las grabaciones de sesiones de usuarios que abandonaron sin convertir.</div>
+      <div class="step-detail">
+        GA4: embudo <code>page_view → scroll_50 → cta_click → form_submit</code><br>
+        Clarity: filtrar por "Rage Clicks" y "Dead Clicks" — identificar fricciones<br>
+        Search Console: keywords con impresiones altas pero CTR bajo (&lt;3%)<br>
+        Listar los 3 mayores problemas de UX encontrados esta semana ✓
+      </div>
+    </div>
+    <div class="step-meta">
+      <div class="sbadge" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:var(--a);">Semana 1</div>
+      <div class="sbadge" style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);">~2 h</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-nc"><div class="step-bub">S2</div></div>
+    <div class="step-body">
+      <div class="step-lbl">Semana 2</div>
+      <div class="step-title">FORMULAR HIPÓTESIS Y LANZAR TEST</div>
+      <div class="step-desc">Convertir los problemas detectados en hipótesis testables. Crear la variante B en el código y activar el A/B test con PostHog Feature Flags.</div>
+      <div class="step-detail">
+        Formato de hipótesis: "Si cambiamos X por Y, esperamos que Z aumente un W%"<br>
+        Implementar variante B con <code>posthog.featureFlags.getFlag('test-headline')</code><br>
+        Calcular tamaño de muestra necesario: mínimo 200 sesiones por variante<br>
+        Documentar test en hoja de seguimiento del cliente ✓
+      </div>
+    </div>
+    <div class="step-meta">
+      <div class="sbadge" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:var(--a);">Semana 2</div>
+      <div class="sbadge" style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);">~3 h</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-nc"><div class="step-bub">S3</div></div>
+    <div class="step-body">
+      <div class="step-lbl">Semana 3</div>
+      <div class="step-title">IMPLEMENTAR MEJORAS DIRECTAS</div>
+      <div class="step-desc">Mientras el A/B test corre, aplicar mejoras que no necesitan test: bugs de UX detectados en Clarity, links rotos, textos confusos, velocidad.</div>
+      <div class="step-detail">
+        Corregir bugs UX: enlace <code>tel://</code> en número de teléfono móvil<br>
+        Actualizar copy de secciones con bajo engagement (según Clarity scroll maps)<br>
+        Optimizar imágenes añadidas desde el lanzamiento con <code>next/image</code><br>
+        Revisar sitemap — añadir nuevas páginas si las hay ✓
+      </div>
+    </div>
+    <div class="step-meta">
+      <div class="sbadge" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:var(--a);">Semana 3</div>
+      <div class="sbadge" style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);">~2 h</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-nc"><div class="step-bub">S4</div></div>
+    <div class="step-body">
+      <div class="step-lbl">Semana 4</div>
+      <div class="step-title">DECLARAR GANADOR E INFORME</div>
+      <div class="step-desc">Evaluar el A/B test con significancia estadística ≥95%. Implementar el ganador en producción y preparar el informe mensual PDF para el cliente.</div>
+      <div class="step-detail">
+        Si p-value &lt;0.05 en PostHog → declarar ganador y hacer merge a main<br>
+        Si sin datos suficientes → extender test 2 semanas más antes de decidir<br>
+        Informe PDF: visitas, leads, CVR, mejoras aplicadas, plan mes siguiente<br>
+        Zoom 20 min con cliente para presentar resultados — genera retención ✓
+      </div>
+    </div>
+    <div class="step-meta">
+      <div class="sbadge" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:var(--a);">Semana 4</div>
+      <div class="sbadge" style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);">~3 h</div>
+    </div>
+  </div>
+</div>
+
+<!-- INFORME CLIENTE -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Entregable Mensual</div>
+    <div class="si-title">INFORME<br>AL CLIENTE</div>
+  </div>
+  <div class="si-desc">Un informe claro que el cliente entiende aunque no sepa de marketing digital. Números concretos que justifican el contrato de mantenimiento mensual.</div>
+</div>
+
+<div class="report-grid reveal">
+  <div class="rcard">
+    <div class="rcard-icon">📈</div>
+    <div class="rcard-title">Resumen de Rendimiento</div>
+    <div class="rcard-sub">La portada del informe. Números que el cliente puede comparar mes a mes y compartir con su equipo.</div>
+    <div class="rcard-items">
+      <div class="rci">Visitas totales del mes vs mes anterior (% cambio)</div>
+      <div class="rci">Leads generados — cuántas personas enviaron el formulario</div>
+      <div class="rci">Tasa de conversión actual vs el mes pasado</div>
+      <div class="rci">Posición media en Google para la keyword principal</div>
+      <div class="rci">Top 3 páginas más vistas y tiempo promedio en ellas</div>
+    </div>
+  </div>
+  <div class="rcard">
+    <div class="rcard-icon">🧪</div>
+    <div class="rcard-title">Resultados de Tests</div>
+    <div class="rcard-sub">Qué experimentos corrimos, qué encontramos y qué implementamos. Prueba de trabajo continuo.</div>
+    <div class="rcard-items">
+      <div class="rci">Descripción del A/B test corrido este mes (qué se testó)</div>
+      <div class="rci">Resultado: variante ganadora y mejora en CVR conseguida</div>
+      <div class="rci">Hallazgos de mapas de calor — captura de pantalla incluida</div>
+      <div class="rci">Bugs de UX corregidos durante el mes</div>
+      <div class="rci">Mejoras de velocidad o SEO implementadas</div>
+    </div>
+  </div>
+  <div class="rcard">
+    <div class="rcard-icon">🎯</div>
+    <div class="rcard-title">Plan del Próximo Mes</div>
+    <div class="rcard-sub">Qué haremos el mes siguiente. Da claridad al cliente sobre el valor continuo del servicio.</div>
+    <div class="rcard-items">
+      <div class="rci">Hipótesis del próximo A/B test y por qué lo elegimos</div>
+      <div class="rci">Oportunidades de keywords identificadas en Search Console</div>
+      <div class="rci">Mejoras de diseño planificadas basadas en datos Clarity</div>
+      <div class="rci">Recomendaciones opcionales: Meta Ads, Google Ads, blog</div>
+    </div>
+  </div>
+  <div class="rcard">
+    <div class="rcard-icon">🔍</div>
+    <div class="rcard-title">SEO en Evolución</div>
+    <div class="rcard-sub">Google tarda 3–6 meses en posicionar una página nueva. Mostramos el progreso mes a mes.</div>
+    <div class="rcard-items">
+      <div class="rci">Impressiones en Search Console — tendencia mensual</div>
+      <div class="rci">Keywords que suben de posición este mes</div>
+      <div class="rci">Nuevas keywords long-tail detectadas — oportunidades</div>
+      <div class="rci">Solicitudes de reindexación enviadas tras actualizaciones</div>
+      <div class="rci">Estado del sitemap — nuevas URLs enviadas si aplica</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="ckl reveal">
+  <div class="ckl-head">
+    <div class="ckl-title">☑ Checklist de Fase 10 — Optimización Post-Lanzamiento</div>
+    <div class="ckl-prog">12 items para ciclo de optimización activo</div>
+  </div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Revisión de métricas D+7 completada</div><div class="ckl-sub">GA4, Clarity y Search Console revisados — sin problemas críticos</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Primer A/B test lanzado con PostHog</div><div class="ckl-sub">Hipótesis documentada — tráfico 50/50 activo</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Grabaciones Clarity revisadas — fricciones identificadas</div><div class="ckl-sub">Al menos 3 hallazgos de UX documentados</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Mapa de calor de scroll analizado</div><div class="ckl-sub">Punto de abandono identificado — hipótesis de mejora lista</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Bugs UX corregidos (rage clicks, links rotos)</div><div class="ckl-sub">Teléfono con enlace tel://, CTA sin errores en todos los browsers</div></div></div>
+    <div class="ckl-item"><div class="ckl-check done">✓</div><div><div class="ckl-text">Search Console: keywords con CTR bajo identificadas</div><div class="ckl-sub">Meta descriptions reescritas para las top 3 keywords</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">A/B test declarado ganador (mínimo 200 sesiones/variante)</div><div class="ckl-sub">Variante ganadora implementada en main — PR mergeado</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">CVR ≥4% alcanzado en el mes</div><div class="ckl-sub">GA4 → Conversiones → Tasa de conversión — en rango objetivo</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Informe mensual PDF enviado al cliente</div><div class="ckl-sub">Incluye: visitas, leads, CVR, tests, plan siguiente mes</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Zoom mensual con cliente realizado</div><div class="ckl-sub">Presentación de resultados — propuesta de mejoras aprobada</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Contrato de mantenimiento mensual firmado</div><div class="ckl-sub">Retainer activo — ingresos recurrentes asegurados</div></div></div>
+    <div class="ckl-item"><div class="ckl-check pend">✓</div><div><div class="ckl-text">Próximo ciclo CRO planificado</div><div class="ckl-sub">Hipótesis del mes 2 documentada — ciclo de mejora activo</div></div></div>
+  </div>
+</div>
+
+<!-- BANNER FINAL -->
+<div class="done-banner reveal">
+  <div class="done-icon">🚀</div>
+  <div class="done-content">
+    <div class="done-tag">PROYECTO COMPLETO — 10 FASES</div>
+    <div class="done-title">LANDING PROFESIONAL<br>EN PRODUCCIÓN</div>
+    <div class="done-desc">
+      Has completado el sistema completo de 10 fases: desde el brief estratégico hasta la optimización continua con datos reales. La landing está en producción, indexándose en Google, midiendo conversiones y mejorando cada mes con datos reales. Eso es lo que separa un sitio web de una <b>máquina de generación de leads</b>.
+    </div>
+  </div>
+</div>
+
+<!-- DELIVERABLE -->
+<div class="del reveal">
+  <div>
+    <div class="del-lbl">Entregables de la Fase 10</div>
+    <div class="del-title">¿QUÉ RECIBES<br>CADA MES?</div>
+    <div class="del-items">
+      <div class="di">Informe mensual PDF con métricas clave — visitas, leads y CVR</div>
+      <div class="di">Resultados del A/B test del mes con ganador implementado</div>
+      <div class="di">Análisis de mapas de calor con hallazgos y acciones tomadas</div>
+      <div class="di">Ajuste de copy en secciones con bajo rendimiento</div>
+      <div class="di">Zoom 20 min mensual con presentación de resultados</div>
+      <div class="di">Monitoreo de uptime 24/7 — alertas si el sitio cae</div>
+      <div class="di">Actualizaciones de seguridad de dependencias npm</div>
+      <div class="di">Plan del próximo mes: hipótesis, tests y oportunidades SEO</div>
+    </div>
+  </div>
+  <div class="del-right">
+    <div class="dcard"><div class="dcard-lbl">Modalidad</div><div class="dcard-val">Retainer mensual</div></div>
+    <div class="dcard"><div class="dcard-lbl">Herramientas</div><div class="dcard-val">PostHog · Clarity · GA4</div></div>
+    <div class="dcard"><div class="dcard-lbl">Ciclo</div><div class="dcard-val">4 semanas continuas</div></div>
+    <div class="dcard" style="border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.07);">
+      <div class="dcard-lbl">Resultado esperado</div>
+      <div class="dcard-val" style="color:#10B981;">CVR +30% en 90 días</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-l">FASE 10 / 10 · OPTIMIZACIÓN POST-LANZAMIENTO · POSTHOG + CLARITY + GA4 · 2026</div>
+  <div class="footer-nav">
+    <a href="fase-09-lanzamiento-deploy.html">← F09</a>
+    <a href="index.html">Índice</a>
+    <a href="fase-10-mantenimiento.html" class="cur-page">F10</a>
+  </div>
+  <div class="footer-r">FIN DEL CICLO · 10/10 FASES COMPLETADAS ✓</div>
+</footer>
+
+<script>
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();
+window.addEventListener('resize',rsz);
+const C=['#10B981','#059669','#34D399','#22D3EE','#3B82F6'];
+const pts=Array.from({length:65},()=>({
+  x:Math.random()*cv.width,y:Math.random()*cv.height,
+  vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,
+  r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],
+  a:Math.random()*.35+.07
+}));
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;
+    if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();
+  });
+  cx.globalAlpha=1;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);
+    cx.strokeStyle=`rgba(16,185,129,${.02*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*50);});
+},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.step').forEach((s,i)=>{
+  s.style.opacity='0';s.style.transform='translateX(-10px)';
+  s.style.transition=`opacity .4s ease ${i*.08}s,transform .4s ease ${i*.08}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){s.style.opacity='1';s.style.transform='translateX(0)';}},{threshold:.08});
+  o.observe(s);
+});
+document.querySelectorAll('.tc,.rt-card,.rcard').forEach((c,i)=>{
+  c.style.opacity='0';c.style.transform='translateY(10px)';
+  c.style.transition=`opacity .35s ease ${i*.07}s,transform .35s ease ${i*.07}s`;
+  const o=new IntersectionObserver(en=>{if(en[0].isIntersecting){c.style.opacity='1';c.style.transform='translateY(0)';}},{threshold:.08});
+  o.observe(c);
+});
+const hmObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.hm-bar').forEach((b,i)=>{
+        const w=b.style.width;
+        b.style.width='0';
+        setTimeout(()=>{b.style.transition='width 1s ease';b.style.width=w;},i*120+200);
+      });
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll('.hm-grid').forEach(g=>hmObs.observe(g));
+</script>
+</body>
+</html>

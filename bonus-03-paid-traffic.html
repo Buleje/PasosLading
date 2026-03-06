@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B03 — Paid Traffic: Google Ads + Meta Ads · Landing Pages Pro 2026</title>
+<meta name="description" content="Google Search Ads y Meta Ads aplicados a landing pages de servicios locales: Quality Score, audiencias, congruencia anuncio-landing y ROAS real.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{--bg:#04050A;--bg2:#080B12;--surface:#0D1017;--surface2:#121720;--border:rgba(255,255,255,.055);--border-hi:rgba(255,255,255,.13);--text:#EEF0F8;--text2:#8B93A8;--text3:#3E4558;--a:#3B82F6;--font-d:'Bebas Neue',sans-serif;--font-b:'Manrope',sans-serif;--font-m:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(59,130,246,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(120px);}
+.ph-g1{width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,.09),transparent 70%);top:-150px;right:-80px;}
+.ph-g2{width:350px;height:350px;background:radial-gradient(circle,rgba(96,165,250,.06),transparent 70%);bottom:-80px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+.ph-title{font-family:var(--font-d);font-size:clamp(3rem,8vw,7rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#3B82F6,#60A5FA,#BFDBFE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:28px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;flex:1;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.2rem,5vw,4rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:380px;line-height:1.75;font-weight:300;text-align:right;}
+/* Platform compare */
+.plat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.plat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;}
+.plat-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.plat-logo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;}
+.plat-name{font-family:var(--font-d);font-size:1.2rem;letter-spacing:.04em;}
+.plat-tag{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.plat-rows{display:flex;flex-direction:column;gap:10px;}
+.plat-row{display:flex;align-items:flex-start;gap:10px;}
+.plat-row-icon{font-size:.95rem;flex-shrink:0;}
+.plat-row-text{}
+.plat-row-label{font-weight:700;font-size:.76rem;margin-bottom:2px;}
+.plat-row-sub{font-size:.68rem;color:var(--text2);line-height:1.5;}
+/* QS diagram */
+.qs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.qs-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;position:relative;}
+.qs-pct{font-family:var(--font-d);font-size:2.5rem;letter-spacing:.04em;margin-bottom:4px;}
+.qs-name{font-family:var(--font-d);font-size:.9rem;letter-spacing:.04em;margin-bottom:8px;}
+.qs-desc{font-size:.72rem;color:var(--text2);line-height:1.6;}
+.qs-tip{margin-top:10px;font-size:.7rem;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);padding:7px 10px;border-radius:6px;line-height:1.5;color:var(--text);}
+/* Campaign structure */
+.struct-list{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;}
+.struct-head{padding:16px 22px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;}
+.struct-item{padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.025);display:grid;grid-template-columns:28px 1fr 1fr;gap:12px;align-items:start;}
+.struct-item:last-child{border-bottom:none;}
+.struct-n{font-family:var(--font-d);font-size:1.2rem;letter-spacing:.04em;color:rgba(59,130,246,.3);}
+.struct-name{font-weight:700;font-size:.79rem;margin-bottom:4px;}
+.struct-desc{font-size:.71rem;color:var(--text2);line-height:1.5;}
+.struct-example{font-size:.7rem;color:var(--a);font-family:var(--font-m);}
+/* Congruence bad/good */
+.cong-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.cong-card{background:var(--surface);border-radius:14px;padding:20px;overflow:hidden;}
+.cong-card.bad{border:1px solid rgba(244,63,94,.2);}
+.cong-card.good{border:1px solid rgba(16,185,129,.2);}
+.cong-tag{font-family:var(--font-m);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;padding:3px 10px;border-radius:100px;width:fit-content;}
+.cong-tag.bad{background:rgba(244,63,94,.1);color:#F43F5E;}
+.cong-tag.good{background:rgba(16,185,129,.1);color:#10B981;}
+.cong-pair{display:flex;flex-direction:column;gap:8px;}
+.cong-ad,.cong-lp{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+.cong-label{font-family:var(--font-m);font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.cong-text{font-size:.74rem;line-height:1.5;}
+.cong-arrow{text-align:center;font-size:.8rem;color:var(--text3);}
+/* Checklist */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.ckl-head{padding:18px 24px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-items{padding:8px 0;}
+.ckl-item{display:flex;align-items:flex-start;gap:14px;padding:10px 24px;border-bottom:1px solid rgba(255,255,255,.025);}
+.ckl-item:last-child{border-bottom:none;}
+.ckl-check{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;margin-top:2px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);color:var(--a);}
+.ckl-text{font-size:.78rem;font-weight:600;margin-bottom:2px;}
+.ckl-sub{font-size:.68rem;color:var(--text2);line-height:1.5;}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.footer{position:relative;z-index:10;padding:20px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.footer-l{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.footer-nav{display:flex;gap:4px;}
+.footer-nav a{font-family:var(--font-m);font-size:.57rem;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--text2);text-decoration:none;transition:all .2s;}
+.footer-nav a:hover{color:var(--text);border-color:var(--border-hi);}
+.footer-nav a.cur-page{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:var(--a);}
+.footer-r{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+@media(max-width:1100px){.ph,.main,.footer{padding-left:24px;padding-right:24px;}.plat-grid,.cong-grid{grid-template-columns:1fr;}.qs-grid{grid-template-columns:1fr;}}
+@media(max-width:680px){.struct-item{grid-template-columns:1fr;gap:4px;}.ph-metrics{flex-wrap:wrap;}.pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill is-active">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>AVANZADO B03 · PAID TRAFFIC — GOOGLE ADS + META ADS</div>
+    <h1 class="ph-title">
+      <div class="ph-t1">PAID</div>
+      <div class="ph-t2">TRAFFIC</div>
+      <div class="ph-t3">GOOGLE ADS · META ADS · ROAS</div>
+    </h1>
+    <p class="ph-sub">
+      El SEO posiciona en 6 meses. Los Ads generan leads <b>esta semana</b>. Para escalar un negocio dental más allá de las referencias, necesitas paid traffic. Aquí están las dos plataformas, cómo estructurar campañas y el principio que destruye el 80% de los presupuestos: la falta de congruencia anuncio–landing.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><span class="d" style="background:#4285F4"></span>Google Search Ads</div>
+      <div class="pp"><span class="d" style="background:#1877F2"></span>Meta Ads</div>
+      <div class="pp"><span class="d" style="background:#F97316"></span>Quality Score</div>
+      <div class="pp"><span class="d" style="background:#10B981"></span>Ad–Landing Congruence</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#3B82F6">3–8%</div><div class="pm-l">CVR Google Ads dental</div></div>
+      <div class="pm"><div class="pm-v" style="color:#60A5FA">1–3%</div><div class="pm-l">CVR Meta Ads dental</div></div>
+      <div class="pm"><div class="pm-v" style="color:#FBBF24">10/10</div><div class="pm-l">QS máximo Google</div></div>
+      <div class="pm"><div class="pm-v" style="color:#10B981">×3</div><div class="pm-l">CVR con congruencia alta</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- GOOGLE vs META -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Plataformas de Tráfico Pago</div>
+    <div class="si-title">GOOGLE<br>VS META</div>
+  </div>
+  <div class="si-desc">No son competidores — son complementarios. Google captura demanda existente. Meta crea demanda. Para dentistas, empezar con Google Search y añadir Meta después.</div>
+</div>
+
+<div class="plat-grid reveal">
+  <div class="plat-card">
+    <div class="plat-header">
+      <div class="plat-logo" style="background:rgba(66,133,244,.1);color:#4285F4;">G</div>
+      <div><div class="plat-name">GOOGLE SEARCH ADS</div><div class="plat-tag">Captura demanda existente</div></div>
+    </div>
+    <div class="plat-rows">
+      <div class="plat-row"><div class="plat-row-icon">🎯</div><div><div class="plat-row-label">Intent-based (alta intención)</div><div class="plat-row-sub">El usuario busca activamente "dentista blanqueamiento lima" — ya tiene el problema y busca solución. La tasa de conversión es 3–8x mayor que Meta.</div></div></div>
+      <div class="plat-row"><div class="plat-row-icon">💰</div><div><div class="plat-row-label">CPC mayor, calidad mayor</div><div class="plat-row-sub">S/8–25 por clic para keywords dentales en Lima. Caro, pero cada clic es de alguien que activamente busca el servicio.</div></div></div>
+      <div class="plat-row"><div class="plat-row-icon">📋</div><div><div class="plat-row-label">Estructura: Campaign → Ad Group → Keyword → Ad</div><div class="plat-row-sub">1 campaña por servicio, 1 ad group por intención, 3 anuncios RSA por ad group, keywords match exacto + frase.</div></div></div>
+      <div class="plat-row"><div class="plat-row-icon">⚡</div><div><div class="plat-row-label">Keywords negativas: imprescindible</div><div class="plat-row-sub">Excluir: "gratis", "empleo dentalista", "universidad odontología", "meme diente", "dibujo". Sin negativas, gastas el 40% en tráfico irrelevante.</div></div></div>
+    </div>
+  </div>
+  <div class="plat-card">
+    <div class="plat-header">
+      <div class="plat-logo" style="background:rgba(24,119,242,.1);color:#1877F2;">f</div>
+      <div><div class="plat-name">META ADS (FB + IG)</div><div class="plat-tag">Crea demanda — tráfico frío</div></div>
+    </div>
+    <div class="plat-rows">
+      <div class="plat-row"><div class="plat-row-icon">🎯</div><div><div class="plat-row-label">Interest + Lookalike (sin intención activa)</div><div class="plat-row-sub">El usuario NO busca — tú interrumpes su scroll. La oferta debe ser suficientemente llamativa para detener el scroll en 1.5 segundos.</div></div></div>
+      <div class="plat-row"><div class="plat-row-icon">💰</div><div><div class="plat-row-label">CPM menor, mayor volumen</div><div class="plat-row-sub">S/15–45 CPM (costo por 1,000 impresiones). Más barato por reach, pero conversión más baja. Ideal para remarketing y lead magnets.</div></div></div>
+      <div class="plat-row"><div class="plat-row-icon">📋</div><div><div class="plat-row-label">Funnel: Cold → Warm → Hot</div><div class="plat-row-sub">Cold: Audiencias por interés (Lookalike) → Warm: Retargeting visitantes landing → Hot: Retargeting formulario abandonado.</div></div></div>
+      <div class="plat-row"><div class="plat-row-icon">📸</div><div><div class="plat-row-label">Creative es el targeting</div><div class="plat-row-sub">En Meta 2024+, el algoritmo encuentra al público si el creative es bueno. Prueba antes/después, video 15s, y UGC (paciente grabándose).</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUALITY SCORE -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Google Ads — El Score que Mueve el Presupuesto</div>
+    <div class="si-title">QUALITY<br>SCORE</div>
+  </div>
+  <div class="si-desc">QS 10/10 puede bajar el CPC hasta un 50%. QS 1/10 puede multiplicarlo por 4. Es el único factor de Google que recompensa la relevancia sobre el presupuesto.</div>
+</div>
+
+<div class="qs-grid reveal">
+  <div class="qs-card">
+    <div class="qs-pct" style="color:#FBBF24;">40%</div>
+    <div class="qs-name">EXPECTED CTR</div>
+    <div class="qs-desc">Tasa de clics esperada para tu keyword. Google lo calcula basándose en historial de la keyword y del anuncio.</div>
+    <div class="qs-tip">Mejorar: Headlines con la keyword exacta en posición 1. "Blanqueamiento dental Lima" en el primer headline si el ad group es sobre blanqueamiento.</div>
+  </div>
+  <div class="qs-card">
+    <div class="qs-pct" style="color:#F97316;">39%</div>
+    <div class="qs-name">AD RELEVANCE</div>
+    <div class="qs-desc">Qué tan relevante es el anuncio para la keyword que lo activó. Si el anuncio habla de blanqueamiento pero la keyword es "carillas", falla.</div>
+    <div class="qs-tip">Mejorar: 1 ad group por tema de keyword. No mezclar "blanqueamiento" con "ortodoncia" en el mismo ad group.</div>
+  </div>
+  <div class="qs-card">
+    <div class="qs-pct" style="color:#10B981;">21%</div>
+    <div class="qs-name">LANDING PAGE EXP.</div>
+    <div class="qs-desc">Google visita tu landing y mide: velocidad, relevancia del contenido respecto al anuncio, y si el usuario encuentra lo que buscaba.</div>
+    <div class="qs-tip">Mejorar: Landing específica para cada ad group. La palabra del headline del anuncio debe aparecer en el H1 de la landing.</div>
+  </div>
+</div>
+
+<!-- CONGRUENCIA ANUNCIO-LANDING -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">El Error que Destruye el ROAS</div>
+    <div class="si-title">CONGRUENCIA<br>ANUNCIO–LANDING</div>
+  </div>
+  <div class="si-desc">Mandar tráfico de un anuncio específico a tu homepage general es el error #1. El usuario espera ver exactamente lo que prometiste en el anuncio — en 3 segundos.</div>
+</div>
+
+<div class="cong-grid reveal">
+  <div class="cong-card bad">
+    <div class="cong-tag bad">❌ Sin congruencia — CVR 0.5–1%</div>
+    <div class="cong-pair">
+      <div class="cong-ad">
+        <div class="cong-label">ANUNCIO GOOGLE ADS</div>
+        <div class="cong-text">"Blanqueamiento dental Lima — 8 tonos más blanco en 60 min — Precio especial S/480"</div>
+      </div>
+      <div class="cong-arrow">↓ ← Error</div>
+      <div class="cong-lp">
+        <div class="cong-label">LANDING PAGE DESTINO</div>
+        <div class="cong-text">"Clínica Dental San Borja — Odontología General, Ortodoncia, Implantes, Blanqueamiento, Carillas..." → Homepage genérica con todos los servicios</div>
+      </div>
+    </div>
+  </div>
+  <div class="cong-card good">
+    <div class="cong-tag good">✓ Con congruencia — CVR 4–8%</div>
+    <div class="cong-pair">
+      <div class="cong-ad">
+        <div class="cong-label">ANUNCIO GOOGLE ADS</div>
+        <div class="cong-text">"Blanqueamiento dental Lima — 8 tonos más blanco en 60 min — Precio especial S/480"</div>
+      </div>
+      <div class="cong-arrow">↓ ← Exacta match</div>
+      <div class="cong-lp">
+        <div class="cong-label">LANDING ESPECÍFICA DE BLANQUEAMIENTO</div>
+        <div class="cong-text">"Blanqueamiento LED en Lima — 8 tonos más blanco en 60 minutos — S/480 (precio especial)" → H1 espeja el headline del anuncio exactamente</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.15);border-radius:12px;padding:18px 22px;margin-bottom:28px;font-size:.8rem;color:var(--text2);line-height:1.75;" class="reveal">
+  <b style="color:var(--a);">Regla de Oro:</b> Por cada ad group en Google, necesitas una landing dedicada o al menos una variante de la misma página. Si tienes 5 servicios con ads individuales, necesitas 5 landings. El mensaje en el H1 de la landing debe ser la continuación natural del headline del anuncio.
+</div>
+
+<!-- CAMPAIGN STRUCTURE -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Estructura Recomendada para Dental Local</div>
+    <div class="si-title">ARQUITECTURA<br>DE CAMPAÑA</div>
+  </div>
+  <div class="si-desc">Esta estructura minimiza desperdicio de presupuesto y maximiza el Quality Score. Válida para cualquier clínica dental con S/100–300/mes de presupuesto.</div>
+</div>
+
+<div class="struct-list reveal">
+  <div class="struct-head">Google Ads — Estructura para clínica dental local · Presupuesto mínimo: S/100/mes</div>
+  <div class="struct-item">
+    <div class="struct-n">1</div>
+    <div><div class="struct-name">Campaign: BLANQUEAMIENTO — Lima</div><div class="struct-desc">Tipo: Search · Objetivo: Conversiones · Bid: Max CPC S/10–15 · Presupuesto: S/30/día</div></div>
+    <div><div class="struct-example">Ad Group 1: "blanqueamiento dental lima"<br>Ad Group 2: "blanqueamiento laser lima"<br>Keywords: Exact + Phrase, no broad</div></div>
+  </div>
+  <div class="struct-item">
+    <div class="struct-n">2</div>
+    <div><div class="struct-name">Campaign: ORTODONCIA — Lima</div><div class="struct-desc">Tipo: Search · Keywords: brackets, alineadores, Invisalign lima</div></div>
+    <div><div class="struct-example">Landing específica para ortodoncia<br>H1 = headline del anuncio<br>CTA prioritario above the fold</div></div>
+  </div>
+  <div class="struct-item">
+    <div class="struct-n">3</div>
+    <div><div class="struct-name">Campaign: EMERGENCIAS — 24h</div><div class="struct-desc">Keywords: "dentista urgencias lima", "dolor muela lima" — alta intención, CPC puede llegar a S/25 pero lead de alta calidad</div></div>
+    <div><div class="struct-example">Ad 24/7 con extensión de llamada<br>Landing con teléfono visible x3<br>WhatsApp button fijo</div></div>
+  </div>
+  <div class="struct-item">
+    <div class="struct-n">4</div>
+    <div><div class="struct-name">Campaign: REMARKETING — Display + YouTube</div><div class="struct-desc">Para visitantes de las landings que no convirtieron. CPM bajo, recordación alta. Presupuesto: S/15/día máximo.</div></div>
+    <div><div class="struct-example">Audiencia: Visitaron landing >30s<br>Excluir: Ya convirtieron<br>Frecuencia cap: 5×/semana</div></div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="ckl reveal">
+  <div class="ckl-head">☑ Checklist B03 — Paid Traffic listo para lanzar</div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Google Tag Manager instalado + evento de conversión configurado</div><div class="ckl-sub">Sin conversión trackeada, no puedes optimizar ni usar Smart Bidding</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Landing dedicada por ad group o servicio</div><div class="ckl-sub">H1 de la landing = parafraseo del headline del anuncio</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Lista de keywords negativas configurada antes del lanzamiento</div><div class="ckl-sub">Mínimo 30 negativas: "gratis", "empleo", "universidad", competidores, etc.</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">3 variaciones de anuncio RSA por ad group</div><div class="ckl-sub">Google testea variaciones automáticamente — dale material suficiente</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Meta Pixel instalado en landing (para remarketing)</div><div class="ckl-sub">Aunque no hagas Meta Ads todavía, construye el audience desde ya</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">CTR objetivo: >3% Google / >2% Meta</div><div class="ckl-sub">Si está por debajo, el problema es el anuncio. Si el CVR está bajo con buen CTR, el problema es la landing.</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">ROAS calculado mensualmente (no CPC aislado)</div><div class="ckl-sub">ROAS = Revenue ÷ Ad Spend. Objetivo para dental: >400% (S/4 de retorno por cada S/1 invertido)</div></div></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-l">B03 / 06 · PAID TRAFFIC · GOOGLE ADS + META ADS · ROAS · 2026</div>
+  <div class="footer-nav">
+    <a href="bonus-02-copywriting-respuesta-directa.html">← B02</a>
+    <a href="index.html">Índice</a>
+    <a href="bonus-03-paid-traffic.html" class="cur-page">B03</a>
+    <a href="bonus-04-testing-estadistico.html">B04 →</a>
+  </div>
+  <div class="footer-r">SIGUIENTE → B04: TESTING ESTADÍSTICO ›</div>
+</footer>
+
+<script>
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();window.addEventListener('resize',rsz);
+const C=['#3B82F6','#60A5FA','#BFDBFE','#2563EB','#1D4ED8'];
+const pts=Array.from({length:55},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],a:Math.random()*.25+.06}));
+function draw(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();});cx.globalAlpha=1;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle=`rgba(59,130,246,${.016*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}}requestAnimationFrame(draw);}draw();
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*55);});},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

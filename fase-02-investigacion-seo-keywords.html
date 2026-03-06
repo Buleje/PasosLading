@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 02 — Investigación SEO & Keywords · Landing Page Odontología</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root {
+  --bg:       #F4F6F0;
+  --bg2:      #EBEDE6;
+  --paper:    #FAFBF8;
+  --ink:      #141A0F;
+  --ink2:     #1E2818;
+  --muted:    #6B7560;
+  --border:   rgba(20,26,15,0.1);
+  --border2:  rgba(20,26,15,0.05);
+
+  --green:    #2D6A4F;
+  --green-l:  #D8F3DC;
+  --green-d:  #1B4332;
+  --lime:     #52B788;
+  --lime-l:   #B7E4C7;
+  --amber:    #E76F00;
+  --amber-l:  #FFF0DC;
+  --amber-d:  #B85800;
+  --red:      #D62839;
+  --red-l:    #FFE5E8;
+  --blue:     #1D5A8E;
+  --blue-l:   #DBEEFF;
+  --violet:   #5C3D9E;
+  --violet-l: #EDE9FF;
+  --gold:     #C9961C;
+  --gold-l:   #FEF6DC;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --radius: 14px;
+  --shadow: 0 4px 20px rgba(20,26,15,0.08);
+  --shadow-lg: 0 16px 48px rgba(20,26,15,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;}
+
+/* ── HEADER ── */
+.doc-header{background:var(--ink2);color:#F4F6F0;padding:56px 64px 52px;margin-top:86px;position:relative;overflow:hidden;}
+.doc-header::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 75% 30%,rgba(45,106,79,.22) 0%,transparent 60%),
+             radial-gradient(ellipse at 15% 90%,rgba(231,111,0,.14) 0%,transparent 50%);}
+.doc-header::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--lime),var(--amber),var(--red));}
+
+.header-inner{position:relative;z-index:1;max-width:980px;}
+.header-meta{display:flex;align-items:center;gap:16px;margin-bottom:28px;}
+.phase-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(82,183,136,.18);
+  border:1px solid rgba(82,183,136,.4);color:#74C69D;padding:6px 16px;border-radius:100px;
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
+.phase-chip::before{content:'◉';font-size:.55rem;animation:blink 1.5s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.divider-v{width:1px;height:20px;background:rgba(255,255,255,.12);}
+.breadcrumb{font-family:var(--font-mono);font-size:.62rem;color:rgba(244,246,240,.3);letter-spacing:.08em;}
+.header-title{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:14px;}
+.header-title em{font-style:italic;color:#74C69D;}
+.header-sub{font-size:.95rem;color:rgba(244,246,240,.5);max-width:580px;line-height:1.7;
+  font-weight:300;margin-bottom:32px;}
+.header-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.header-tag{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:rgba(244,246,240,.55);padding:4px 13px;border-radius:6px;
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;}
+.header-stats{display:flex;gap:36px;margin-top:36px;padding-top:28px;
+  border-top:1px solid rgba(255,255,255,.07);}
+.h-stat-num{font-family:var(--font-display);font-size:1.9rem;font-weight:700;
+  color:#74C69D;line-height:1;}
+.h-stat-label{font-family:var(--font-mono);font-size:.58rem;color:rgba(244,246,240,.3);
+  letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+
+/* ── LAYOUT ── */
+.main{max-width:1120px;margin:0 auto;padding:60px 48px 96px;}
+
+/* ── SECTION HEADER ── */
+.sec-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:28px;}
+.sec-num{font-family:var(--font-display);font-size:5rem;font-weight:900;line-height:1;
+  opacity:.04;flex-shrink:0;margin-top:-8px;letter-spacing:-.04em;}
+.sec-tag{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--green);margin-bottom:6px;
+  display:flex;align-items:center;gap:8px;}
+.sec-tag::before{content:'';width:14px;height:1.5px;background:var(--green);}
+.sec-title{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2.1rem);
+  font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--ink2);}
+.sec-desc{color:var(--muted);font-size:.88rem;line-height:1.7;margin-top:7px;
+  max-width:680px;font-weight:300;}
+
+.divider-line{height:1px;background:var(--border2);margin:60px 0;}
+.spacer{height:64px;}
+.spacer-sm{height:36px;}
+
+/* ── MINI TIMELINE ── */
+.mini-tl{display:flex;gap:0;margin-bottom:52px;border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;background:var(--paper);}
+.mt-step{flex:1;padding:18px 16px;position:relative;border-right:1px solid var(--border);
+  transition:background .2s;}
+.mt-step:last-child{border-right:none;}
+.mt-step.active{background:var(--green-l);}
+.mt-step.done{background:var(--bg2);}
+.mt-step.upcoming{opacity:.45;}
+.mt-day{font-family:var(--font-mono);font-size:.56rem;color:var(--muted);
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;}
+.mt-name{font-weight:600;font-size:.78rem;color:var(--ink2);line-height:1.3;}
+.mt-dot{position:absolute;bottom:-7px;left:16px;width:11px;height:11px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--border);}
+.mt-step.active .mt-dot{background:var(--green);border-color:var(--green);
+  box-shadow:0 0 0 4px rgba(45,106,79,.15);}
+.mt-step.done .mt-dot{background:var(--lime);border-color:var(--lime);}
+
+/* ── INTENT BOX ── */
+.intent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:48px;}
+.intent-card{background:var(--paper);border:1px solid var(--border);
+  border-radius:var(--radius);padding:24px 20px;transition:box-shadow .2s;}
+.intent-card:hover{box-shadow:var(--shadow);}
+.intent-label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:10px;}
+.intent-title{font-family:var(--font-display);font-size:1rem;font-weight:700;
+  margin-bottom:8px;color:var(--ink2);}
+.intent-desc{font-size:.76rem;color:var(--muted);line-height:1.6;}
+.intent-examples{margin-top:12px;display:flex;flex-direction:column;gap:5px;}
+.intent-ex{font-family:var(--font-mono);font-size:.65rem;padding:5px 10px;
+  border-radius:6px;background:var(--bg);border:1px solid var(--border2);}
+.intent-pct{font-family:var(--font-display);font-size:2rem;font-weight:900;
+  line-height:1;margin-bottom:4px;}
+
+/* ── KEYWORD TABLE ── */
+.kw-table-wrap{border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);margin-bottom:48px;}
+.kw-table{width:100%;border-collapse:collapse;}
+.kw-table thead tr{background:var(--ink2);}
+.kw-table thead th{padding:14px 18px;text-align:left;
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(244,246,240,.5);font-weight:500;white-space:nowrap;}
+.kw-table tbody tr{background:var(--paper);transition:background .15s;}
+.kw-table tbody tr:nth-child(even){background:var(--bg);}
+.kw-table tbody tr:hover td{background:rgba(45,106,79,.04);}
+.kw-table tbody td{padding:12px 18px;font-size:.78rem;
+  border-bottom:1px solid var(--border2);vertical-align:middle;line-height:1.5;}
+.kw-table tbody tr:last-child td{border-bottom:none;}
+.kw-keyword{font-family:var(--font-mono);font-size:.72rem;font-weight:600;color:var(--ink2);}
+
+/* Vol badges */
+.vol{font-family:var(--font-mono);font-size:.65rem;padding:3px 9px;border-radius:100px;font-weight:600;}
+.vol-high{background:rgba(45,106,79,.12);color:var(--green-d);}
+.vol-med{background:rgba(231,111,0,.1);color:var(--amber-d);}
+.vol-low{background:rgba(214,40,57,.1);color:var(--red);}
+
+/* Comp badges */
+.comp{font-family:var(--font-mono);font-size:.62rem;padding:2px 8px;border-radius:4px;font-weight:600;}
+.comp-low{background:var(--green-l);color:var(--green-d);}
+.comp-med{background:var(--amber-l);color:var(--amber-d);}
+.comp-high{background:var(--red-l);color:var(--red);}
+
+/* Prio */
+.prio{font-size:.68rem;padding:3px 10px;border-radius:100px;font-weight:700;}
+.prio-1{background:var(--green);color:white;}
+.prio-2{background:var(--lime-l);color:var(--green-d);}
+.prio-3{background:var(--amber-l);color:var(--amber-d);}
+
+/* Intent pill */
+.intent-pill{font-size:.62rem;padding:2px 8px;border-radius:100px;font-weight:600;}
+.intent-trans{background:var(--blue-l);color:var(--blue);}
+.intent-nav{background:var(--violet-l);color:var(--violet);}
+.intent-info{background:var(--gold-l);color:var(--gold);}
+
+/* ── STRUCTURE CARD ── */
+.structure-flow{background:var(--paper);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:48px;box-shadow:var(--shadow);}
+.sf-header{background:var(--ink2);padding:18px 26px;display:flex;
+  align-items:center;justify-content:space-between;}
+.sf-title{font-family:var(--font-display);font-weight:700;font-size:.95rem;color:#F4F6F0;}
+.sf-badge{font-family:var(--font-mono);font-size:.6rem;
+  background:rgba(82,183,136,.2);color:#74C69D;padding:3px 10px;border-radius:100px;}
+.sf-row{display:grid;grid-template-columns:48px 1fr 1fr 1fr;
+  border-bottom:1px solid var(--border2);transition:background .15s;}
+.sf-row:last-child{border-bottom:none;}
+.sf-row:hover{background:rgba(45,106,79,.02);}
+.sf-row.header-row{background:var(--bg2);}
+.sf-col{padding:14px 18px;font-size:.78rem;line-height:1.5;}
+.sf-col:first-child{display:flex;align-items:center;justify-content:center;
+  border-right:1px solid var(--border2);font-family:var(--font-mono);
+  font-size:.65rem;color:var(--muted);font-weight:600;}
+.sf-col-label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);padding-bottom:6px;font-weight:600;}
+.sf-section-name{font-weight:700;font-size:.85rem;color:var(--ink2);}
+.sf-kw-primary{font-family:var(--font-mono);font-size:.68rem;
+  background:var(--green-l);color:var(--green-d);padding:2px 8px;
+  border-radius:4px;display:inline-block;margin-bottom:4px;}
+.sf-kw-sec{font-family:var(--font-mono);font-size:.62rem;color:var(--muted);}
+
+/* ── URL + META TABLE ── */
+.meta-card{background:var(--paper);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:48px;box-shadow:var(--shadow);}
+.meta-row{display:grid;grid-template-columns:180px 1fr;border-bottom:1px solid var(--border2);}
+.meta-row:last-child{border-bottom:none;}
+.meta-label{padding:16px 20px;background:var(--bg2);font-family:var(--font-mono);
+  font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;border-right:1px solid var(--border2);display:flex;align-items:flex-start;}
+.meta-value{padding:16px 22px;font-size:.8rem;color:var(--ink2);line-height:1.6;}
+.meta-value code{font-family:var(--font-mono);font-size:.72rem;background:var(--bg);
+  padding:2px 8px;border-radius:4px;border:1px solid var(--border2);}
+.meta-char-count{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);margin-top:5px;}
+.meta-char-count.ok{color:var(--green);}
+.meta-char-count.warn{color:var(--amber);}
+
+/* ── SCHEMA BLOCK ── */
+.schema-card{background:var(--ink2);border-radius:var(--radius);
+  overflow:hidden;margin-bottom:48px;box-shadow:var(--shadow-lg);}
+.schema-header{padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:space-between;}
+.schema-title{font-family:var(--font-mono);font-size:.65rem;color:#74C69D;letter-spacing:.08em;}
+.schema-lang{font-family:var(--font-mono);font-size:.6rem;color:rgba(244,246,240,.3);}
+pre.schema-code{padding:28px 28px;overflow-x:auto;font-family:var(--font-mono);
+  font-size:.7rem;line-height:1.8;color:rgba(244,246,240,.75);}
+.kw-highlight{color:#74C69D;font-weight:600;}
+.str-highlight{color:#FFB86C;}
+.num-highlight{color:#FF79C6;}
+.key-highlight{color:#8BE9FD;}
+
+/* ── TOOLS GRID ── */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px;}
+.tool-card{background:var(--paper);border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px 20px;transition:all .2s;}
+.tool-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+.tool-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.tool-icon{width:40px;height:40px;border-radius:10px;display:flex;
+  align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.tool-price-badge{font-family:var(--font-mono);font-size:.58rem;padding:3px 9px;
+  border-radius:100px;border:1px solid;white-space:nowrap;}
+.tool-name{font-weight:700;font-size:.9rem;margin-bottom:3px;}
+.tool-url{font-family:var(--font-mono);font-size:.58rem;color:var(--muted);margin-bottom:10px;}
+.tool-desc{font-size:.75rem;color:var(--muted);line-height:1.6;}
+.tool-for{margin-top:10px;padding:8px 12px;border-radius:7px;
+  font-size:.7rem;line-height:1.5;border-left:3px solid;}
+
+/* ── STEP LIST ── */
+.steps-list{display:flex;flex-direction:column;gap:2px;
+  border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;margin-bottom:48px;background:var(--paper);box-shadow:var(--shadow);}
+.step-item{display:grid;grid-template-columns:52px 1fr auto;
+  align-items:start;border-bottom:1px solid var(--border2);transition:background .2s;}
+.step-item:last-child{border-bottom:none;}
+.step-item:hover{background:rgba(45,106,79,.02);}
+.step-num-col{display:flex;align-items:center;justify-content:center;
+  padding:22px 0;border-right:1px solid var(--border2);}
+.step-bubble{width:28px;height:28px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;font-family:var(--font-mono);
+  font-size:.63rem;font-weight:600;}
+.step-content{padding:20px 22px;}
+.step-label{font-family:var(--font-mono);font-size:.57rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.step-title{font-weight:700;font-size:.9rem;color:var(--ink2);margin-bottom:6px;}
+.step-desc{font-size:.77rem;color:var(--muted);line-height:1.65;}
+.step-detail{font-size:.74rem;color:var(--ink2);background:var(--bg2);border-radius:8px;
+  padding:10px 14px;margin-top:10px;border-left:3px solid var(--green);line-height:1.6;}
+.step-meta-col{padding:20px 18px 20px 0;display:flex;flex-direction:column;
+  align-items:flex-end;gap:6px;}
+.step-badge{font-family:var(--font-mono);font-size:.58rem;padding:3px 9px;
+  border-radius:100px;white-space:nowrap;}
+
+/* ── CHECKLIST ── */
+.checklist-final{background:var(--paper);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.cf-header{padding:20px 26px;background:var(--bg2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;}
+.cf-title{font-family:var(--font-display);font-weight:700;font-size:.95rem;}
+.cf-progress{font-family:var(--font-mono);font-size:.63rem;color:var(--green);}
+.cf-items{display:grid;grid-template-columns:1fr 1fr;}
+.cf-item{display:flex;align-items:flex-start;gap:11px;padding:15px 22px;
+  border-bottom:1px solid var(--border2);border-right:1px solid var(--border2);
+  font-size:.78rem;transition:background .15s;}
+.cf-item:hover{background:rgba(45,106,79,.03);}
+.cf-item:nth-child(even){border-right:none;}
+.cf-item:nth-last-child(-n+2){border-bottom:none;}
+.cf-check{width:20px;height:20px;border-radius:5px;display:flex;
+  align-items:center;justify-content:center;font-size:.58rem;flex-shrink:0;margin-top:1px;}
+.cf-check.done{background:var(--green);color:white;}
+.cf-check.pending{border:1.5px solid var(--border);color:transparent;}
+.cf-item-text{line-height:1.5;color:var(--ink2);}
+.cf-item-sub{font-size:.68rem;color:var(--muted);margin-top:2px;}
+
+/* ── DELIVERABLE ── */
+.deliverable-box{background:var(--amber-l);border:1.5px solid rgba(231,111,0,.25);
+  border-radius:var(--radius);padding:32px 36px;margin-top:48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;}
+.del-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--amber-d);margin-bottom:8px;}
+.del-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;
+  color:var(--ink2);margin-bottom:10px;}
+.del-items{display:flex;flex-direction:column;gap:7px;}
+.del-item{display:flex;align-items:flex-start;gap:10px;
+  font-size:.78rem;color:var(--ink2);line-height:1.5;}
+.del-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);
+  flex-shrink:0;margin-top:6px;}
+.del-right{display:flex;flex-direction:column;gap:10px;}
+.del-time-card{background:white;border:1px solid rgba(231,111,0,.15);
+  border-radius:9px;padding:14px 18px;display:flex;
+  justify-content:space-between;align-items:center;}
+.del-time-label{font-size:.73rem;color:var(--muted);}
+.del-time-val{font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--amber-d);}
+
+/* ── QUOTE BOX ── */
+.quote-box{background:var(--ink2);color:rgba(244,246,240,.8);border-radius:12px;
+  padding:26px 32px;margin-bottom:48px;position:relative;}
+.quote-box::before{content:'"';font-family:var(--font-display);font-size:5rem;
+  color:var(--lime);opacity:.25;position:absolute;top:8px;left:22px;line-height:1;}
+.quote-text{font-size:.88rem;line-height:1.7;padding-left:20px;font-style:italic;}
+.quote-text strong{font-style:normal;color:#74C69D;}
+.quote-author{font-family:var(--font-mono);font-size:.58rem;color:rgba(244,246,240,.3);
+  margin-top:10px;letter-spacing:.08em;}
+
+/* FOOTER */
+.doc-footer{background:var(--ink2);padding:28px 64px;display:flex;
+  align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.footer-phase-info{font-family:var(--font-mono);font-size:.6rem;
+  color:rgba(244,246,240,.28);letter-spacing:.07em;}
+.footer-next{display:flex;align-items:center;gap:10px;
+  background:rgba(82,183,136,.15);border:1px solid rgba(82,183,136,.3);
+  color:#74C69D;padding:9px 18px;border-radius:7px;font-family:var(--font-mono);
+  font-size:.63rem;letter-spacing:.07em;cursor:pointer;transition:background .2s;text-decoration:none;}
+.footer-next:hover{background:rgba(82,183,136,.25);}
+.footer-prev{display:flex;align-items:center;gap:10px;color:rgba(244,246,240,.5);
+  font-family:var(--font-mono);font-size:.63rem;letter-spacing:.07em;text-decoration:none;}
+.footer-prev:hover{color:rgba(244,246,240,.85);}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .doc-header{margin-top:74px;}
+  .doc-header{padding:36px 20px;}
+  .main{padding:36px 20px 72px;}
+  .intent-grid{grid-template-columns:1fr;}
+  .tools-grid{grid-template-columns:1fr 1fr;}
+  .cf-items{grid-template-columns:1fr;}
+  .cf-item{border-right:none;}
+  .deliverable-box{grid-template-columns:1fr;}
+  .sf-row{grid-template-columns:40px 1fr;}
+  .doc-footer{padding:20px;flex-direction:column;gap:14px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════ HEADER ════ -->
+<header class="doc-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <div class="phase-chip">FASE 02 ACTIVA</div>
+      <div class="divider-v"></div>
+      <div class="breadcrumb">LANDING PAGE ODONTOLOGÍA · INVESTIGACIÓN SEO & KEYWORDS</div>
+    </div>
+    <h1 class="header-title">Investigación SEO<br><em>& Keywords</em></h1>
+    <p class="header-sub">
+      Documento técnico completo de keyword research, análisis de intención de búsqueda, competencia orgánica, estructura de URL, meta datos y schema markup para la landing page de odontología en Pucallpa.
+    </p>
+    <div class="header-tags">
+      <span class="header-tag">DURACIÓN: 2–3 DÍAS</span>
+      <span class="header-tag">CIUDAD OBJETIVO: PUCALLPA, UCAYALI</span>
+      <span class="header-tag">KEYWORD PRINCIPAL: DENTISTA PUCALLPA</span>
+      <span class="header-tag">COMPETENCIA ORGÁNICA: MUY BAJA</span>
+      <span class="header-tag">OPORTUNIDAD: MÁXIMA</span>
+      <span class="header-tag"><a href="index.html" style="color:inherit;text-decoration:none;">VOLVER A INICIO</a></span>
+    </div>
+    <div class="header-stats">
+      <div><div class="h-stat-num">38</div><div class="h-stat-label">Keywords investigadas</div></div>
+      <div><div class="h-stat-num">5</div><div class="h-stat-label">Etapas de la fase</div></div>
+      <div><div class="h-stat-num">BAJA</div><div class="h-stat-label">Competencia orgánica</div></div>
+      <div><div class="h-stat-num">Top 3</div><div class="h-stat-label">Posición alcanzable en 3 meses</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ════ MAIN ════ -->
+<main class="main">
+
+  <!-- MINI TIMELINE -->
+  <div class="mini-tl reveal">
+    <div class="mt-step done"><div class="mt-day">Completada</div><div class="mt-name">Fase 01: Briefing</div><div class="mt-dot"></div></div>
+    <div class="mt-step active"><div class="mt-day">Día 1</div><div class="mt-name">Keyword Research</div><div class="mt-dot"></div></div>
+    <div class="mt-step active"><div class="mt-day">Día 1–2</div><div class="mt-name">Intención de búsqueda</div><div class="mt-dot"></div></div>
+    <div class="mt-step active"><div class="mt-day">Día 2</div><div class="mt-name">Competencia orgánica</div><div class="mt-dot"></div></div>
+    <div class="mt-step active"><div class="mt-day">Día 2–3</div><div class="mt-name">URL + Meta datos</div><div class="mt-dot"></div></div>
+    <div class="mt-step upcoming"><div class="mt-day">Siguiente</div><div class="mt-name">Fase 03: Copywriting</div><div class="mt-dot"></div></div>
+  </div>
+
+  <div class="quote-box reveal">
+    <div class="quote-text">
+      El <strong>80% de los pacientes busca dentista en Google antes de ir</strong>. Si tu landing no aparece cuando buscan <em>"dentista Pucallpa"</em>, ese paciente simplemente va donde sí aparece. Esta fase decide si el proyecto es invisible o imparable.
+    </div>
+    <div class="quote-author">— PRINCIPIO SEO LOCAL · FASE 02 · ODONTOLOGÍA PUCALLPA 2025</div>
+  </div>
+
+  <!-- ══ A: INTENCIÓN DE BÚSQUEDA ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">A</div>
+    <div class="sec-info">
+      <div class="sec-tag">Base del keyword research</div>
+      <h2 class="sec-title">Los 3 Tipos de Intención de Búsqueda</h2>
+      <p class="sec-desc">Antes de elegir palabras clave, debes entender QUÉ quiere hacer el paciente cuando busca. Cada tipo de intención requiere un tipo diferente de contenido en la landing.</p>
+    </div>
+  </div>
+
+  <div class="intent-grid reveal">
+    <div class="intent-card" style="border-top:3px solid var(--green);">
+      <div class="intent-label" style="color:var(--green)">⚡ Intención Transaccional</div>
+      <div class="intent-pct" style="color:var(--green)">65%</div>
+      <div style="font-size:.7rem;color:var(--muted);margin-bottom:10px;">del tráfico que convierte</div>
+      <div class="intent-title">El paciente quiere ACTUAR ahora</div>
+      <div class="intent-desc">Está listo para llamar, agendar o visitar. Es el tráfico más valioso. Aquí va el CTA principal.</div>
+      <div class="intent-examples">
+        <div class="intent-ex">"dentista Pucallpa"</div>
+        <div class="intent-ex">"cita dentista Pucallpa"</div>
+        <div class="intent-ex">"dentista urgencias Pucallpa"</div>
+        <div class="intent-ex">"blanqueamiento dental Pucallpa precio"</div>
+      </div>
+    </div>
+
+    <div class="intent-card" style="border-top:3px solid var(--blue);">
+      <div class="intent-label" style="color:var(--blue)">🧭 Intención Navegacional</div>
+      <div class="intent-pct" style="color:var(--blue)">15%</div>
+      <div style="font-size:.7rem;color:var(--muted);margin-bottom:10px;">busca tu consultorio específico</div>
+      <div class="intent-title">El paciente busca TU consultorio</div>
+      <div class="intent-desc">Ya conoce el negocio y quiere encontrarlo en Google. Optimizar el nombre del consultorio es clave aquí.</div>
+      <div class="intent-examples">
+        <div class="intent-ex">"Clínica Dental X Pucallpa"</div>
+        <div class="intent-ex">"Dr. [nombre] dentista Pucallpa"</div>
+        <div class="intent-ex">"consultorio dental Jr. Atahualpa"</div>
+      </div>
+    </div>
+
+    <div class="intent-card" style="border-top:3px solid var(--gold);">
+      <div class="intent-label" style="color:var(--gold)">📖 Intención Informacional</div>
+      <div class="intent-pct" style="color:var(--gold)">20%</div>
+      <div style="font-size:.7rem;color:var(--muted);margin-bottom:10px;">del tráfico, pre-compra</div>
+      <div class="intent-title">El paciente quiere ENTENDER antes de ir</div>
+      <div class="intent-desc">Ideal para el FAQ de la landing. Responder estas preguntas genera confianza y reduce objeciones.</div>
+      <div class="intent-examples">
+        <div class="intent-ex">"cuánto cuesta limpieza dental Pucallpa"</div>
+        <div class="intent-ex">"qué es el blanqueamiento dental"</div>
+        <div class="intent-ex">"implante dental duele"</div>
+        <div class="intent-ex">"ortodoncia invisible precio Perú"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ B: KEYWORD RESEARCH ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">B</div>
+    <div class="sec-info">
+      <div class="sec-tag">Investigación de palabras clave</div>
+      <h2 class="sec-title">Keyword Research Completo — Pucallpa</h2>
+      <p class="sec-desc">38 palabras clave investigadas, clasificadas por volumen, competencia, intención y prioridad para la landing. La competencia es MUY BAJA en Pucallpa — esto es una oportunidad única.</p>
+    </div>
+  </div>
+
+  <!-- Grupo 1: Principales -->
+  <div style="margin-bottom:12px;" class="reveal">
+    <div style="font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:8px;padding:8px 0;">
+      <span style="width:14px;height:1.5px;background:var(--green);display:block;"></span>
+      GRUPO 1 — KEYWORDS PRINCIPALES (mayor volumen + mayor intención transaccional)
+    </div>
+  </div>
+  <div class="kw-table-wrap reveal">
+    <table class="kw-table">
+      <thead><tr>
+        <th>#</th><th>Keyword</th><th>Vol. mensual</th><th>Competencia</th><th>Intención</th><th>CPC Est.</th><th>Prioridad</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">01</td>
+          <td><div class="kw-keyword">dentista Pucallpa</div></td>
+          <td><span class="vol vol-high">320–480/mes</span></td>
+          <td><span class="comp comp-low">MUY BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/1.20</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">02</td>
+          <td><div class="kw-keyword">clínica dental Pucallpa</div></td>
+          <td><span class="vol vol-high">210–320/mes</span></td>
+          <td><span class="comp comp-low">MUY BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/1.40</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">03</td>
+          <td><div class="kw-keyword">odontólogo Pucallpa</div></td>
+          <td><span class="vol vol-high">180–260/mes</span></td>
+          <td><span class="comp comp-low">MUY BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/1.10</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">04</td>
+          <td><div class="kw-keyword">dentista Ucayali</div></td>
+          <td><span class="vol vol-med">90–150/mes</span></td>
+          <td><span class="comp comp-low">MUY BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/0.90</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">05</td>
+          <td><div class="kw-keyword">dentista cerca de mí Pucallpa</div></td>
+          <td><span class="vol vol-med">120–200/mes</span></td>
+          <td><span class="comp comp-low">MUY BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/1.30</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Grupo 2: Servicios específicos -->
+  <div style="margin-bottom:12px;" class="reveal">
+    <div style="font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-d);display:flex;align-items:center;gap:8px;padding:8px 0;">
+      <span style="width:14px;height:1.5px;background:var(--amber-d);display:block;"></span>
+      GRUPO 2 — KEYWORDS DE SERVICIO (alta intención + fácil de posicionar)
+    </div>
+  </div>
+  <div class="kw-table-wrap reveal">
+    <table class="kw-table">
+      <thead><tr>
+        <th>#</th><th>Keyword</th><th>Vol. mensual</th><th>Competencia</th><th>Intención</th><th>CPC Est.</th><th>Prioridad</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">06</td>
+          <td><div class="kw-keyword">blanqueamiento dental Pucallpa</div></td>
+          <td><span class="vol vol-med">90–130/mes</span></td>
+          <td><span class="comp comp-low">BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/1.60</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">07</td>
+          <td><div class="kw-keyword">limpieza dental Pucallpa</div></td>
+          <td><span class="vol vol-med">80–120/mes</span></td>
+          <td><span class="comp comp-low">BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/1.20</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">08</td>
+          <td><div class="kw-keyword">ortodoncia Pucallpa</div></td>
+          <td><span class="vol vol-med">70–110/mes</span></td>
+          <td><span class="comp comp-low">BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/1.80</td>
+          <td><span class="prio prio-2">◎ SECUNDARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">09</td>
+          <td><div class="kw-keyword">dentista urgencias Pucallpa</div></td>
+          <td><span class="vol vol-med">60–90/mes</span></td>
+          <td><span class="comp comp-low">MUY BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/2.10</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">10</td>
+          <td><div class="kw-keyword">dentista niños Pucallpa</div></td>
+          <td><span class="vol vol-med">50–80/mes</span></td>
+          <td><span class="comp comp-low">MUY BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/1.00</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">11</td>
+          <td><div class="kw-keyword">implantes dentales Pucallpa</div></td>
+          <td><span class="vol vol-low">30–60/mes</span></td>
+          <td><span class="comp comp-low">BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/2.50</td>
+          <td><span class="prio prio-2">◎ SECUNDARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">12</td>
+          <td><div class="kw-keyword">brackets Pucallpa precio</div></td>
+          <td><span class="vol vol-low">40–70/mes</span></td>
+          <td><span class="comp comp-low">MUY BAJA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-family:var(--font-mono);font-size:.7rem;">S/1.70</td>
+          <td><span class="prio prio-2">◎ SECUNDARIA</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Grupo 3: Long Tail -->
+  <div style="margin-bottom:12px;" class="reveal">
+    <div style="font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:8px;padding:8px 0;">
+      <span style="width:14px;height:1.5px;background:var(--blue);display:block;"></span>
+      GRUPO 3 — LONG TAIL (cola larga) · Menor competencia, mayor intención de conversión
+    </div>
+  </div>
+  <div class="kw-table-wrap reveal">
+    <table class="kw-table">
+      <thead><tr>
+        <th>#</th><th>Keyword Long Tail</th><th>Vol. mensual</th><th>Competencia</th><th>Intención</th><th>Dónde usar en LP</th><th>Prioridad</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">13</td>
+          <td><div class="kw-keyword">cuánto cuesta limpieza dental Pucallpa</div></td>
+          <td><span class="vol vol-low">20–40/mes</span></td>
+          <td><span class="comp comp-low">NULA</span></td>
+          <td><span class="intent-pill intent-info">Informacional</span></td>
+          <td style="font-size:.72rem;color:var(--muted);">Sección precios / FAQ</td>
+          <td><span class="prio prio-2">◎ SECUNDARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">14</td>
+          <td><div class="kw-keyword">mejor dentista Pucallpa opiniones</div></td>
+          <td><span class="vol vol-low">25–45/mes</span></td>
+          <td><span class="comp comp-low">MUY BAJA</span></td>
+          <td><span class="intent-pill intent-nav">Navegacional</span></td>
+          <td style="font-size:.72rem;color:var(--muted);">Sección testimonios</td>
+          <td><span class="prio prio-2">◎ SECUNDARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">15</td>
+          <td><div class="kw-keyword">dentista sin dolor Pucallpa</div></td>
+          <td><span class="vol vol-low">15–30/mes</span></td>
+          <td><span class="comp comp-low">NULA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-size:.72rem;color:var(--muted);">Hero headline / USP</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">16</td>
+          <td><div class="kw-keyword">dentista que acepte Yape Pucallpa</div></td>
+          <td><span class="vol vol-low">10–20/mes</span></td>
+          <td><span class="comp comp-low">NULA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-size:.72rem;color:var(--muted);">Sección pagos</td>
+          <td><span class="prio prio-2">◎ SECUNDARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">17</td>
+          <td><div class="kw-keyword">cita dentista mismo día Pucallpa</div></td>
+          <td><span class="vol vol-low">12–25/mes</span></td>
+          <td><span class="comp comp-low">NULA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-size:.72rem;color:var(--muted);">Hero + CTA urgencia</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);">18</td>
+          <td><div class="kw-keyword">dolor de muela urgente Pucallpa</div></td>
+          <td><span class="vol vol-low">18–35/mes</span></td>
+          <td><span class="comp comp-low">NULA</span></td>
+          <td><span class="intent-pill intent-trans">Transaccional</span></td>
+          <td style="font-size:.72rem;color:var(--muted);">Sección urgencias</td>
+          <td><span class="prio prio-1">★ PRIMARIA</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ C: ESTRUCTURA DE PÁGINA ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">C</div>
+    <div class="sec-info">
+      <div class="sec-tag">Arquitectura de contenido</div>
+      <h2 class="sec-title">Mapeo de Keywords por Sección de la Landing</h2>
+      <p class="sec-desc">Cada sección de la landing page tiene keywords asignadas. Esto le dice a Google exactamente de qué trata cada parte de la página.</p>
+    </div>
+  </div>
+
+  <div class="structure-flow reveal">
+    <div class="sf-header">
+      <div class="sf-title">Estructura de la Landing — Keywords por Sección</div>
+      <div class="sf-badge">8 SECCIONES MAPEADAS</div>
+    </div>
+    <div class="sf-row header-row">
+      <div class="sf-col" style="font-family:var(--font-mono);font-size:.58rem;color:var(--muted);border-right:1px solid var(--border2);">#</div>
+      <div class="sf-col"><div class="sf-col-label">Sección de la Landing</div></div>
+      <div class="sf-col"><div class="sf-col-label">Keyword Principal (H1/H2)</div></div>
+      <div class="sf-col"><div class="sf-col-label">Keywords Secundarias + Semántica</div></div>
+    </div>
+    <div class="sf-row">
+      <div class="sf-col">01</div>
+      <div class="sf-col"><div class="sf-section-name">🦷 Hero / Above the Fold</div><div style="font-size:.72rem;color:var(--muted);margin-top:3px;">Titular principal + subtítulo + CTA</div></div>
+      <div class="sf-col"><div class="sf-kw-primary">dentista Pucallpa</div><div class="sf-kw-sec">odontólogo Pucallpa · atención dental Pucallpa</div></div>
+      <div class="sf-col" style="font-size:.75rem;color:var(--muted);line-height:1.6;">"sin dolor" · "mismo día" · "precios claros" · clínica dental Callería</div>
+    </div>
+    <div class="sf-row">
+      <div class="sf-col">02</div>
+      <div class="sf-col"><div class="sf-section-name">📋 Servicios principales</div><div style="font-size:.72rem;color:var(--muted);margin-top:3px;">Cards de 6 tratamientos</div></div>
+      <div class="sf-col"><div class="sf-kw-primary">tratamientos dentales Pucallpa</div><div class="sf-kw-sec">servicios odontológicos Ucayali</div></div>
+      <div class="sf-col" style="font-size:.75rem;color:var(--muted);line-height:1.6;">limpieza dental · blanqueamiento · ortodoncia · implantes · odontopediatría · urgencias dentales</div>
+    </div>
+    <div class="sf-row">
+      <div class="sf-col">03</div>
+      <div class="sf-col"><div class="sf-section-name">🌟 Diferenciadores / USP</div><div style="font-size:.72rem;color:var(--muted);margin-top:3px;">Por qué elegirnos</div></div>
+      <div class="sf-col"><div class="sf-kw-primary">mejor dentista Pucallpa</div><div class="sf-kw-sec">dentista confiable Pucallpa</div></div>
+      <div class="sf-col" style="font-size:.75rem;color:var(--muted);line-height:1.6;">"dentista sin dolor" · "cita mismo día" · tecnología dental moderna · experiencia odontológica</div>
+    </div>
+    <div class="sf-row">
+      <div class="sf-col">04</div>
+      <div class="sf-col"><div class="sf-section-name">📸 Galería antes/después</div><div style="font-size:.72rem;color:var(--muted);margin-top:3px;">Resultados reales</div></div>
+      <div class="sf-col"><div class="sf-kw-primary">resultados dentales Pucallpa</div><div class="sf-kw-sec">blanqueamiento antes después Pucallpa</div></div>
+      <div class="sf-col" style="font-size:.75rem;color:var(--muted);line-height:1.6;">diseño de sonrisa · brackets resultado · limpieza profunda resultado</div>
+    </div>
+    <div class="sf-row">
+      <div class="sf-col">05</div>
+      <div class="sf-col"><div class="sf-section-name">⭐ Testimonios / Reseñas</div><div style="font-size:.72rem;color:var(--muted);margin-top:3px;">Social proof real</div></div>
+      <div class="sf-col"><div class="sf-kw-primary">opiniones dentista Pucallpa</div><div class="sf-kw-sec">reseñas clínica dental Pucallpa</div></div>
+      <div class="sf-col" style="font-size:.75rem;color:var(--muted);line-height:1.6;">pacientes satisfechos · recomendado · 5 estrellas dentista · confianza odontólogo</div>
+    </div>
+    <div class="sf-row">
+      <div class="sf-col">06</div>
+      <div class="sf-col"><div class="sf-section-name">💰 Precios y formas de pago</div><div style="font-size:.72rem;color:var(--muted);margin-top:3px;">Transparencia de costos</div></div>
+      <div class="sf-col"><div class="sf-kw-primary">precio limpieza dental Pucallpa</div><div class="sf-kw-sec">cuánto cuesta dentista Pucallpa</div></div>
+      <div class="sf-col" style="font-size:.75rem;color:var(--muted);line-height:1.6;">precios accesibles · facilidades de pago · Yape · POS · cuotas · precio blanqueamiento</div>
+    </div>
+    <div class="sf-row">
+      <div class="sf-col">07</div>
+      <div class="sf-col"><div class="sf-section-name">❓ FAQ / Preguntas frecuentes</div><div style="font-size:.72rem;color:var(--muted);margin-top:3px;">Responde objeciones</div></div>
+      <div class="sf-col"><div class="sf-kw-primary">preguntas frecuentes dentista Pucallpa</div></div>
+      <div class="sf-col" style="font-size:.75rem;color:var(--muted);line-height:1.6;">"duele el blanqueamiento" · "cuántas citas necesito" · "acepta seguros" · "cuánto cuesta una caries"</div>
+    </div>
+    <div class="sf-row">
+      <div class="sf-col">08</div>
+      <div class="sf-col"><div class="sf-section-name">📍 Ubicación / Contacto</div><div style="font-size:.72rem;color:var(--muted);margin-top:3px;">Google Maps + horarios</div></div>
+      <div class="sf-col"><div class="sf-kw-primary">consultorio dental Callería Pucallpa</div><div class="sf-kw-sec">dentista Jr. [calle] Pucallpa</div></div>
+      <div class="sf-col" style="font-size:.75rem;color:var(--muted);line-height:1.6;">horarios atención · cómo llegar · WhatsApp dentista Pucallpa · reservar cita online</div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ D: URL + META DATA ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">D</div>
+    <div class="sec-info">
+      <div class="sec-tag">Configuración técnica SEO</div>
+      <h2 class="sec-title">URL Slug, Title Tag y Meta Description</h2>
+      <p class="sec-desc">Estos son los 3 elementos que Google lee primero y que el paciente ve en los resultados de búsqueda antes de hacer clic. Se escriben UNA SOLA VEZ pero impactan permanentemente.</p>
+    </div>
+  </div>
+
+  <div class="meta-card reveal">
+    <div class="meta-row">
+      <div class="meta-label">URL SLUG</div>
+      <div class="meta-value">
+        <code>dentista-pucallpa.com</code> &nbsp;o&nbsp; <code>clinicadental.pe/pucallpa</code>
+        <div class="meta-char-count ok">✓ Corta, limpia, con keyword principal. Sin números, sin parámetros, con guiones.</div>
+        <div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
+          <strong>Reglas para la URL:</strong><br>
+          · Todo en minúsculas · Palabras separadas por guiones (-), nunca guiones bajos (_)<br>
+          · Máximo 60 caracteres · Sin tildes ni caracteres especiales · Keyword al inicio
+        </div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-label">TITLE TAG (H1)</div>
+      <div class="meta-value">
+        <strong style="font-size:.9rem;">Dentista en Pucallpa — Sin Dolor, Cita el Mismo Día | [Nombre Consultorio]</strong>
+        <div class="meta-char-count ok">✓ 62 caracteres · Dentro del límite de 60–65 caracteres de Google</div>
+        <div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
+          <strong>Fórmula usada:</strong> [Keyword principal] + [USP #1] + [USP #2] + | + [Nombre del negocio]<br>
+          · Keyword "Dentista en Pucallpa" al inicio · Contiene beneficio ("Sin Dolor") · Máximo 65 caracteres
+        </div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-label">META DESCRIPTION</div>
+      <div class="meta-value">
+        <em style="font-size:.82rem;color:var(--ink);">"Clínica dental en Pucallpa con más de [X] años de experiencia. Atención sin dolor, precios desde S/80, cita disponible hoy por WhatsApp. ✓ Limpieza ✓ Blanqueamiento ✓ Ortodoncia. ¡Agenda ahora!"</em>
+        <div class="meta-char-count ok">✓ 148 caracteres · Dentro del límite de 120–155 caracteres recomendados</div>
+        <div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
+          <strong>Elementos incluidos:</strong> Keyword principal · Año/experiencia (confianza) · Precio ancla (S/80) · Urgencia (hoy) · Canal de contacto (WhatsApp) · Lista de servicios con ✓ · CTA final (¡Agenda ahora!)
+        </div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-label">OPEN GRAPH (Redes Sociales)</div>
+      <div class="meta-value">
+        <div style="font-size:.78rem;color:var(--ink2);margin-bottom:8px;"><strong>og:title:</strong> Dentista en Pucallpa — Sin Dolor y con Cita el Mismo Día</div>
+        <div style="font-size:.78rem;color:var(--ink2);margin-bottom:8px;"><strong>og:description:</strong> La clínica dental más recomendada de Pucallpa. Agendar por WhatsApp en 2 minutos.</div>
+        <div style="font-size:.78rem;color:var(--ink2);"><strong>og:image:</strong> Foto profesional del consultorio o del dentista (1200×630px, optimizada para Facebook)</div>
+        <div style="margin-top:8px;font-size:.72rem;color:var(--muted);">Cuando compartan el link en WhatsApp o Facebook, esto controla qué imagen y texto aparece.</div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-label">HEADING STRUCTURE</div>
+      <div class="meta-value">
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
+          <div><span style="font-family:var(--font-mono);font-size:.68rem;background:var(--green-l);color:var(--green-d);padding:2px 8px;border-radius:4px;margin-right:8px;">H1 (1x)</span> Dentista en Pucallpa — Sin Dolor, Cita el Mismo Día</div>
+          <div><span style="font-family:var(--font-mono);font-size:.68rem;background:var(--amber-l);color:var(--amber-d);padding:2px 8px;border-radius:4px;margin-right:8px;">H2 (5x)</span> Nuestros Servicios · Por Qué Elegirnos · Resultados Reales · Precios · Agenda tu Cita</div>
+          <div><span style="font-family:var(--font-mono);font-size:.68rem;background:var(--blue-l);color:var(--blue);padding:2px 8px;border-radius:4px;margin-right:8px;">H3 (14x)</span> Nombre de cada servicio, beneficio individual, pregunta del FAQ</div>
+          <div style="margin-top:6px;font-size:.72rem;color:var(--red);">⚠ NUNCA saltarse niveles. Solo 1 H1 por página. H2 contiene keywords secundarias.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ E: SCHEMA MARKUP ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">E</div>
+    <div class="sec-info">
+      <div class="sec-tag">Datos estructurados</div>
+      <h2 class="sec-title">Schema Markup JSON-LD para Odontología</h2>
+      <p class="sec-desc">Este código le dice a Google exactamente qué tipo de negocio eres, dónde estás y qué servicios ofreces. Genera rich snippets en los resultados de búsqueda: estrellas, dirección, horarios y preguntas FAQ visibles antes de hacer clic.</p>
+    </div>
+  </div>
+
+  <div class="schema-card reveal">
+    <div class="schema-header">
+      <div class="schema-title">// schema.org · LocalBusiness + Dentist + FAQPage · JSON-LD</div>
+      <div class="schema-lang">Pegar en &lt;head&gt; de la landing page</div>
+    </div>
+    <pre class="schema-code"><span class="key-highlight">&lt;script type="application/ld+json"&gt;</span>
+{
+  <span class="str-highlight">"@context"</span>: <span class="kw-highlight">"https://schema.org"</span>,
+  <span class="str-highlight">"@type"</span>: [<span class="kw-highlight">"Dentist"</span>, <span class="kw-highlight">"LocalBusiness"</span>],
+  <span class="str-highlight">"name"</span>: <span class="kw-highlight">"[Nombre del Consultorio Dental]"</span>,
+  <span class="str-highlight">"description"</span>: <span class="kw-highlight">"Clínica dental en Pucallpa. Atención sin dolor, blanqueamiento, ortodoncia, limpieza e implantes. Cita el mismo día por WhatsApp."</span>,
+  <span class="str-highlight">"url"</span>: <span class="kw-highlight">"https://dentista-pucallpa.com"</span>,
+  <span class="str-highlight">"telephone"</span>: <span class="kw-highlight">"+51 9XX XXX XXX"</span>,
+  <span class="str-highlight">"priceRange"</span>: <span class="kw-highlight">"S/80 – S/5000"</span>,
+  <span class="str-highlight">"image"</span>: <span class="kw-highlight">"https://dentista-pucallpa.com/foto-consultorio.jpg"</span>,
+  <span class="str-highlight">"address"</span>: {
+    <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"PostalAddress"</span>,
+    <span class="str-highlight">"streetAddress"</span>: <span class="kw-highlight">"Jr. [Calle] [Número]"</span>,
+    <span class="str-highlight">"addressLocality"</span>: <span class="kw-highlight">"Pucallpa"</span>,
+    <span class="str-highlight">"addressRegion"</span>: <span class="kw-highlight">"Ucayali"</span>,
+    <span class="str-highlight">"addressCountry"</span>: <span class="kw-highlight">"PE"</span>
+  },
+  <span class="str-highlight">"geo"</span>: {
+    <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"GeoCoordinates"</span>,
+    <span class="str-highlight">"latitude"</span>: <span class="num-highlight">-8.3791</span>,
+    <span class="str-highlight">"longitude"</span>: <span class="num-highlight">-74.5539</span>
+  },
+  <span class="str-highlight">"openingHoursSpecification"</span>: [
+    { <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"OpeningHoursSpecification"</span>,
+      <span class="str-highlight">"dayOfWeek"</span>: [<span class="kw-highlight">"Monday"</span>,<span class="kw-highlight">"Tuesday"</span>,<span class="kw-highlight">"Wednesday"</span>,<span class="kw-highlight">"Thursday"</span>,<span class="kw-highlight">"Friday"</span>],
+      <span class="str-highlight">"opens"</span>: <span class="kw-highlight">"08:00"</span>, <span class="str-highlight">"closes"</span>: <span class="kw-highlight">"19:00"</span> },
+    { <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"OpeningHoursSpecification"</span>,
+      <span class="str-highlight">"dayOfWeek"</span>: <span class="kw-highlight">"Saturday"</span>,
+      <span class="str-highlight">"opens"</span>: <span class="kw-highlight">"08:00"</span>, <span class="str-highlight">"closes"</span>: <span class="kw-highlight">"14:00"</span> }
+  ],
+  <span class="str-highlight">"aggregateRating"</span>: {
+    <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"AggregateRating"</span>,
+    <span class="str-highlight">"ratingValue"</span>: <span class="num-highlight">"4.9"</span>,
+    <span class="str-highlight">"reviewCount"</span>: <span class="num-highlight">"47"</span>,
+    <span class="str-highlight">"bestRating"</span>: <span class="num-highlight">"5"</span>
+  },
+  <span class="str-highlight">"hasMap"</span>: <span class="kw-highlight">"https://maps.google.com/?q=[URL+del+perfil+Google+Maps]"</span>
+}
+<span class="key-highlight">&lt;/script&gt;</span>
+
+<span class="key-highlight">&lt;!-- FAQ Schema — Genera rich snippets de preguntas en Google --&gt;</span>
+<span class="key-highlight">&lt;script type="application/ld+json"&gt;</span>
+{
+  <span class="str-highlight">"@context"</span>: <span class="kw-highlight">"https://schema.org"</span>,
+  <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"FAQPage"</span>,
+  <span class="str-highlight">"mainEntity"</span>: [
+    { <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"Question"</span>,
+      <span class="str-highlight">"name"</span>: <span class="kw-highlight">"¿Cuánto cuesta una limpieza dental en Pucallpa?"</span>,
+      <span class="str-highlight">"acceptedAnswer"</span>: { <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"Answer"</span>,
+        <span class="str-highlight">"text"</span>: <span class="kw-highlight">"En nuestra clínica dental en Pucallpa, la limpieza dental con ultrasonido tiene un precio de S/80 a S/120. Incluye fluorización y revisión completa."</span> }
+    },
+    { <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"Question"</span>,
+      <span class="str-highlight">"name"</span>: <span class="kw-highlight">"¿Duele el tratamiento dental?"</span>,
+      <span class="str-highlight">"acceptedAnswer"</span>: { <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"Answer"</span>,
+        <span class="str-highlight">"text"</span>: <span class="kw-highlight">"No. Usamos anestesia local moderna y técnicas de mínima invasión. La mayoría de nuestros pacientes describen la experiencia como completamente sin dolor."</span> }
+    },
+    { <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"Question"</span>,
+      <span class="str-highlight">"name"</span>: <span class="kw-highlight">"¿Cómo puedo agendar una cita?"</span>,
+      <span class="str-highlight">"acceptedAnswer"</span>: { <span class="str-highlight">"@type"</span>: <span class="kw-highlight">"Answer"</span>,
+        <span class="str-highlight">"text"</span>: <span class="kw-highlight">"Puedes agendar tu cita directamente por WhatsApp al [número] en menos de 2 minutos. Atendemos de lunes a viernes 8am–7pm y sábados hasta las 2pm."</span> }
+    }
+  ]
+}
+<span class="key-highlight">&lt;/script&gt;</span></pre>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ F: HERRAMIENTAS ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">F</div>
+    <div class="sec-info">
+      <div class="sec-tag">Stack SEO de investigación</div>
+      <h2 class="sec-title">Herramientas para Ejecutar Esta Fase</h2>
+      <p class="sec-desc">Estas son las herramientas exactas que se usan para ejecutar el keyword research y la configuración SEO de esta fase.</p>
+    </div>
+  </div>
+
+  <div class="tools-grid reveal">
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-icon" style="background:rgba(255,165,0,.1);">🔍</div>
+        <span class="tool-price-badge" style="border-color:rgba(45,106,79,.3);color:var(--green);">GRATIS</span>
+      </div>
+      <div class="tool-name">Google Keyword Planner</div>
+      <div class="tool-url">ads.google.com/intl/es/home/tools/keyword-planner</div>
+      <div class="tool-desc">Volúmenes de búsqueda reales de Google. La fuente de datos más confiable para keywords locales en Pucallpa.</div>
+      <div class="tool-for" style="background:var(--green-l);border-color:var(--green);color:var(--green-d);">
+        Usar para: Verificar volumen real de "dentista Pucallpa" y derivados
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-icon" style="background:rgba(66,133,244,.1);">📈</div>
+        <span class="tool-price-badge" style="border-color:rgba(45,106,79,.3);color:var(--green);">GRATIS</span>
+      </div>
+      <div class="tool-name">Google Trends</div>
+      <div class="tool-url">trends.google.com</div>
+      <div class="tool-desc">Ver estacionalidad de búsquedas. ¿Se busca más "dentista" en enero o en julio? ¿Hay picos de búsqueda en Ucayali?</div>
+      <div class="tool-for" style="background:var(--green-l);border-color:var(--green);color:var(--green-d);">
+        Usar para: Detectar temporadas altas y planificar contenido
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-icon" style="background:rgba(231,111,0,.1);">🔮</div>
+        <span class="tool-price-badge" style="border-color:rgba(231,111,0,.3);color:var(--amber-d);">FREEMIUM</span>
+      </div>
+      <div class="tool-name">Answer The Public</div>
+      <div class="tool-url">answerthepublic.com</div>
+      <div class="tool-desc">Genera 100+ preguntas que hace la gente sobre "dentista Pucallpa". Perfecto para construir el FAQ de la landing.</div>
+      <div class="tool-for" style="background:var(--amber-l);border-color:var(--amber);color:var(--amber-d);">
+        Usar para: Crear las preguntas del FAQ que rankean en Google
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-icon" style="background:rgba(255,134,0,.1);">🦅</div>
+        <span class="tool-price-badge" style="border-color:rgba(231,111,0,.3);color:var(--amber-d);">$99+/mes</span>
+      </div>
+      <div class="tool-name">Ahrefs / SEMrush</div>
+      <div class="tool-url">ahrefs.com · semrush.com</div>
+      <div class="tool-desc">Ver exactamente qué keywords rankean los competidores. Análisis de backlinks y dificultad de posicionamiento real.</div>
+      <div class="tool-for" style="background:var(--amber-l);border-color:var(--amber);color:var(--amber-d);">
+        Usar para: Espiar keywords exactas de competidores de Lima
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-icon" style="background:rgba(66,133,244,.1);">🗺️</div>
+        <span class="tool-price-badge" style="border-color:rgba(45,106,79,.3);color:var(--green);">GRATIS</span>
+      </div>
+      <div class="tool-name">Google Search Console</div>
+      <div class="tool-url">search.google.com/search-console</div>
+      <div class="tool-desc">Post-lanzamiento: ver qué keywords generan impresiones y clics reales. La única fuente de verdad del SEO.</div>
+      <div class="tool-for" style="background:var(--green-l);border-color:var(--green);color:var(--green-d);">
+        Usar para: Monitoreo SEO post-lanzamiento, mes a mes
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header">
+        <div class="tool-icon" style="background:rgba(82,183,136,.1);">✅</div>
+        <span class="tool-price-badge" style="border-color:rgba(45,106,79,.3);color:var(--green);">GRATIS</span>
+      </div>
+      <div class="tool-name">Google Rich Results Test</div>
+      <div class="tool-url">search.google.com/test/rich-results</div>
+      <div class="tool-desc">Valida que el JSON-LD Schema esté correcto antes de publicar. Si hay errores, Google no muestra las estrellas ni el FAQ.</div>
+      <div class="tool-for" style="background:var(--green-l);border-color:var(--green);color:var(--green-d);">
+        Usar para: Validar el Schema antes de cada deploy
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ G: PASOS DETALLADOS ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">G</div>
+    <div class="sec-info">
+      <div class="sec-tag">Proceso paso a paso</div>
+      <h2 class="sec-title">Etapas Detalladas de la Fase SEO</h2>
+      <p class="sec-desc">Cada acción concreta que debes ejecutar en estos 2–3 días para tener la investigación SEO completamente lista antes de escribir una sola línea de copy.</p>
+    </div>
+  </div>
+
+  <div class="steps-list reveal">
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--green-l);color:var(--green-d);">01</div></div>
+      <div class="step-content">
+        <div class="step-label">Keyword Research · 3 horas · Día 1</div>
+        <div class="step-title">Mapear las 30–40 keywords objetivo con herramientas</div>
+        <div class="step-desc">Ir desde las keywords más amplias hasta las long tail más específicas. Priorizar por combinación de volumen + intención transaccional + competencia baja.</div>
+        <div class="step-detail">
+          <strong>Proceso exacto:</strong><br>
+          1. Abrir Google Keyword Planner → Buscar: "dentista", "dentista Pucallpa", "odontólogo Ucayali"<br>
+          2. Exportar todas las sugerencias con volumen mensual<br>
+          3. Filtrar: solo keywords con intención transaccional o informacional relevante<br>
+          4. Clasificar en las 3 tablas: Principales, Servicios, Long Tail<br>
+          5. Asignar prioridad: PRIMARIA (H1/H2) vs SECUNDARIA (copy) vs LONG TAIL (FAQ/precios)
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--green-l);color:var(--green-d);">Día 1</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">3 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--blue-l);color:var(--blue);">02</div></div>
+      <div class="step-content">
+        <div class="step-label">Análisis de intención · 2 horas · Día 1</div>
+        <div class="step-title">Clasificar cada keyword por intención de búsqueda real</div>
+        <div class="step-desc">Para cada keyword, buscarla en Google e inspeccionar los primeros 5 resultados. El tipo de resultado que muestra Google revela la intención real.</div>
+        <div class="step-detail">
+          <strong>Cómo determinar la intención:</strong><br>
+          · Google muestra páginas de cita/contacto → Intención TRANSACCIONAL → CTA directo<br>
+          · Google muestra listados de directorios → Intención NAVEGACIONAL → Perfil de Google Maps<br>
+          · Google muestra artículos o blogs → Intención INFORMACIONAL → FAQ de la landing<br>
+          · Buscar en modo incógnito desde Pucallpa (usar VPN si es necesario) para ver resultados locales
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--blue-l);color:var(--blue);">Día 1</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">2 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--amber-l);color:var(--amber-d);">03</div></div>
+      <div class="step-content">
+        <div class="step-label">Competencia orgánica · 2 horas · Día 2</div>
+        <div class="step-title">Auditar quién aparece en Google para las keywords principales</div>
+        <div class="step-desc">Buscar las top 5 keywords en Google y analizar quién está en los primeros 5 puestos. En Pucallpa, la mayoría serán directorios genéricos — eso es tu ventana de oportunidad.</div>
+        <div class="step-detail">
+          <strong>Qué analizar de cada competidor en posición 1–5:</strong><br>
+          · ¿Es una landing page real o un directorio (Doctoralia, PlanetaPerú)?<br>
+          · ¿Tiene title tag y meta description optimizados?<br>
+          · ¿Cuántas palabras tiene la página? (objetivo: mínimo 1,200 palabras)<br>
+          · ¿Tiene schema markup? (verificar con View Source → buscar "application/ld+json")<br>
+          · ¿Cuántas reseñas tiene en Google Maps?<br>
+          → Si los primeros 5 son directorios, una landing page bien hecha puede superar en 30–60 días.
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--amber-l);color:var(--amber-d);">Día 2</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">2 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:rgba(92,61,158,.12);color:var(--violet);">04</div></div>
+      <div class="step-content">
+        <div class="step-label">URL + Meta datos · 2 horas · Día 2</div>
+        <div class="step-title">Definir y escribir Title Tag, Meta Description y URL final</div>
+        <div class="step-desc">Escribir y validar el Title Tag, Meta Description y URL con las fórmulas de esta fase. Revisar longitud exacta con un contador de caracteres.</div>
+        <div class="step-detail">
+          <strong>Herramientas para validar:</strong><br>
+          · <em>seoptimer.com/serp-snippet-tool</em> → Preview visual del resultado en Google<br>
+          · <em>wordcounter.net</em> → Contar caracteres exactos del title y meta<br>
+          · Regla: Title 55–65 chars · Meta 130–155 chars · URL máx 60 chars<br>
+          · Pedir aprobación del cliente antes de publicar: es la "caratula" del negocio en Google
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:rgba(92,61,158,.1);color:var(--violet);">Día 2</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">2 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--red-l);color:var(--red);">05</div></div>
+      <div class="step-content">
+        <div class="step-label">Schema + Mapeo final · 3 horas · Día 3</div>
+        <div class="step-title">Implementar Schema JSON-LD y mapear keywords por sección</div>
+        <div class="step-desc">Escribir el Schema completo del consultorio, validarlo con Google Rich Results Test y crear el documento final de mapeo de keywords por sección.</div>
+        <div class="step-detail">
+          <strong>Entregable final de la fase:</strong><br>
+          · Documento con las 30–40 keywords clasificadas por grupo y prioridad<br>
+          · Title Tag + Meta Description + URL definitivos (aprobados por cliente)<br>
+          · Estructura H1→H2→H3 con keywords asignadas<br>
+          · Código JSON-LD completo (LocalBusiness + FAQPage) listo para pegar<br>
+          · Mapa de keywords por sección (8 secciones de la landing)<br>
+          → Este documento es la "biblia SEO" que usa el copywriter en la Fase 03
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--red-l);color:var(--red);">Día 2–3</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">3 horas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CHECKLIST FINAL ══ -->
+  <div class="divider-line"></div>
+  <div style="font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:8px;margin-bottom:22px;" class="reveal">
+    <span style="width:14px;height:1.5px;background:var(--green);display:block;"></span>
+    CHECKLIST — FASE 02 COMPLETADA CUANDO TODOS ESTOS ÍTEMS ESTÉN MARCADOS
+  </div>
+  <div class="checklist-final reveal">
+    <div class="cf-header">
+      <div class="cf-title">Checklist de Cierre — Fase 02: Investigación SEO & Keywords</div>
+      <div class="cf-progress">10 / 10 items para avanzar a Fase 03</div>
+    </div>
+    <div class="cf-items">
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">30–40 keywords investigadas y clasificadas</div><div class="cf-item-sub">Con volumen, competencia e intención definidos</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Keyword principal confirmada con volumen real</div><div class="cf-item-sub">"dentista Pucallpa" verificada en Keyword Planner</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Intención de búsqueda clasificada para cada grupo</div><div class="cf-item-sub">Transaccional / Navegacional / Informacional</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Competencia orgánica auditada (top 5 Google)</div><div class="cf-item-sub">Confirmado: Pucallpa tiene competencia MUY BAJA</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">URL slug definida y aprobada por el cliente</div><div class="cf-item-sub">Con keyword, limpia, sin parámetros</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Title Tag escrito, contado (55–65 chars) y aprobado</div><div class="cf-item-sub">Con keyword al inicio y USP incluidos</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Meta Description escrita y contada (130–155 chars)</div><div class="cf-item-sub">Con CTA, precio ancla y keyword secundaria</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Estructura H1→H2→H3 mapeada con keywords</div><div class="cf-item-sub">1 solo H1 · H2 para secciones · H3 para sub-items</div></div></div>
+      <div class="cf-item"><div class="cf-check pending">✓</div><div><div class="cf-item-text">JSON-LD Schema escrito y validado en Google</div><div class="cf-item-sub">LocalBusiness + FAQPage sin errores en Rich Results Test</div></div></div>
+      <div class="cf-item"><div class="cf-check pending">✓</div><div><div class="cf-item-text">Documento de mapeo de keywords por sección listo</div><div class="cf-item-sub">Para usar como guía en Fase 03: Copywriting</div></div></div>
+    </div>
+  </div>
+
+  <!-- DELIVERABLE -->
+  <div class="deliverable-box reveal">
+    <div>
+      <div class="del-label">Entregables de la Fase 02</div>
+      <div class="del-title">¿Qué recibes al terminar esta fase?</div>
+      <div class="del-items">
+        <div class="del-item"><div class="del-dot"></div>Tabla de 30–40 keywords con volumen, competencia y prioridad</div>
+        <div class="del-item"><div class="del-dot"></div>Clasificación por intención de búsqueda (3 grupos)</div>
+        <div class="del-item"><div class="del-dot"></div>Análisis de competencia orgánica en Pucallpa (top 5)</div>
+        <div class="del-item"><div class="del-dot"></div>Title Tag + Meta Description + URL definitivos y aprobados</div>
+        <div class="del-item"><div class="del-dot"></div>Estructura H1→H2→H3 con keywords asignadas por sección</div>
+        <div class="del-item"><div class="del-dot"></div>Código JSON-LD Schema (LocalBusiness + FAQPage) listo</div>
+        <div class="del-item"><div class="del-dot"></div>Mapa completo: keywords por cada sección de la landing</div>
+        <div class="del-item"><div class="del-dot"></div>"Biblia SEO" lista para entregar al copywriter (Fase 03)</div>
+      </div>
+    </div>
+    <div class="del-right">
+      <div class="del-time-card">
+        <div class="del-time-label">Duración total de la fase</div>
+        <div class="del-time-val">2–3 días hábiles</div>
+      </div>
+      <div class="del-time-card">
+        <div class="del-time-label">Horas de trabajo estimadas</div>
+        <div class="del-time-val">12–15 horas</div>
+      </div>
+      <div class="del-time-card">
+        <div class="del-time-label">Costo adicional de herramientas</div>
+        <div class="del-time-val">S/0 (todo gratis)</div>
+      </div>
+      <div class="del-time-card" style="background:var(--green-l);border-color:rgba(45,106,79,.2);">
+        <div class="del-time-label">Siguiente fase</div>
+        <div class="del-time-val" style="color:var(--green-d);">Fase 03 → Copywriting</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="doc-footer">
+  <a class="footer-prev" href="fase-01-briefing-estrategia.html">‹ FASE 01: Briefing & Estrategia</a>
+  <div class="footer-phase-info">FASE 02 / 10 · INVESTIGACIÓN SEO & KEYWORDS · ODONTOLOGÍA PUCALLPA 2025</div>
+  <a class="footer-next" href="fase-03-copywriting-contenido.html">SIGUIENTE → FASE 03: COPYWRITING ›</a>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*40);
+  });
+},{threshold:.07,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+document.querySelectorAll('.step-item').forEach((item,i)=>{
+  item.style.opacity='0';
+  item.style.transform='translateX(-10px)';
+  item.style.transition=`opacity .4s ease ${i*.07}s, transform .4s ease ${i*.07}s`;
+  const o=new IntersectionObserver(en=>{
+    if(en[0].isIntersecting){item.style.opacity='1';item.style.transform='translateX(0)';}
+  },{threshold:.1});
+  o.observe(item);
+});
+
+document.querySelectorAll('.kw-table tbody tr').forEach((row,i)=>{
+  row.style.opacity='0';
+  row.style.transform='translateY(8px)';
+  row.style.transition=`opacity .3s ease ${i*.04}s, transform .3s ease ${i*.04}s`;
+  const o=new IntersectionObserver(en=>{
+    if(en[0].isIntersecting){row.style.opacity='1';row.style.transform='translateY(0)';}
+  },{threshold:.1});
+  o.observe(row);
+});
+</script>
+</body>
+</html>

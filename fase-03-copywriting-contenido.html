@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 03 — Copywriting & Contenido · Landing Page Odontología</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root {
+  --bg:#FDF8F2;--bg2:#F5EEE4;--paper:#FFFCF8;
+  --ink:#1A1208;--ink2:#241A0E;--muted:#7A6A52;
+  --border:rgba(26,18,8,.1);--border2:rgba(26,18,8,.05);
+  --amber:#E07B00;--amber-l:#FFF3DC;--amber-d:#B85F00;
+  --rust:#C94B1E;--rust-l:#FDEEE8;--rust-d:#9C3610;
+  --forest:#2D5016;--forest-l:#E8F5DC;--forest-d:#1A3009;
+  --navy:#1B3A6B;--navy-l:#E0EAFF;--navy-d:#0F2245;
+  --plum:#6B2D5E;--plum-l:#F5E0F2;--plum-d:#4A1F42;
+  --teal:#1A6B5A;--teal-l:#DCF5EF;--teal-d:#0E4038;
+  --gold:#C9961C;--gold-l:#FEF6DC;
+  --font-display:'Playfair Display',serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:14px;--shadow:0 4px 20px rgba(26,18,8,.07);
+  --shadow-lg:0 16px 48px rgba(26,18,8,.11);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;}
+
+/* ─ HEADER ─ */
+.doc-header{background:var(--ink2);color:#FDF8F2;padding:56px 64px 52px;margin-top:86px;position:relative;overflow:hidden;}
+.doc-header::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 78% 25%,rgba(224,123,0,.2) 0%,transparent 55%),
+             radial-gradient(ellipse at 12% 85%,rgba(107,45,94,.15) 0%,transparent 50%);}
+.doc-header::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--amber),var(--rust),var(--plum));}
+.header-inner{position:relative;z-index:1;max-width:980px;}
+.header-meta{display:flex;align-items:center;gap:16px;margin-bottom:26px;}
+.phase-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(224,123,0,.18);
+  border:1px solid rgba(224,123,0,.4);color:#FBB740;padding:6px 16px;border-radius:100px;
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
+.phase-chip::before{content:'✍';font-size:.7rem;animation:bounce .8s ease infinite alternate;}
+@keyframes bounce{0%{transform:translateY(0)}100%{transform:translateY(-2px)}}
+.divider-v{width:1px;height:20px;background:rgba(255,255,255,.12);}
+.breadcrumb{font-family:var(--font-mono);font-size:.6rem;color:rgba(253,248,242,.28);letter-spacing:.08em;}
+.header-title{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:14px;}
+.header-title em{font-style:italic;color:#FBB740;}
+.header-sub{font-size:.95rem;color:rgba(253,248,242,.5);max-width:580px;line-height:1.7;
+  font-weight:300;margin-bottom:30px;}
+.header-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:0;}
+.header-tag{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:rgba(253,248,242,.5);padding:4px 12px;border-radius:6px;
+  font-family:var(--font-mono);font-size:.59rem;letter-spacing:.06em;}
+.header-stats{display:flex;gap:36px;margin-top:32px;padding-top:26px;
+  border-top:1px solid rgba(255,255,255,.07);}
+.h-stat-num{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:#FBB740;line-height:1;}
+.h-stat-label{font-family:var(--font-mono);font-size:.57rem;color:rgba(253,248,242,.28);
+  letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+
+/* ─ LAYOUT ─ */
+.main{max-width:1120px;margin:0 auto;padding:60px 48px 96px;}
+.sec-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;}
+.sec-num{font-family:var(--font-display);font-size:5rem;font-weight:900;line-height:1;
+  opacity:.04;flex-shrink:0;margin-top:-8px;letter-spacing:-.04em;}
+.sec-tag{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.sec-tag::before{content:'';width:14px;height:1.5px;background:var(--amber);}
+.sec-title{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2.1rem);
+  font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--ink2);}
+.sec-desc{color:var(--muted);font-size:.87rem;line-height:1.7;margin-top:7px;max-width:700px;font-weight:300;}
+.divider-line{height:1px;background:var(--border2);margin:60px 0;}
+
+/* ─ MINI TIMELINE ─ */
+.mini-tl{display:flex;gap:0;margin-bottom:52px;border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;background:var(--paper);}
+.mt-step{flex:1;padding:16px 14px;position:relative;border-right:1px solid var(--border);transition:background .2s;}
+.mt-step:last-child{border-right:none;}
+.mt-step.active{background:var(--amber-l);}
+.mt-step.done{background:var(--bg2);}
+.mt-step.upcoming{opacity:.4;}
+.mt-day{font-family:var(--font-mono);font-size:.54rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.mt-name{font-weight:600;font-size:.76rem;color:var(--ink2);line-height:1.3;}
+.mt-dot{position:absolute;bottom:-7px;left:14px;width:11px;height:11px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--border);}
+.mt-step.active .mt-dot{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 4px rgba(224,123,0,.15);}
+.mt-step.done .mt-dot{background:var(--forest);border-color:var(--forest);}
+
+/* ─ FORMULA CARDS ─ */
+.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px;}
+.formula-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s;}
+.formula-card:hover{box-shadow:var(--shadow);}
+.formula-header{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border2);}
+.formula-name{font-family:var(--font-display);font-weight:700;font-size:1.05rem;}
+.formula-badge{font-family:var(--font-mono);font-size:.6rem;padding:3px 10px;border-radius:100px;font-weight:700;}
+.formula-steps{padding:20px 22px;display:flex;flex-direction:column;gap:10px;}
+.f-step{display:flex;align-items:flex-start;gap:12px;}
+.f-letter{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1rem;font-weight:900;flex-shrink:0;}
+.f-step-name{font-weight:700;font-size:.82rem;color:var(--ink2);}
+.f-step-desc{font-size:.74rem;color:var(--muted);line-height:1.5;margin-top:2px;}
+.f-step-example{font-size:.72rem;line-height:1.5;margin-top:6px;padding:8px 12px;border-radius:7px;border-left:3px solid;font-style:italic;}
+
+/* ─ HEADLINE BOX ─ */
+.headline-section{background:var(--ink2);border-radius:var(--radius);overflow:hidden;margin-bottom:48px;box-shadow:var(--shadow-lg);}
+.hl-header{padding:16px 26px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;}
+.hl-header-title{font-family:var(--font-mono);font-size:.65rem;color:#FBB740;letter-spacing:.08em;}
+.hl-badge{font-family:var(--font-mono);font-size:.58rem;background:rgba(224,123,0,.2);color:#FBB740;padding:3px 10px;border-radius:100px;}
+.hl-options{padding:28px;}
+.hl-option{padding:20px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.08);margin-bottom:12px;transition:border-color .2s;}
+.hl-option:last-child{margin-bottom:0;}
+.hl-option.winner{border-color:rgba(224,123,0,.5);background:rgba(224,123,0,.06);}
+.hl-option-num{font-family:var(--font-mono);font-size:.58rem;color:rgba(253,248,242,.3);letter-spacing:.1em;margin-bottom:6px;text-transform:uppercase;}
+.hl-headline{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:#FDF8F2;line-height:1.25;margin-bottom:6px;}
+.hl-sub{font-size:.8rem;color:rgba(253,248,242,.55);line-height:1.6;margin-bottom:10px;}
+.hl-why{font-size:.72rem;color:rgba(253,248,242,.35);display:flex;align-items:flex-start;gap:6px;}
+.hl-why::before{content:'→';color:#FBB740;flex-shrink:0;}
+.hl-winner-badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:white;
+  font-family:var(--font-mono);font-size:.6rem;padding:4px 12px;border-radius:100px;margin-top:8px;font-weight:600;}
+
+/* ─ COPY BLOCK (sección por sección) ─ */
+.copy-block{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow);transition:box-shadow .2s;}
+.copy-block:hover{box-shadow:var(--shadow-lg);}
+.cb-header{display:grid;grid-template-columns:52px 1fr auto;align-items:center;
+  border-bottom:1px solid var(--border2);background:var(--bg2);}
+.cb-num{display:flex;align-items:center;justify-content:center;padding:16px 0;
+  border-right:1px solid var(--border2);font-family:var(--font-mono);font-size:.7rem;
+  font-weight:700;color:var(--muted);}
+.cb-info{padding:14px 20px;}
+.cb-section-name{font-weight:700;font-size:.9rem;color:var(--ink2);}
+.cb-section-sub{font-size:.7rem;color:var(--muted);margin-top:2px;}
+.cb-tags{padding:14px 18px 14px 0;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+.cb-tag{font-family:var(--font-mono);font-size:.58rem;padding:3px 8px;border-radius:4px;white-space:nowrap;}
+.cb-body{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border2);}
+.cb-col{padding:20px 22px;border-right:1px solid var(--border2);}
+.cb-col:last-child{border-right:none;}
+.cb-col-label{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.cb-col-label::before{content:'';width:10px;height:1.5px;background:currentColor;}
+.copy-text{font-size:.82rem;line-height:1.7;color:var(--ink2);}
+.copy-text strong{font-weight:700;color:var(--ink);}
+.copy-text em{font-style:italic;color:var(--amber-d);}
+.copy-note{font-size:.72rem;color:var(--muted);background:var(--bg);border-radius:7px;
+  padding:8px 12px;margin-top:10px;border-left:2.5px solid var(--amber);line-height:1.6;}
+
+/* ─ BENEFITS TABLE ─ */
+.benefits-table{width:100%;border-collapse:separate;border-spacing:0;
+  border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+  background:var(--paper);margin-bottom:48px;box-shadow:var(--shadow);}
+.benefits-table thead tr{background:var(--ink2);}
+.benefits-table thead th{padding:13px 18px;text-align:left;font-family:var(--font-mono);
+  font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(253,248,242,.45);font-weight:500;}
+.benefits-table tbody tr{transition:background .15s;}
+.benefits-table tbody tr:nth-child(even){background:var(--bg);}
+.benefits-table tbody tr:hover td{background:rgba(224,123,0,.03);}
+.benefits-table tbody td{padding:12px 18px;font-size:.78rem;border-bottom:1px solid var(--border2);vertical-align:top;line-height:1.55;}
+.benefits-table tbody tr:last-child td{border-bottom:none;}
+.feature-text{color:var(--muted);font-size:.75rem;}
+.benefit-text{font-weight:600;font-size:.82rem;color:var(--ink2);}
+.emotion-text{font-size:.73rem;color:var(--plum);font-style:italic;}
+
+/* ─ TESTIMONIAL TEMPLATES ─ */
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px;}
+.testi-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px 20px;position:relative;overflow:hidden;transition:box-shadow .2s;}
+.testi-card:hover{box-shadow:var(--shadow);}
+.testi-card::before{content:'"';font-family:var(--font-display);font-size:6rem;line-height:1;
+  color:var(--amber);opacity:.08;position:absolute;top:0;right:16px;}
+.testi-stars{color:var(--gold);font-size:.9rem;letter-spacing:-1px;margin-bottom:10px;}
+.testi-text{font-size:.78rem;line-height:1.7;color:var(--ink2);font-style:italic;margin-bottom:14px;
+  position:relative;z-index:1;}
+.testi-text strong{font-style:normal;font-weight:700;color:var(--amber-d);}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.testi-name{font-weight:700;font-size:.8rem;color:var(--ink2);}
+.testi-role{font-size:.68rem;color:var(--muted);}
+.testi-verified{font-family:var(--font-mono);font-size:.56rem;color:var(--forest);
+  background:var(--forest-l);padding:2px 8px;border-radius:100px;margin-top:4px;display:inline-block;}
+
+/* ─ SOCIAL PROOF STATS ─ */
+.proof-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:48px;}
+.proof-card{background:var(--paper);border:1px solid var(--border);border-radius:12px;
+  padding:22px 18px;text-align:center;transition:transform .2s,box-shadow .2s;}
+.proof-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.proof-num{font-family:var(--font-display);font-size:2rem;font-weight:900;line-height:1;margin-bottom:4px;}
+.proof-label{font-size:.7rem;color:var(--muted);line-height:1.4;}
+
+/* ─ CTA COPY ─ */
+.cta-variants{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:48px;}
+.cta-variant{background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:20px 18px;transition:box-shadow .2s;}
+.cta-variant:hover{box-shadow:var(--shadow);}
+.cta-variant.primary{border-color:var(--amber);background:var(--amber-l);}
+.cta-variant-label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.cta-button-sim{display:block;width:100%;padding:12px 16px;border-radius:8px;
+  font-weight:700;font-size:.85rem;text-align:center;margin-bottom:12px;border:none;cursor:default;letter-spacing:-.01em;}
+.cta-micro{font-size:.7rem;color:var(--muted);line-height:1.5;margin-bottom:8px;}
+.cta-psychology{font-size:.7rem;padding:6px 10px;border-radius:6px;border-left:2.5px solid var(--amber);background:var(--bg);color:var(--ink2);line-height:1.5;}
+
+/* ─ FAQ BLOCK ─ */
+.faq-list{display:flex;flex-direction:column;gap:2px;border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;background:var(--paper);margin-bottom:48px;box-shadow:var(--shadow);}
+.faq-item{border-bottom:1px solid var(--border2);transition:background .15s;}
+.faq-item:last-child{border-bottom:none;}
+.faq-item:hover{background:rgba(224,123,0,.02);}
+.faq-q{padding:16px 22px;display:grid;grid-template-columns:28px 1fr auto;align-items:start;gap:12px;}
+.faq-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:.7rem;flex-shrink:0;margin-top:1px;}
+.faq-question{font-weight:700;font-size:.87rem;color:var(--ink2);line-height:1.4;}
+.faq-intent{font-family:var(--font-mono);font-size:.57rem;padding:2px 8px;border-radius:4px;white-space:nowrap;align-self:flex-start;margin-top:3px;}
+.faq-answer{padding:0 22px 16px 62px;font-size:.78rem;color:var(--muted);line-height:1.7;}
+.faq-answer strong{color:var(--ink2);font-weight:600;}
+.faq-kw{font-family:var(--font-mono);font-size:.6rem;background:var(--amber-l);color:var(--amber-d);
+  padding:2px 7px;border-radius:4px;margin-left:6px;}
+
+/* ─ STEPS ─ */
+.steps-list{display:flex;flex-direction:column;gap:2px;border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:48px;background:var(--paper);box-shadow:var(--shadow);}
+.step-item{display:grid;grid-template-columns:52px 1fr auto;align-items:start;
+  border-bottom:1px solid var(--border2);transition:background .2s;}
+.step-item:last-child{border-bottom:none;}
+.step-item:hover{background:rgba(224,123,0,.02);}
+.step-num-col{display:flex;align-items:center;justify-content:center;padding:20px 0;border-right:1px solid var(--border2);}
+.step-bubble{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-family:var(--font-mono);font-size:.62rem;font-weight:600;}
+.step-content{padding:18px 20px;}
+.step-label{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.step-title{font-weight:700;font-size:.9rem;color:var(--ink2);margin-bottom:6px;}
+.step-desc{font-size:.77rem;color:var(--muted);line-height:1.65;}
+.step-detail{font-size:.74rem;color:var(--ink2);background:var(--bg2);border-radius:8px;padding:10px 14px;
+  margin-top:10px;border-left:3px solid var(--amber);line-height:1.65;}
+.step-meta-col{padding:18px 16px 18px 0;display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.step-badge{font-family:var(--font-mono);font-size:.57rem;padding:3px 8px;border-radius:100px;white-space:nowrap;}
+
+/* ─ CHECKLIST ─ */
+.checklist-final{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.cf-header{padding:18px 24px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cf-title{font-family:var(--font-display);font-weight:700;font-size:.93rem;}
+.cf-progress{font-family:var(--font-mono);font-size:.62rem;color:var(--amber);}
+.cf-items{display:grid;grid-template-columns:1fr 1fr;}
+.cf-item{display:flex;align-items:flex-start;gap:11px;padding:14px 20px;
+  border-bottom:1px solid var(--border2);border-right:1px solid var(--border2);font-size:.77rem;transition:background .15s;}
+.cf-item:hover{background:rgba(224,123,0,.02);}
+.cf-item:nth-child(even){border-right:none;}
+.cf-item:nth-last-child(-n+2){border-bottom:none;}
+.cf-check{width:19px;height:19px;border-radius:5px;display:flex;align-items:center;
+  justify-content:center;font-size:.56rem;flex-shrink:0;margin-top:2px;}
+.cf-check.done{background:var(--amber);color:white;}
+.cf-check.pending{border:1.5px solid var(--border);color:transparent;}
+.cf-item-text{line-height:1.5;color:var(--ink2);}
+.cf-item-sub{font-size:.67rem;color:var(--muted);margin-top:2px;}
+
+/* ─ DELIVERABLE ─ */
+.deliverable-box{background:var(--plum-l);border:1.5px solid rgba(107,45,94,.2);border-radius:var(--radius);
+  padding:32px 36px;margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;}
+.del-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--plum-d);margin-bottom:8px;}
+.del-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink2);margin-bottom:10px;}
+.del-items{display:flex;flex-direction:column;gap:7px;}
+.del-item{display:flex;align-items:flex-start;gap:10px;font-size:.78rem;color:var(--ink2);line-height:1.5;}
+.del-dot{width:6px;height:6px;border-radius:50%;background:var(--plum);flex-shrink:0;margin-top:6px;}
+.del-right{display:flex;flex-direction:column;gap:10px;}
+.del-time-card{background:white;border:1px solid rgba(107,45,94,.12);border-radius:9px;
+  padding:13px 17px;display:flex;justify-content:space-between;align-items:center;}
+.del-time-label{font-size:.72rem;color:var(--muted);}
+.del-time-val{font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--plum-d);}
+
+/* QUOTE */
+.quote-box{background:var(--ink2);color:rgba(253,248,242,.8);border-radius:12px;padding:26px 32px;margin-bottom:48px;position:relative;}
+.quote-box::before{content:'"';font-family:var(--font-display);font-size:5rem;color:var(--amber);
+  opacity:.25;position:absolute;top:8px;left:22px;line-height:1;}
+.quote-text{font-size:.87rem;line-height:1.7;padding-left:18px;font-style:italic;}
+.quote-text strong{font-style:normal;color:#FBB740;}
+.quote-author{font-family:var(--font-mono);font-size:.57rem;color:rgba(253,248,242,.28);margin-top:10px;letter-spacing:.08em;}
+
+/* FOOTER */
+.doc-footer{background:var(--ink2);padding:28px 64px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.footer-info{font-family:var(--font-mono);font-size:.59rem;color:rgba(253,248,242,.27);letter-spacing:.07em;}
+.footer-next{display:flex;align-items:center;gap:10px;background:rgba(224,123,0,.15);
+  border:1px solid rgba(224,123,0,.3);color:#FBB740;padding:9px 18px;border-radius:7px;
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.07em;cursor:pointer;transition:background .2s;text-decoration:none;}
+.footer-next:hover{background:rgba(224,123,0,.25);}
+.footer-prev{font-family:var(--font-mono);font-size:.62rem;color:rgba(253,248,242,.5);letter-spacing:.07em;text-decoration:none;}
+.footer-prev:hover{color:rgba(253,248,242,.85);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .doc-header{margin-top:74px;}
+  .doc-header{padding:36px 20px;}
+  .main{padding:36px 18px 72px;}
+  .formula-grid,.cb-body,.cta-variants,.testimonial-grid{grid-template-columns:1fr;}
+  .proof-stats{grid-template-columns:1fr 1fr;}
+  .cf-items{grid-template-columns:1fr;}
+  .cf-item{border-right:none;}
+  .deliverable-box{grid-template-columns:1fr;}
+  .doc-footer{padding:20px;flex-direction:column;gap:12px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════ HEADER ════ -->
+<header class="doc-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <div class="phase-chip">FASE 03 · COPYWRITING</div>
+      <div class="divider-v"></div>
+      <div class="breadcrumb">LANDING PAGE ODONTOLOGÍA · COPYWRITING & CONTENIDO</div>
+    </div>
+    <h1 class="header-title">Copywriting<br><em>& Contenido</em></h1>
+    <p class="header-sub">
+      Redacción persuasiva completa de cada sección de la landing. Headlines, subheadlines, copy de servicios, social proof, CTAs y FAQ estratégico. Todo basado en psicología de conversión y los keywords de la Fase 02.
+    </p>
+    <div class="header-tags">
+      <span class="header-tag">DURACIÓN: 3–5 DÍAS</span>
+      <span class="header-tag">FÓRMULAS: AIDA + PAS</span>
+      <span class="header-tag">SECCIONES: 8 BLOQUES COMPLETOS</span>
+      <span class="header-tag">ENFOQUE: CONVERSIÓN + SEO</span>
+      <span class="header-tag">TONO: CÁLIDO · CONFIABLE · EXPERTO</span>
+      <span class="header-tag"><a href="index.html" style="color:inherit;text-decoration:none;">VOLVER A INICIO</a></span>
+    </div>
+    <div class="header-stats">
+      <div><div class="h-stat-num">8</div><div class="h-stat-label">Secciones redactadas</div></div>
+      <div><div class="h-stat-num">3</div><div class="h-stat-label">Headline principales</div></div>
+      <div><div class="h-stat-num">8</div><div class="h-stat-label">Preguntas FAQ</div></div>
+      <div><div class="h-stat-num">3</div><div class="h-stat-label">Testimonios modelo</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ════ MAIN ════ -->
+<main class="main">
+
+  <!-- MINI TIMELINE -->
+  <div class="mini-tl reveal">
+    <div class="mt-step done"><div class="mt-day">Completada</div><div class="mt-name">Fase 01: Briefing</div><div class="mt-dot"></div></div>
+    <div class="mt-step done"><div class="mt-day">Completada</div><div class="mt-name">Fase 02: SEO</div><div class="mt-dot"></div></div>
+    <div class="mt-step active"><div class="mt-day">Día 1–2</div><div class="mt-name">Headline + Hero</div><div class="mt-dot"></div></div>
+    <div class="mt-step active"><div class="mt-day">Día 2–3</div><div class="mt-name">Secciones copy</div><div class="mt-dot"></div></div>
+    <div class="mt-step active"><div class="mt-day">Día 3–4</div><div class="mt-name">Social proof + FAQ</div><div class="mt-dot"></div></div>
+    <div class="mt-step upcoming"><div class="mt-day">Siguiente</div><div class="mt-name">Fase 04: Wireframe</div><div class="mt-dot"></div></div>
+  </div>
+
+  <div class="quote-box reveal">
+    <div class="quote-text">
+      Un visitante decide en <strong>menos de 8 segundos</strong> si confía o no en el consultorio. El headline es la primera y muchas veces la única oportunidad de retenerlo. <strong>No es arte, es ingeniería de conversión.</strong> Cada palabra tiene un trabajo que hacer.
+    </div>
+    <div class="quote-author">— PRINCIPIO DE COPYWRITING · FASE 03 · ODONTOLOGÍA PUCALLPA 2025</div>
+  </div>
+
+  <!-- ══ A: FÓRMULAS DE REDACCIÓN ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">A</div>
+    <div class="sec-info">
+      <div class="sec-tag">Fundamentos de persuasión</div>
+      <h2 class="sec-title">Fórmulas de Copywriting Usadas</h2>
+      <p class="sec-desc">Estas dos fórmulas probadas cientificamente estructuran todo el copy de la landing. No se escribe de forma libre — cada sección sigue un esquema que maximiza la conversión.</p>
+    </div>
+  </div>
+
+  <div class="formula-grid reveal">
+    <!-- AIDA -->
+    <div class="formula-card">
+      <div class="formula-header">
+        <div class="formula-name">AIDA</div>
+        <span class="formula-badge" style="background:var(--amber-l);color:var(--amber-d);">PARA EL HERO Y SERVICIOS</span>
+      </div>
+      <div class="formula-steps">
+        <div class="f-step">
+          <div class="f-letter" style="background:var(--amber-l);color:var(--amber-d);">A</div>
+          <div class="f-content">
+            <div class="f-step-name">ATENCIÓN — Detener el scroll</div>
+            <div class="f-step-desc">El headline debe interrumpir mentalmente al visitante. Hablarle de su problema o deseo más urgente.</div>
+            <div class="f-step-example" style="background:var(--amber-l);border-color:var(--amber);color:var(--amber-d);">"Tu sonrisa perfecta está a una cita de distancia."</div>
+          </div>
+        </div>
+        <div class="f-step">
+          <div class="f-letter" style="background:var(--rust-l);color:var(--rust-d);">I</div>
+          <div class="f-content">
+            <div class="f-step-name">INTERÉS — Mantenerlo leyendo</div>
+            <div class="f-step-desc">Mostrar beneficios relevantes en el subheadline. Responder la pregunta mental: "¿Qué hay aquí para mí?"</div>
+            <div class="f-step-example" style="background:var(--rust-l);border-color:var(--rust);color:var(--rust-d);">"Dentista en Pucallpa sin dolor, con precios claros y cita disponible hoy."</div>
+          </div>
+        </div>
+        <div class="f-step">
+          <div class="f-letter" style="background:var(--forest-l);color:var(--forest-d);">D</div>
+          <div class="f-content">
+            <div class="f-step-name">DESEO — Hacerlo querer el resultado</div>
+            <div class="f-step-desc">Mostrar resultados reales (antes/después, testimonios, estadísticas). El paciente se ve a sí mismo con esa sonrisa.</div>
+            <div class="f-step-example" style="background:var(--forest-l);border-color:var(--forest);color:var(--forest-d);">"Más de 400 pacientes ya confiaron en nosotros. ★★★★★ en Google."</div>
+          </div>
+        </div>
+        <div class="f-step">
+          <div class="f-letter" style="background:var(--navy-l);color:var(--navy-d);">A</div>
+          <div class="f-content">
+            <div class="f-step-name">ACCIÓN — Pedirle que actúe ya</div>
+            <div class="f-step-desc">CTA claro, urgente y específico. Sin ambigüedad. Un solo botón, una sola acción posible.</div>
+            <div class="f-step-example" style="background:var(--navy-l);border-color:var(--navy);color:var(--navy-d);">"💬 Agenda tu cita ahora por WhatsApp — respuesta en minutos"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAS -->
+    <div class="formula-card">
+      <div class="formula-header">
+        <div class="formula-name">PAS</div>
+        <span class="formula-badge" style="background:var(--plum-l);color:var(--plum-d);">PARA URGENCIAS Y DIFERENCIADORES</span>
+      </div>
+      <div class="formula-steps">
+        <div class="f-step">
+          <div class="f-letter" style="background:var(--rust-l);color:var(--rust-d);">P</div>
+          <div class="f-content">
+            <div class="f-step-name">PROBLEMA — Nombrar el dolor</div>
+            <div class="f-step-desc">Articular exactamente el problema que siente el paciente. Cuando lo lees y piensas "¡eso es exactamente lo que me pasa!", el copy funciona.</div>
+            <div class="f-step-example" style="background:var(--rust-l);border-color:var(--rust);color:var(--rust-d);">"¿Postergando ir al dentista por miedo al dolor o porque no sabes cuánto va a costar?"</div>
+          </div>
+        </div>
+        <div class="f-step">
+          <div class="f-letter" style="background:var(--amber-l);color:var(--amber-d);">A</div>
+          <div class="f-content">
+            <div class="f-step-name">AGITAR — Amplificar las consecuencias</div>
+            <div class="f-step-desc">Mostrar qué pasa si NO actúa. El dolor se vuelve urgente. Las caries avanzan, el dinero aumenta, el problema se complica.</div>
+            <div class="f-step-example" style="background:var(--amber-l);border-color:var(--amber);color:var(--amber-d);">"Cada mes que pasa sin revisión, lo que podría resolverse con S/80 puede convertirse en un tratamiento de S/800."</div>
+          </div>
+        </div>
+        <div class="f-step">
+          <div class="f-letter" style="background:var(--teal-l);color:var(--teal-d);">S</div>
+          <div class="f-content">
+            <div class="f-step-name">SOLUCIÓN — Presentarte como la respuesta</div>
+            <div class="f-step-desc">Ofrecer la salida al problema de forma clara y sin riesgo. Reducir la fricción al máximo.</div>
+            <div class="f-step-example" style="background:var(--teal-l);border-color:var(--teal);color:var(--teal-d);">"En nuestra clínica en Pucallpa, la revisión es S/0 — solo vienes y te decimos exactamente qué necesitas y cuánto cuesta. Sin sorpresas."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ B: HEADLINES ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">B</div>
+    <div class="sec-info">
+      <div class="sec-tag">Above the fold · Sección Hero</div>
+      <h2 class="sec-title">Headline Principal + Subheadline</h2>
+      <p class="sec-desc">Se crean 3 variantes del headline principal. Se elige una ganadora basada en los buyer personas de la Fase 01 y los keywords de la Fase 02. Luego se escribe el subheadline que completa el mensaje.</p>
+    </div>
+  </div>
+
+  <div class="headline-section reveal">
+    <div class="hl-header">
+      <div class="hl-header-title">// 3 VARIANTES DE HEADLINE · HERO SECTION</div>
+      <div class="hl-badge">KEYWORD: "dentista Pucallpa"</div>
+    </div>
+    <div class="hl-options">
+
+      <div class="hl-option winner">
+        <div class="hl-option-num">OPCIÓN 01 · GANADORA — BENEFICIO + ANTI-MIEDO</div>
+        <div class="hl-headline">Tu dentista en Pucallpa que trabaja sin dolor y con precios que conoces antes de llegar.</div>
+        <div class="hl-sub">Limpieza, blanqueamiento, ortodoncia e implantes. Cita disponible hoy por WhatsApp en menos de 2 minutos.</div>
+        <div class="hl-why">Contiene keyword principal en posición natural · Ataca los 2 miedos principales (dolor + precio sorpresa) · Urgencia real (hoy) · Canal de contacto explícito (WhatsApp)</div>
+        <div class="hl-winner-badge">★ HEADLINE RECOMENDADO</div>
+      </div>
+
+      <div class="hl-option">
+        <div class="hl-option-num">OPCIÓN 02 · RESULTADO ESPECÍFICO</div>
+        <div class="hl-headline">Recupera tu sonrisa en Pucallpa. Tratamientos dentales desde S/80, sin listas de espera.</div>
+        <div class="hl-sub">Más de 400 pacientes ya confiaron en nosotros. ★★★★★ Agenda ahora y atiéndete hoy mismo.</div>
+        <div class="hl-why">Fuerte en social proof · Precio ancla visible (S/80) · Falta mencionar explícitamente "sin dolor" que es el mayor miedo</div>
+      </div>
+
+      <div class="hl-option">
+        <div class="hl-option-num">OPCIÓN 03 · PROBLEMA/SOLUCIÓN (PAS)</div>
+        <div class="hl-headline">¿Postergando el dentista por miedo o por no saber cuánto costará? Ya no tienes excusa.</div>
+        <div class="hl-sub">Clínica dental en Pucallpa con atención sin dolor, precios fijos y cita el mismo día por WhatsApp.</div>
+        <div class="hl-why">Muy persuasivo para quien ya tiene la necesidad · Puede parecer agresivo para quien aún no la tiene · Mejor como copy de anuncio que como headline de landing</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ C: COPY POR SECCIÓN ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">C</div>
+    <div class="sec-info">
+      <div class="sec-tag">Redacción completa · 8 secciones</div>
+      <h2 class="sec-title">Copy Completo por Sección de la Landing</h2>
+      <p class="sec-desc">Cada bloque de texto de la landing redactado con su copy final, notas de tono y las keywords que debe contener de forma natural para el SEO.</p>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1: HERO -->
+  <div class="copy-block reveal">
+    <div class="cb-header">
+      <div class="cb-num">01</div>
+      <div class="cb-info">
+        <div class="cb-section-name">🦷 Hero / Above the Fold</div>
+        <div class="cb-section-sub">Lo primero que ve el visitante · Decisión de quedarse o irse en 8 segundos</div>
+      </div>
+      <div class="cb-tags">
+        <span class="cb-tag" style="background:var(--amber-l);color:var(--amber-d);">AIDA</span>
+        <span class="cb-tag" style="background:var(--forest-l);color:var(--forest-d);">H1 SEO</span>
+        <span class="cb-tag" style="background:var(--rust-l);color:var(--rust-d);">CRÍTICO</span>
+      </div>
+    </div>
+    <div class="cb-body">
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--amber);">COPY FINAL REDACTADO</div>
+        <div class="copy-text">
+          <strong>H1:</strong> Tu dentista en Pucallpa que trabaja sin dolor y con precios que conoces antes de llegar.<br><br>
+          <strong>Subheadline:</strong> Limpieza, blanqueamiento, ortodoncia e implantes para toda la familia. Agenda tu cita hoy por WhatsApp y te atendemos el mismo día.<br><br>
+          <strong>Micro-copy bajo el CTA:</strong> <em>Sin compromisos · Respuesta en menos de 10 minutos · Lunes a Sábado</em>
+        </div>
+        <div class="copy-note">⭐ El micro-copy debajo del botón elimina objeciones en el momento exacto de la decisión. "Sin compromisos" reduce el riesgo percibido.</div>
+      </div>
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--forest);">NOTAS DE TONO + SEO</div>
+        <div class="copy-text">
+          <strong>Tono:</strong> Directo, cálido, cercano. Tuteo (tú). Como si un amigo dentista te hablara.<br><br>
+          <strong>Keywords incluidas naturalmente:</strong> "dentista en Pucallpa", "sin dolor", "blanqueamiento", "ortodoncia", "cita el mismo día"<br><br>
+          <strong>Evitar:</strong> Lenguaje médico frío · Palabras como "procedimiento", "diagnóstico" · Exceso de tecnicismos · Mayúsculas innecesarias
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: SERVICIOS -->
+  <div class="copy-block reveal">
+    <div class="cb-header">
+      <div class="cb-num">02</div>
+      <div class="cb-info">
+        <div class="cb-section-name">📋 Servicios Principales</div>
+        <div class="cb-section-sub">Cards individuales para cada tratamiento · 6 servicios máximo</div>
+      </div>
+      <div class="cb-tags">
+        <span class="cb-tag" style="background:var(--navy-l);color:var(--navy-d);">H2 + H3</span>
+        <span class="cb-tag" style="background:var(--amber-l);color:var(--amber-d);">BENEFICIO</span>
+      </div>
+    </div>
+    <div class="cb-body">
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--amber);">COPY FINAL — CARDS DE SERVICIOS</div>
+        <div class="copy-text">
+          <strong>H2 de sección:</strong> Tratamientos dentales para toda la familia en Pucallpa<br><br>
+          <strong>🦷 Limpieza Dental</strong><br>
+          Elimina el sarro y previene caries. Ultrasonido profesional con fluorización incluida. <em>Desde S/80.</em><br><br>
+          <strong>✨ Blanqueamiento</strong><br>
+          Recupera el blanco natural de tus dientes en una sola sesión. Resultados visibles desde el primer día. <em>Desde S/280.</em><br><br>
+          <strong>🔧 Restauraciones</strong><br>
+          Caries, fracturas y piezas dañadas. Resinas de última generación que se ven naturales. <em>Desde S/120.</em><br><br>
+          <strong>🌟 Ortodoncia</strong><br>
+          Brackets metálicos, de zafiro o invisibles. Alineamos tu sonrisa sin que afecte tu vida diaria. <em>Desde S/2,500.</em><br><br>
+          <strong>👶 Odontología Infantil</strong><br>
+          Primera visita al dentista sin trauma. Ambiente amigable, dentistas pacientes, niños felices. <em>Desde S/60.</em><br><br>
+          <strong>🚨 Urgencias Dentales</strong><br>
+          Dolor de muela, pieza rota o accidente. Te atendemos el mismo día. Abre 7 días.
+        </div>
+      </div>
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--forest);">REGLA: CARACTERÍSTICA → BENEFICIO</div>
+        <div class="copy-text">
+          <strong>La regla más importante del copy de servicios:</strong><br><br>
+          ❌ <em>Característica:</em> "Usamos ultrasonido Cavitron P20 de última generación"<br>
+          ✅ <em>Beneficio:</em> "Limpieza sin dolor ni irritación, con resultado en 45 minutos"<br><br>
+          ❌ <em>Característica:</em> "Resinas Filtek Z350 nanohíbridas fotopolimerizables"<br>
+          ✅ <em>Beneficio:</em> "La restauración se ve tan natural que ni tú la notas"<br><br>
+          <strong>Fórmula:</strong> [Qué hace] + [Cómo te beneficia] + [Precio ancla]<br><br>
+          Cada card termina con el precio ancla más bajo posible para reducir la barrera de entrada.
+        </div>
+        <div class="copy-note">💡 El precio ancla más bajo ("Desde S/60") hace que todo parezca accesible. Psicología de precio: el visitante compara S/60 con el dolor, no con S/0.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3: USP -->
+  <div class="copy-block reveal">
+    <div class="cb-header">
+      <div class="cb-num">03</div>
+      <div class="cb-info">
+        <div class="cb-section-name">🌟 Diferenciadores / Por qué elegirnos</div>
+        <div class="cb-section-sub">4 razones concretas y verificables para elegir este consultorio</div>
+      </div>
+      <div class="cb-tags">
+        <span class="cb-tag" style="background:var(--teal-l);color:var(--teal-d);">USP</span>
+        <span class="cb-tag" style="background:var(--amber-l);color:var(--amber-d);">CONFIANZA</span>
+      </div>
+    </div>
+    <div class="cb-body">
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--amber);">COPY FINAL — 4 DIFERENCIADORES</div>
+        <div class="copy-text">
+          <strong>H2:</strong> Por qué más de 400 familias de Pucallpa nos eligen<br><br>
+          <strong>🚫 Sin Dolor, de Verdad</strong><br>
+          Usamos anestesia local moderna y técnicas de mínima invasión. Si sientes algo, te decimos antes. Sin sorpresas.<br><br>
+          <strong>📅 Tu Cita, Hoy</strong><br>
+          Escríbenos por WhatsApp ahora y confirmamos tu cita en menos de 10 minutos. No hay lista de espera de semanas.<br><br>
+          <strong>💰 Precios que Ves Antes de Llegar</strong><br>
+          Publicamos nuestros precios porque creemos en la transparencia. Lo que ves aquí es lo que pagas. Punto.<br><br>
+          <strong>🏠 Tecnología Moderna en Pucallpa</strong><br>
+          Equipo de rayos X digital, ultrasonido de última generación y materiales importados. Sin envidiar nada a Lima.
+        </div>
+      </div>
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--forest);">PSICOLOGÍA DETRÁS DE CADA USP</div>
+        <div class="copy-text">
+          <strong>"Sin Dolor, de Verdad"</strong><br>
+          La palabra "de Verdad" es clave. Todos los dentistas dicen que no duele — decir "de verdad" reconoce que el paciente ya escuchó esa promesa antes y no le creyó.<br><br>
+          <strong>"Tu Cita, Hoy"</strong><br>
+          El pronombre "tu" crea personalización. "Hoy" activa la urgencia sin ser agresivo.<br><br>
+          <strong>"Precios que Ves Antes de Llegar"</strong><br>
+          Ataca el miedo #2 directamente: no saber cuánto costará. La frase "Punto" al final muestra seguridad y no deja lugar a dudas.<br><br>
+          <strong>"Sin envidiar nada a Lima"</strong><br>
+          Referencia directa a la inseguridad local de Pucallpa: "¿será tan bueno como ir a Lima?" Esta frase responde esa objeción sin que el paciente la pregunte.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4: SOCIAL PROOF INTRO -->
+  <div class="copy-block reveal">
+    <div class="cb-header">
+      <div class="cb-num">04</div>
+      <div class="cb-info">
+        <div class="cb-section-name">📊 Números y Estadísticas (Social Proof)</div>
+        <div class="cb-section-sub">Cifras concretas que generan credibilidad instantánea</div>
+      </div>
+      <div class="cb-tags">
+        <span class="cb-tag" style="background:var(--plum-l);color:var(--plum-d);">SOCIAL PROOF</span>
+        <span class="cb-tag" style="background:var(--amber-l);color:var(--amber-d);">CREDIBILIDAD</span>
+      </div>
+    </div>
+    <div class="cb-body">
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--amber);">COPY DE LOS NÚMEROS</div>
+        <div class="copy-text">
+          <strong>H2:</strong> Números que hablan por nosotros<br><br>
+          Los 4 números con su etiqueta (ver cards abajo):<br><br>
+          • <strong>+400</strong> → Pacientes atendidos este año<br>
+          • <strong>4.9★</strong> → Calificación promedio en Google<br>
+          • <strong>+8 años</strong> → De experiencia en Pucallpa<br>
+          • <strong>mismo día</strong> → Para el 90% de las citas<br><br>
+          <strong>Micro-copy bajo los números:</strong><br>
+          <em>"Datos verificados en nuestro perfil de Google My Business — puedes revisar las reseñas reales de nuestros pacientes."</em>
+        </div>
+        <div class="copy-note">⚠ IMPORTANTE: Solo usar números reales del consultorio. Si aún no tiene esos números, comenzar con los que sí tiene y crecer gradualmente. Los números falsos destruyen la confianza cuando el paciente llega.</div>
+      </div>
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--forest);">POR QUÉ LOS NÚMEROS FUNCIONAN</div>
+        <div class="copy-text">
+          Los números concretos son más creíbles que las afirmaciones vagas:<br><br>
+          ❌ "Muchos años de experiencia" → Vago<br>
+          ✅ "+8 años atendiendo en Pucallpa" → Específico<br><br>
+          ❌ "Miles de pacientes satisfechos" → Exagerado e increíble<br>
+          ✅ "+400 pacientes este año" → Creíble y verificable<br><br>
+          ❌ "Alta calificación" → Sin impacto<br>
+          ✅ "4.9★ en 87 reseñas de Google" → Con fuente verificable<br><br>
+          <strong>La especificidad genera confianza.</strong> Un número imperfecto como "4.9★" es más creíble que "5 estrellas perfectas".
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ D: SOCIAL PROOF ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">D</div>
+    <div class="sec-info">
+      <div class="sec-tag">Prueba social</div>
+      <h2 class="sec-title">Social Proof: Estadísticas + Testimonios</h2>
+      <p class="sec-desc">El 88% de los consumidores confía en las reseñas online tanto como en una recomendación personal. Los testimonios son la sección que más impacto tiene en la decisión final.</p>
+    </div>
+  </div>
+
+  <!-- Stats cards -->
+  <div class="proof-stats reveal">
+    <div class="proof-card">
+      <div class="proof-num" style="color:var(--amber);">+400</div>
+      <div class="proof-label">Pacientes<br>atendidos este año</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num" style="color:var(--gold);">4.9★</div>
+      <div class="proof-label">Calificación en<br>Google (87 reseñas)</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num" style="color:var(--teal);">+8</div>
+      <div class="proof-label">Años de experiencia<br>en Pucallpa</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-num" style="color:var(--forest);">90%</div>
+      <div class="proof-label">De citas confirmadas<br>el mismo día</div>
+    </div>
+  </div>
+
+  <!-- Testimonios modelo -->
+  <div style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-d);display:flex;align-items:center;gap:8px;margin-bottom:20px;" class="reveal">
+    <span style="width:14px;height:1.5px;background:var(--amber-d);display:block;"></span>
+    MODELOS DE TESTIMONIOS — ESTRUCTURA + COPY REAL
+  </div>
+  <div class="testimonial-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Llegué con un dolor de muela terrible a las 10am. A las 11am ya estaba atendida y <strong>ni sentí la anestesia.</strong> Increíble. Ya traje a mis tres hijos también."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--amber-l);">👩</div>
+        <div>
+          <div class="testi-name">María C.</div>
+          <div class="testi-role">Profesora · Callería, Pucallpa</div>
+          <div class="testi-verified">✓ Reseña verificada Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Me hice el blanqueamiento para mi boda y quedé impresionado con el resultado. <strong>Me mostraron los precios desde el principio</strong>, sin sorpresas. Muy recomendado."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--navy-l);">👨</div>
+        <div>
+          <div class="testi-name">Carlos R.</div>
+          <div class="testi-role">Comerciante · Yarinacocha</div>
+          <div class="testi-verified">✓ Reseña verificada Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Mi hija de 6 años entró llorando y salió pidiendo <strong>volver la próxima semana.</strong> La doctora es una santa. Por fin un dentista que entiende a los niños."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--forest-l);">👩‍👧</div>
+        <div>
+          <div class="testi-name">Rosa M.</div>
+          <div class="testi-role">Madre · Manantay, Pucallpa</div>
+          <div class="testi-verified">✓ Reseña verificada Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estructura de testimonio ideal -->
+  <div class="copy-block reveal">
+    <div class="cb-header">
+      <div class="cb-num">05</div>
+      <div class="cb-info">
+        <div class="cb-section-name">📐 Estructura del Testimonio Perfecto</div>
+        <div class="cb-section-sub">Guía para recopilar y redactar testimonios que conviertan</div>
+      </div>
+      <div class="cb-tags">
+        <span class="cb-tag" style="background:var(--plum-l);color:var(--plum-d);">GUÍA</span>
+      </div>
+    </div>
+    <div class="cb-body">
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--amber);">ANATOMÍA DEL TESTIMONIO IDEAL</div>
+        <div class="copy-text">
+          <strong>1. El antes (problema):</strong> ¿Qué problema tenía antes de venir?<br>
+          <em>"Llegué con miedo al dolor..."</em><br><br>
+          <strong>2. La experiencia (proceso):</strong> ¿Cómo fue la atención?<br>
+          <em>"Me explicaron todo antes de empezar..."</em><br><br>
+          <strong>3. El resultado (transformación):</strong> ¿Qué cambió?<br>
+          <em>"Ahora mi sonrisa es completamente diferente..."</em><br><br>
+          <strong>4. La recomendación (CTA implícito):</strong><br>
+          <em>"Se los recomiendo a todos mis amigos de Pucallpa."</em><br><br>
+          <strong>Datos del autor siempre:</strong> Nombre real + foto + barrio/distrito de Pucallpa + cargo o situación (madre, profesora, comerciante)
+        </div>
+      </div>
+      <div class="cb-col">
+        <div class="cb-col-label" style="color:var(--forest);">CÓMO RECOPILAR TESTIMONIOS REALES</div>
+        <div class="copy-text">
+          <strong>Método 1 — Post-cita WhatsApp:</strong><br>
+          Al día siguiente de la cita, enviar mensaje: "Hola [nombre], ¿cómo te fue con el tratamiento? Nos ayudaría mucho si puedes dejar una reseña en Google. ¡Gracias! 🙏" + link directo a Google Reviews.<br><br>
+          <strong>Método 2 — Preguntas guía:</strong><br>
+          "¿Qué fue lo que más te gustó de tu visita?" → Luego pedir permiso para publicar la respuesta.<br><br>
+          <strong>Método 3 — Captura en consultorio:</strong><br>
+          Tableta/teléfono en recepción con link a Google Reviews. El paciente sale feliz → reseña caliente en el momento.<br><br>
+          <strong>Meta:</strong> 50+ reseñas de Google antes del lanzamiento de la landing.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ E: BENEFICIOS VS CARACTERÍSTICAS ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">E</div>
+    <div class="sec-info">
+      <div class="sec-tag">El error más común del copy dental</div>
+      <h2 class="sec-title">Beneficios vs Características — Tabla Completa</h2>
+      <p class="sec-desc">Los pacientes no compran tecnología ni procedimientos — compran resultados y emociones. Esta tabla transforma cada característica del consultorio en un beneficio que conecta emocionalmente.</p>
+    </div>
+  </div>
+
+  <table class="benefits-table reveal">
+    <thead><tr>
+      <th>Característica técnica</th>
+      <th>Beneficio para el paciente</th>
+      <th>Emoción activada</th>
+      <th>Dónde usarlo en la LP</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="feature-text">Anestesia local tópica + infiltrativa</td>
+        <td class="benefit-text">No sentirás nada durante el procedimiento. Ni el pinchazo de la aguja.</td>
+        <td class="emotion-text">Alivio · Eliminación del miedo</td>
+        <td style="font-size:.72rem;color:var(--muted);">Hero + Diferenciadores</td>
+      </tr>
+      <tr>
+        <td class="feature-text">Radiografías digitales de baja radiación</td>
+        <td class="benefit-text">Diagnóstico exacto en segundos, sin esperar revelados. Radiación mínima, seguro para toda la familia.</td>
+        <td class="emotion-text">Seguridad · Modernidad</td>
+        <td style="font-size:.72rem;color:var(--muted);">USP · Tecnología</td>
+      </tr>
+      <tr>
+        <td class="feature-text">Sistema de blanqueamiento LED + gel</td>
+        <td class="benefit-text">Dientes hasta 8 tonos más blancos en una sola sesión. Sales del consultorio con otra sonrisa.</td>
+        <td class="emotion-text">Vanidad positiva · Transformación</td>
+        <td style="font-size:.72rem;color:var(--muted);">Card blanqueamiento</td>
+      </tr>
+      <tr>
+        <td class="feature-text">Resinas nanohíbridas fotopolimerizables</td>
+        <td class="benefit-text">La restauración tiene el color exacto de tu diente. Ni tú ni nadie sabrá que tuviste una caries ahí.</td>
+        <td class="emotion-text">Orgullo · Naturalidad</td>
+        <td style="font-size:.72rem;color:var(--muted);">Card restauraciones</td>
+      </tr>
+      <tr>
+        <td class="feature-text">Brackets de zafiro policristalino</td>
+        <td class="benefit-text">Corriges tu sonrisa sin que nadie note que llevas ortodoncia. Ideal para adultos que trabajan.</td>
+        <td class="emotion-text">Discreción · Confianza social</td>
+        <td style="font-size:.72rem;color:var(--muted);">Card ortodoncia</td>
+      </tr>
+      <tr>
+        <td class="feature-text">Consultorio infantil con decoración temática</td>
+        <td class="benefit-text">Tu hijo entra con miedo y sale queriendo volver. Primera visita sin trauma que dura de por vida.</td>
+        <td class="emotion-text">Alivio parental · Ternura</td>
+        <td style="font-size:.72rem;color:var(--muted);">Card odontopediatría</td>
+      </tr>
+      <tr>
+        <td class="feature-text">Implantes de titanio grado médico</td>
+        <td class="benefit-text">Recuperas una pieza dental que dura décadas. Muerdes, sonríes y hablas igual que antes.</td>
+        <td class="emotion-text">Recuperación · Normalidad</td>
+        <td style="font-size:.72rem;color:var(--muted);">Card implantes</td>
+      </tr>
+      <tr>
+        <td class="feature-text">Esterilización en autoclave clase B</td>
+        <td class="benefit-text">Todo el instrumental es completamente estéril. Tu salud y la de tu familia siempre protegidas.</td>
+        <td class="emotion-text">Seguridad · Higiene</td>
+        <td style="font-size:.72rem;color:var(--muted);">Sección de confianza</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ F: CTAs ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">F</div>
+    <div class="sec-info">
+      <div class="sec-tag">Llamadas a la acción</div>
+      <h2 class="sec-title">CTA Principal y Secundarios</h2>
+      <p class="sec-desc">El texto del botón importa tanto como el diseño. "Enviar" convierte mucho menos que "Agenda mi cita ahora". Aquí están todos los CTAs de la landing con su psicología.</p>
+    </div>
+  </div>
+
+  <div class="cta-variants reveal">
+    <div class="cta-variant primary">
+      <div class="cta-variant-label">CTA PRINCIPAL · HERO</div>
+      <button class="cta-button-sim" style="background:#25D366;color:white;">💬 Agenda mi cita ahora</button>
+      <div class="cta-micro">Micro-copy: <em>Sin compromisos · Respuesta en &lt;10 min · Lun–Sáb</em></div>
+      <div class="cta-psychology"><strong>Psicología:</strong> Verbo en primera persona ("mi cita") crea apropiación. "Ahora" activa urgencia sin presión. Ícono WhatsApp = canal esperado.</div>
+    </div>
+    <div class="cta-variant">
+      <div class="cta-variant-label">CTA SECUNDARIO · SERVICIOS</div>
+      <button class="cta-button-sim" style="background:var(--teal);color:white;">Quiero este tratamiento →</button>
+      <div class="cta-micro">Aparece en cada card de servicio. Dirige al WhatsApp con mensaje pre-escrito.</div>
+      <div class="cta-psychology"><strong>Psicología:</strong> "Quiero" es afirmativo y personal. La flecha → indica progreso, no fin. Aparece DESPUÉS de leer el beneficio específico.</div>
+    </div>
+    <div class="cta-variant">
+      <div class="cta-variant-label">CTA FORMULARIO · FONDO</div>
+      <button class="cta-button-sim" style="background:var(--ink2);color:white;">Reservar mi primera cita</button>
+      <div class="cta-micro">Abre el formulario inline. Campos: Nombre + Teléfono + Servicio + Día preferido.</div>
+      <div class="cta-psychology"><strong>Psicología:</strong> "Primera cita" reduce compromiso percibido. No dice "contratar" ni "comprar". Solo una primera visita, sin presión.</div>
+    </div>
+  </div>
+
+  <!-- Tabla CTAs completa -->
+  <table class="benefits-table reveal">
+    <thead><tr>
+      <th>Sección</th>
+      <th>Texto del botón</th>
+      <th>Texto secundario / micro-copy</th>
+      <th>Canal destino</th>
+      <th>Psicología activada</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td style="font-weight:700;">Hero</td>
+        <td><em>"💬 Agenda mi cita ahora"</em></td>
+        <td style="font-size:.72rem;color:var(--muted);">Sin compromisos · &lt;10 min respuesta</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;">WhatsApp</td>
+        <td style="font-size:.72rem;color:var(--muted);">Urgencia + bajo riesgo</td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;">Cada servicio</td>
+        <td><em>"Quiero este tratamiento →"</em></td>
+        <td style="font-size:.72rem;color:var(--muted);">Cita disponible hoy</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;">WhatsApp</td>
+        <td style="font-size:.72rem;color:var(--muted);">Apropiación + especificidad</td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;">Testimonios</td>
+        <td><em>"Reservar mi primera cita"</em></td>
+        <td style="font-size:.72rem;color:var(--muted);">Solo nombre + teléfono</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;">Formulario</td>
+        <td style="font-size:.72rem;color:var(--muted);">Bajo compromiso + momentum</td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;">Urgencias</td>
+        <td><em>"🚨 Tengo una urgencia"</em></td>
+        <td style="font-size:.72rem;color:var(--muted);">Atendemos hoy mismo</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;">Llamada + WhatsApp</td>
+        <td style="font-size:.72rem;color:var(--muted);">Dolor inmediato → solución inmediata</td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;">Flotante móvil</td>
+        <td><em>"💬" (solo ícono)</em></td>
+        <td style="font-size:.72rem;color:var(--muted);">Burbuja siempre visible</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;">WhatsApp</td>
+        <td style="font-size:.72rem;color:var(--muted);">Frictionless · Un toque</td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;">CTA Final</td>
+        <td><em>"Da el primer paso hoy"</em></td>
+        <td style="font-size:.72rem;color:var(--muted);">Tu sonrisa empieza aquí</td>
+        <td style="font-family:var(--font-mono);font-size:.7rem;">WhatsApp + Tel.</td>
+        <td style="font-size:.72rem;color:var(--muted);">Viaje, no transacción</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ G: FAQ ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">G</div>
+    <div class="sec-info">
+      <div class="sec-tag">Preguntas frecuentes estratégicas</div>
+      <h2 class="sec-title">FAQ Estratégico — 8 Preguntas</h2>
+      <p class="sec-desc">El FAQ no es solo servicio al cliente — es SEO y conversión. Cada pregunta responde una objeción real del paciente y contiene keywords long tail que rankean en Google.</p>
+    </div>
+  </div>
+
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <div class="faq-q">
+        <div class="faq-icon" style="background:var(--rust-l);color:var(--rust);">😰</div>
+        <div>
+          <div class="faq-question">¿Duele ir al dentista?</div>
+        </div>
+        <span class="faq-intent" style="background:var(--amber-l);color:var(--amber-d);">Miedo #1</span>
+      </div>
+      <div class="faq-answer">
+        <strong>No.</strong> Usamos anestesia local moderna que adormece completamente la zona antes de cualquier procedimiento. La gran mayoría de nuestros pacientes describen la experiencia como completamente sin dolor. Si en algún momento sientes algo, levanta la mano y paramos. Tu comodidad es lo primero.
+        <span class="faq-kw">KW: "duele dentista"</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <div class="faq-icon" style="background:var(--amber-l);color:var(--amber-d);">💰</div>
+        <div>
+          <div class="faq-question">¿Cuánto cuesta una limpieza dental en Pucallpa?</div>
+        </div>
+        <span class="faq-intent" style="background:var(--forest-l);color:var(--forest-d);">Long tail SEO</span>
+      </div>
+      <div class="faq-answer">
+        La limpieza dental profesional con ultrasonido tiene un costo de <strong>S/80 a S/120</strong>, dependiendo del estado de tu dentadura. Incluye fluorización y una revisión completa sin costo adicional. Aceptamos Yape, Plin, efectivo y tarjetas.
+        <span class="faq-kw">KW: "cuánto cuesta limpieza dental Pucallpa"</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <div class="faq-icon" style="background:var(--navy-l);color:var(--navy);">📅</div>
+        <div>
+          <div class="faq-question">¿Cómo puedo agendar una cita?</div>
+        </div>
+        <span class="faq-intent" style="background:var(--navy-l);color:var(--navy-d);">Conversión directa</span>
+      </div>
+      <div class="faq-answer">
+        <strong>Por WhatsApp al [número] en menos de 2 minutos.</strong> Escríbenos tu nombre, el servicio que necesitas y el día que prefieres. Te confirmamos la cita en menos de 10 minutos. También puedes llamarnos o llenar el formulario de esta página. Atendemos de lunes a sábado.
+        <span class="faq-kw">KW: "agendar cita dentista Pucallpa"</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <div class="faq-icon" style="background:var(--teal-l);color:var(--teal);">✨</div>
+        <div>
+          <div class="faq-question">¿Cuánto tiempo dura el blanqueamiento dental?</div>
+        </div>
+        <span class="faq-intent" style="background:var(--forest-l);color:var(--forest-d);">Long tail SEO</span>
+      </div>
+      <div class="faq-answer">
+        El blanqueamiento en consultorio dura <strong>aproximadamente 90 minutos</strong> en una sola sesión. Los resultados duran entre 1 y 3 años dependiendo de tus hábitos (café, tabaco, vino). Te damos plantillas personalizadas para mantenimiento en casa sin costo adicional.
+        <span class="faq-kw">KW: "blanqueamiento dental Pucallpa duración"</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <div class="faq-icon" style="background:var(--plum-l);color:var(--plum);">👶</div>
+        <div>
+          <div class="faq-question">¿Atienden a niños? ¿Desde qué edad?</div>
+        </div>
+        <span class="faq-intent" style="background:var(--amber-l);color:var(--amber-d);">Audiencia clave</span>
+      </div>
+      <div class="faq-answer">
+        Sí, <strong>desde los 3 años</strong>. Tenemos área pediátrica especializada con ambiente amigable para que la primera visita al dentista sea una experiencia positiva. Nuestros dentistas tienen formación en odontología infantil. Los niños salen queriendo volver — es lo que más nos enorgullece.
+        <span class="faq-kw">KW: "dentista niños Pucallpa"</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <div class="faq-icon" style="background:var(--gold-l);color:var(--gold);">🦴</div>
+        <div>
+          <div class="faq-question">¿Qué es un implante dental y cuánto cuesta?</div>
+        </div>
+        <span class="faq-intent" style="background:var(--forest-l);color:var(--forest-d);">Long tail SEO</span>
+      </div>
+      <div class="faq-answer">
+        Un implante dental es un tornillo de titanio que se coloca en el hueso y reemplaza una pieza perdida de forma permanente. Se ve, se siente y funciona exactamente como un diente natural. <strong>El costo en nuestra clínica es de S/2,000 a S/4,000</strong> por pieza, con facilidades de pago en cuotas. Dura décadas con cuidados básicos.
+        <span class="faq-kw">KW: "implantes dentales Pucallpa precio"</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <div class="faq-icon" style="background:var(--forest-l);color:var(--forest);">💳</div>
+        <div>
+          <div class="faq-question">¿Aceptan Yape, Plin o pago en cuotas?</div>
+        </div>
+        <span class="faq-intent" style="background:var(--navy-l);color:var(--navy-d);">Objeción práctica</span>
+      </div>
+      <div class="faq-answer">
+        Sí. Aceptamos <strong>Yape, Plin, efectivo, tarjetas de débito y crédito (Visa, Mastercard)</strong>. Para tratamientos mayores como ortodoncia e implantes, ofrecemos planes de pago en cuotas sin interés acordados directamente en el consultorio. Habla con nuestra recepcionista para el plan que mejor se adapte a ti.
+        <span class="faq-kw">KW: "dentista que acepte Yape Pucallpa"</span>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <div class="faq-icon" style="background:var(--rust-l);color:var(--rust);">🚨</div>
+        <div>
+          <div class="faq-question">Tengo un dolor de muela urgente, ¿puedo ir hoy?</div>
+        </div>
+        <span class="faq-intent" style="background:var(--rust-l);color:var(--rust-d);">Urgencia alta</span>
+      </div>
+      <div class="faq-answer">
+        <strong>Sí, absolutamente.</strong> Reservamos espacios todos los días para urgencias dentales. Escríbenos por WhatsApp ahora indicando que tienes dolor y te damos la primera cita disponible del día. No tienes que aguantar el dolor — el alivio está a un mensaje de distancia.
+        <span class="faq-kw">KW: "dolor de muela urgente Pucallpa"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <!-- ══ H: PASOS ══ -->
+  <div class="sec-header reveal">
+    <div class="sec-num">H</div>
+    <div class="sec-info">
+      <div class="sec-tag">Proceso día a día</div>
+      <h2 class="sec-title">Etapas Detalladas de la Fase de Copywriting</h2>
+      <p class="sec-desc">Cada día de los 3–5 días de esta fase con entregables concretos, herramientas y criterios de aprobación.</p>
+    </div>
+  </div>
+
+  <div class="steps-list reveal">
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--amber-l);color:var(--amber-d);">01</div></div>
+      <div class="step-content">
+        <div class="step-label">Preparación · 2h · Día 1</div>
+        <div class="step-title">Leer la "Biblia SEO" de la Fase 02 y los buyer personas</div>
+        <div class="step-desc">Antes de escribir una sola palabra, absorber completamente la investigación previa. El copy nace de los datos, no de la inspiración.</div>
+        <div class="step-detail">
+          <strong>Qué revisar antes de empezar:</strong><br>
+          · Documento de buyer personas (¿Cómo habla María? ¿Qué le preocupa a Carlos?)<br>
+          · Tabla de keywords (¿Cuáles son las 5 keywords que DEBEN aparecer en el H1 y H2?)<br>
+          · USP aprobado en la Fase 01 (este es el eje de todo el copy)<br>
+          · Reseñas reales de Google del consultorio (el lenguaje de los pacientes es el mejor copy)
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--amber-l);color:var(--amber-d);">Día 1</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">2 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--rust-l);color:var(--rust-d);">02</div></div>
+      <div class="step-content">
+        <div class="step-label">Headlines · 3h · Día 1</div>
+        <div class="step-title">Escribir 3 variantes de headline y elegir la ganadora</div>
+        <div class="step-desc">El headline es el 80% del resultado. Si no detiene al visitante en los primeros 3 segundos, el resto del copy no importa.</div>
+        <div class="step-detail">
+          <strong>Proceso para crear el headline ganador:</strong><br>
+          1. Escribir 10 headlines sin filtro (lluvia de ideas pura)<br>
+          2. Filtrar a 3 mejores basándose en: keyword incluida + beneficio claro + anti-miedo<br>
+          3. Mostrar las 3 opciones al cliente (o equipo) sin explicación → el que más "detiene" es el ganador<br>
+          4. Validar con ChatGPT: "¿Este headline hablaría directamente a una madre de familia de Pucallpa que tiene miedo al dentista?"
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--rust-l);color:var(--rust-d);">Día 1</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">3 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--forest-l);color:var(--forest-d);">03</div></div>
+      <div class="step-content">
+        <div class="step-label">Secciones principales · 4h · Día 2</div>
+        <div class="step-title">Redactar Hero, Servicios, Diferenciadores y Estadísticas</div>
+        <div class="step-desc">Las 4 secciones que el visitante leerá primero. Deben estar listas y aprobadas antes de escribir el resto.</div>
+        <div class="step-detail">
+          <strong>Orden de redacción recomendado:</strong><br>
+          1. Hero completo (H1 + subheadline + micro-copy CTA) · 45 min<br>
+          2. Cards de 6 servicios (nombre + beneficio + precio) · 60 min<br>
+          3. 4 diferenciadores con psicología detrás · 45 min<br>
+          4. 4 estadísticas con el cliente (confirmar números reales) · 30 min<br>
+          → Revisión total + ajustes · 60 min
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--forest-l);color:var(--forest-d);">Día 2</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">4 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--navy-l);color:var(--navy-d);">04</div></div>
+      <div class="step-content">
+        <div class="step-label">Social proof + FAQ · 3h · Día 3</div>
+        <div class="step-title">Recopilar o redactar testimonios y escribir las 8 preguntas del FAQ</div>
+        <div class="step-desc">El FAQ es la sección que más resuelve objeciones y la que más rankea en búsquedas de preguntas (long tail). No saltársela.</div>
+        <div class="step-detail">
+          <strong>Para el FAQ:</strong><br>
+          · Usar AnswerThePublic con "dentista Pucallpa" → extraer las 8 preguntas con más búsquedas<br>
+          · Cada respuesta debe tener mínimo 60 palabras (para SEO) y máximo 120 (para legibilidad)<br>
+          · Cada respuesta incluye al menos 1 keyword de la Fase 02 de forma natural<br>
+          · Primera oración de cada respuesta = respuesta directa (Google la usa en featured snippets)
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--navy-l);color:var(--navy-d);">Día 3</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">3 horas</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-bubble" style="background:var(--plum-l);color:var(--plum-d);">05</div></div>
+      <div class="step-content">
+        <div class="step-label">Revisión y aprobación · 2h · Día 4–5</div>
+        <div class="step-title">Auditoría de copy completa + aprobación del cliente</div>
+        <div class="step-desc">Antes de entregar a diseño, el copy debe pasar por una auditoría completa de conversión, SEO y aprobación del cliente.</div>
+        <div class="step-detail">
+          <strong>Checklist de auditoría de copy:</strong><br>
+          · ¿La keyword principal aparece en H1, primer párrafo y al menos 3 H2?<br>
+          · ¿Cada sección tiene exactamente 1 CTA claro?<br>
+          · ¿Se usó el tuteo (tú) de forma consistente en todo el copy?<br>
+          · ¿Todas las estadísticas son verificables y reales?<br>
+          · ¿Los testimonios tienen nombre, foto y barrio de Pucallpa?<br>
+          · ¿El FAQ responde las 5 objeciones más comunes con keywords incluidas?<br>
+          → Presentar al cliente para aprobación final antes de pasar a Fase 04
+        </div>
+      </div>
+      <div class="step-meta-col">
+        <span class="step-badge" style="background:var(--plum-l);color:var(--plum-d);">Día 4–5</span>
+        <span class="step-badge" style="background:var(--bg2);color:var(--muted);">2 horas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="divider-line"></div>
+  <div style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-d);display:flex;align-items:center;gap:8px;margin-bottom:20px;" class="reveal">
+    <span style="width:14px;height:1.5px;background:var(--amber-d);display:block;"></span>
+    CHECKLIST — FASE 03 COMPLETADA CUANDO TODOS ESTOS ÍTEMS ESTÁN MARCADOS
+  </div>
+  <div class="checklist-final reveal">
+    <div class="cf-header">
+      <div class="cf-title">Checklist de Cierre — Fase 03: Copywriting & Contenido</div>
+      <div class="cf-progress">12 / 12 items para avanzar a Fase 04</div>
+    </div>
+    <div class="cf-items">
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Headline principal elegido de 3 variantes</div><div class="cf-item-sub">Con keyword, beneficio y anti-miedo incluidos</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Subheadline y micro-copy del Hero redactados</div><div class="cf-item-sub">Máximo 25 palabras el subheadline</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Copy de 6 servicios (beneficio + precio ancla)</div><div class="cf-item-sub">Sin jerga técnica · Con precio visible</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">4 diferenciadores con psicología redactados</div><div class="cf-item-sub">Verificables y únicos para este consultorio</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">4 estadísticas confirmadas con el cliente</div><div class="cf-item-sub">Números reales y verificables</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Mínimo 3 testimonios reales con foto y barrio</div><div class="cf-item-sub">Con nombre, servicio y reseña verificada</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Tabla beneficios vs características completa</div><div class="cf-item-sub">Cada servicio traducido a beneficio emocional</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">CTAs redactados para cada sección</div><div class="cf-item-sub">Con micro-copy que elimina objeciones</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">8 preguntas del FAQ con respuestas completas</div><div class="cf-item-sub">Con keywords incluidas · 60–120 palabras por respuesta</div></div></div>
+      <div class="cf-item"><div class="cf-check done">✓</div><div><div class="cf-item-text">Keywords de Fase 02 integradas naturalmente</div><div class="cf-item-sub">Sin keyword stuffing · Lectura fluida</div></div></div>
+      <div class="cf-item"><div class="cf-check pending">✓</div><div><div class="cf-item-text">Auditoría de copy completada (checklist interno)</div><div class="cf-item-sub">Tono consistente · Sin tecnicismos · CTAs claros</div></div></div>
+      <div class="cf-item"><div class="cf-check pending">✓</div><div><div class="cf-item-text">Copy completo aprobado por el cliente</div><div class="cf-item-sub">Antes de entregar a diseño (Fase 04)</div></div></div>
+    </div>
+  </div>
+
+  <!-- DELIVERABLE -->
+  <div class="deliverable-box reveal">
+    <div>
+      <div class="del-label">Entregables de la Fase 03</div>
+      <div class="del-title">¿Qué recibes al terminar esta fase?</div>
+      <div class="del-items">
+        <div class="del-item"><div class="del-dot"></div>Documento de copy completo (todas las secciones)</div>
+        <div class="del-item"><div class="del-dot"></div>3 variantes de headline con análisis y ganadora seleccionada</div>
+        <div class="del-item"><div class="del-dot"></div>Copy de 6 servicios con precios y beneficios</div>
+        <div class="del-item"><div class="del-dot"></div>4 diferenciadores con psicología documentada</div>
+        <div class="del-item"><div class="del-dot"></div>3+ testimonios modelo estructurados y verificados</div>
+        <div class="del-item"><div class="del-dot"></div>8 preguntas FAQ con respuestas optimizadas para SEO</div>
+        <div class="del-item"><div class="del-dot"></div>Tabla completa de CTAs por sección con micro-copy</div>
+        <div class="del-item"><div class="del-dot"></div>Tabla beneficios vs características (8 servicios)</div>
+      </div>
+    </div>
+    <div class="del-right">
+      <div class="del-time-card">
+        <div class="del-time-label">Duración total de la fase</div>
+        <div class="del-time-val">3–5 días hábiles</div>
+      </div>
+      <div class="del-time-card">
+        <div class="del-time-label">Horas de trabajo estimadas</div>
+        <div class="del-time-val">14–18 horas</div>
+      </div>
+      <div class="del-time-card">
+        <div class="del-time-label">Revisiones con el cliente</div>
+        <div class="del-time-val">2 rondas incluidas</div>
+      </div>
+      <div class="del-time-card" style="background:var(--plum-l);border-color:rgba(107,45,94,.15);">
+        <div class="del-time-label">Siguiente fase</div>
+        <div class="del-time-val" style="color:var(--plum-d);">Fase 04 → Wireframe</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="doc-footer">
+  <a class="footer-prev" href="fase-02-investigacion-seo-keywords.html">‹ FASE 02: Investigación SEO</a>
+  <div class="footer-info">FASE 03 / 10 · COPYWRITING & CONTENIDO · ODONTOLOGÍA PUCALLPA 2025</div>
+  <a class="footer-next" href="fase-04-wireframe-arquitectura-visual.html">SIGUIENTE → FASE 04 ›</a>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*40);
+  });
+},{threshold:.07,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+document.querySelectorAll('.step-item').forEach((item,i)=>{
+  item.style.cssText=`opacity:0;transform:translateX(-10px);transition:opacity .4s ease ${i*.07}s,transform .4s ease ${i*.07}s`;
+  const o=new IntersectionObserver(en=>{
+    if(en[0].isIntersecting){item.style.opacity='1';item.style.transform='translateX(0)';}
+  },{threshold:.08});
+  o.observe(item);
+});
+
+document.querySelectorAll('.faq-item').forEach((item,i)=>{
+  item.style.cssText=`opacity:0;transform:translateY(8px);transition:opacity .35s ease ${i*.05}s,transform .35s ease ${i*.05}s`;
+  const o=new IntersectionObserver(en=>{
+    if(en[0].isIntersecting){item.style.opacity='1';item.style.transform='translateY(0)';}
+  },{threshold:.1});
+  o.observe(item);
+});
+
+document.querySelectorAll('.benefits-table tbody tr').forEach((row,i)=>{
+  row.style.cssText=`opacity:0;transform:translateY(6px);transition:opacity .3s ease ${i*.04}s,transform .3s ease ${i*.04}s`;
+  const o=new IntersectionObserver(en=>{
+    if(en[0].isIntersecting){row.style.opacity='1';row.style.transform='translateY(0)';}
+  },{threshold:.1});
+  o.observe(row);
+});
+</script>
+</body>
+</html>

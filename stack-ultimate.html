@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack Ultimate — Landing Pages 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root {
+  --bg: #030308;
+  --surface: #0d0d1a;
+  --surface2: #12121f;
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.15);
+  --text: #e8e8f0;
+  --muted: #5a5a7a;
+  --accent-cyan: #0EA5E9;
+  --accent-purple: #6D28D9;
+  --accent-green: #10B981;
+  --accent-orange: #F97316;
+  --accent-pink: #F43F5E;
+  --accent-yellow: #FACC15;
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ─── CANVAS PARTICLES ─── */
+#canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ─── SCANLINES OVERLAY ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ─── NAV ─── */
+.stack-nav-legacy {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  padding: 16px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(3,3,8,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+}
+.nav-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  padding: 4px 12px;
+  border-radius: 100px;
+  animation: pulse-border 2s ease infinite;
+}
+.nav-links {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: rgba(232,232,240,0.78);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: white; border-color: var(--border-hover); }
+@keyframes pulse-border {
+  0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  50% { box-shadow: 0 0 0 4px rgba(16,185,129,0.1); }
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 48px 60px;
+  overflow: hidden;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(14,165,233,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,165,233,0.06) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+}
+.hero-glow-1 {
+  background: radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%);
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+}
+.hero-glow-2 {
+  background: radial-gradient(circle, rgba(109,40,217,0.1) 0%, transparent 70%);
+  bottom: -200px; right: -100px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s ease both;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--accent-cyan);
+  opacity: 0.5;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 9rem);
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  margin-bottom: 8px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-title .line1 { color: var(--text); }
+.hero-title .line2 {
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 50%, var(--accent-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title .line3 { color: var(--text); opacity: 0.25; }
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 540px;
+  line-height: 1.7;
+  margin: 20px auto 40px;
+  font-weight: 300;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  animation: fadeUp 0.7s 0.3s ease both;
+  margin-bottom: 48px;
+}
+.hero-stat-item {
+  text-align: center;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.hero-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  animation: fadeUp 1s 0.8s ease both;
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--accent-cyan), transparent);
+  animation: scrollAnim 2s ease infinite;
+}
+@keyframes scrollAnim {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+
+/* ─── SECTIONS ─── */
+section {
+  position: relative;
+  z-index: 10;
+  padding: 80px 48px;
+}
+
+.section-header {
+  margin-bottom: 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-number {
+  font-family: var(--font-display);
+  font-size: 6rem;
+  line-height: 1;
+  opacity: 0.04;
+  position: absolute;
+  top: 40px; right: 48px;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-tag::before {
+  content: '';
+  width: 20px; height: 1.5px;
+  background: currentColor;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+/* ─── CATEGORY LABEL ─── */
+.cat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 24px;
+  margin-top: 48px;
+}
+
+/* ─── TOOL CARDS GRID ─── */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.tools-grid.wide {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  cursor: default;
+}
+.tool-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), var(--card-glow, rgba(14,165,233,0.08)) 0%, transparent 60%);
+}
+.tool-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.tool-card:hover::before { opacity: 1; }
+
+.tool-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.tool-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.tool-price {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 3px 8px;
+  border-radius: 100px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.price-free { border-color: rgba(16,185,129,0.3); color: var(--accent-green); }
+.price-paid { border-color: rgba(249,115,22,0.3); color: var(--accent-orange); }
+.price-freemium { border-color: rgba(14,165,233,0.3); color: var(--accent-cyan); }
+
+.tool-name {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.tool-url {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.tool-desc {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.tool-tag {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+/* ─── TIER BADGES ─── */
+.tier-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 900;
+  font-family: var(--font-mono);
+}
+
+/* ─── HERO CARD (special large card) ─── */
+.tool-card.hero-card {
+  grid-column: span 2;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+  padding: 32px;
+}
+
+/* ─── STACK FLOW SECTION ─── */
+.flow-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.flow-pipeline {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 48px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.flow-step {
+  flex: 1;
+  min-width: 160px;
+  padding: 24px 20px;
+  position: relative;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.flow-step:last-child { border-right: none; }
+.flow-step:hover { background: rgba(255,255,255,0.02); }
+
+.flow-step-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+  opacity: 0.06;
+  margin-bottom: -8px;
+}
+.flow-step-icon { font-size: 1.6rem; margin-bottom: 12px; }
+.flow-step-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.flow-step-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.flow-step-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.flow-tool-pill {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  display: inline-block;
+  width: fit-content;
+}
+
+.flow-arrow {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px; height: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  z-index: 1;
+  color: var(--muted);
+}
+
+/* ─── COMPARISON TABLE ─── */
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.compare-table th {
+  background: rgba(255,255,255,0.04);
+  padding: 14px 20px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.compare-table th:first-child { border-radius: 0; }
+.compare-table td {
+  padding: 14px 20px;
+  font-size: 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  vertical-align: middle;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+.compare-table td:first-child {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.dot-yes { color: var(--accent-green); font-size: 1rem; }
+.dot-no { color: var(--muted); font-size: 1rem; }
+.dot-partial { color: var(--accent-yellow); font-size: 1rem; }
+
+/* ─── COST BREAKDOWN ─── */
+.cost-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 32px;
+}
+.cost-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cost-card-header {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.cost-card-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.cost-total {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+}
+.cost-items {
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cost-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+.cost-item-name { color: var(--muted); }
+.cost-item-price {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.04);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── GLOW COLORS PER CATEGORY ─── */
+.cyan-glow { --card-glow: rgba(14,165,233,0.1); }
+.purple-glow { --card-glow: rgba(109,40,217,0.1); }
+.green-glow { --card-glow: rgba(16,185,129,0.1); }
+.orange-glow { --card-glow: rgba(249,115,22,0.1); }
+.pink-glow { --card-glow: rgba(244,63,94,0.1); }
+.yellow-glow { --card-glow: rgba(250,204,21,0.1); }
+
+/* ─── DIVIDER ─── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0 48px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  position: relative;
+  z-index: 10;
+  padding: 48px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.footer-text {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.footer-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+.footer-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  animation: blink 1.5s ease infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+}
+
+@media (max-width: 768px) {
+  .stack-nav-legacy { padding: 14px 20px; }
+  section { padding: 60px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .tool-card.hero-card { grid-column: span 1; }
+  .cost-grid { grid-template-columns: 1fr; }
+  .flow-pipeline { flex-direction: column; }
+  .flow-step { border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- NAV -->
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+
+  <div class="hero-eyebrow">Stack Definitivo para Landing Pages</div>
+
+  <div class="hero-title">
+    <div class="line1">LANDING</div>
+    <div class="line2">PAGES</div>
+    <div class="line3">LEVEL: PRO</div>
+  </div>
+
+  <p class="hero-sub">
+    El stack completo que diferencia una landing común de una que posiciona en Google, carga en 1 segundo y convierte visitantes en clientes reales.
+  </p>
+
+  <div class="hero-stats">
+    <div class="hero-stat-item">
+      <div class="hero-stat-num" style="color:var(--accent-cyan)">38</div>
+      <div class="hero-stat-label">Herramientas</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num" style="color:var(--accent-purple)">8</div>
+      <div class="hero-stat-label">Categorías</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num" style="color:var(--accent-green)">~$40</div>
+      <div class="hero-stat-label">Costo/mes</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num" style="color:var(--accent-orange)">100%</div>
+      <div class="hero-stat-label">Diferenciador</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PIPELINE / FLUJO DE TRABAJO
+══════════════════════════════════════════════════════════ -->
+<section class="flow-section reveal">
+  <div class="section-number">00</div>
+  <div class="section-tag" style="color:var(--accent-cyan)">FLUJO DE TRABAJO</div>
+  <div class="section-title">DEL BRIEFING AL DEPLOY</div>
+
+  <div class="flow-pipeline">
+    <div class="flow-step">
+      <div class="flow-step-num">01</div>
+      <div class="flow-step-icon">🎨</div>
+      <div class="flow-step-label">Diseño</div>
+      <div class="flow-step-title">Wireframe & UI</div>
+      <div class="flow-step-tools">
+        <span class="flow-tool-pill" style="border-color:rgba(14,165,233,0.2);color:var(--accent-cyan)">Figma</span>
+        <span class="flow-tool-pill" style="border-color:rgba(109,40,217,0.2);color:var(--accent-purple)">v0.dev</span>
+        <span class="flow-tool-pill">Framer AI</span>
+      </div>
+      <div class="flow-arrow">›</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">02</div>
+      <div class="flow-step-icon">⚛️</div>
+      <div class="flow-step-label">Desarrollo</div>
+      <div class="flow-step-title">Código & Componentes</div>
+      <div class="flow-step-tools">
+        <span class="flow-tool-pill" style="border-color:rgba(14,165,233,0.2);color:var(--accent-cyan)">Next.js 15</span>
+        <span class="flow-tool-pill" style="border-color:rgba(16,185,129,0.2);color:var(--accent-green)">Tailwind v4</span>
+        <span class="flow-tool-pill">shadcn/ui</span>
+        <span class="flow-tool-pill">Cursor AI</span>
+      </div>
+      <div class="flow-arrow">›</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">03</div>
+      <div class="flow-step-icon">✨</div>
+      <div class="flow-step-label">Animaciones</div>
+      <div class="flow-step-title">Motion & 3D</div>
+      <div class="flow-step-tools">
+        <span class="flow-tool-pill" style="border-color:rgba(250,204,21,0.2);color:var(--accent-yellow)">GSAP</span>
+        <span class="flow-tool-pill" style="border-color:rgba(244,63,94,0.2);color:var(--accent-pink)">Three.js</span>
+        <span class="flow-tool-pill">Lenis</span>
+        <span class="flow-tool-pill">Aceternity</span>
+      </div>
+      <div class="flow-arrow">›</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">04</div>
+      <div class="flow-step-icon">📋</div>
+      <div class="flow-step-label">Conversión</div>
+      <div class="flow-step-title">Leads & Forms</div>
+      <div class="flow-step-tools">
+        <span class="flow-tool-pill" style="border-color:rgba(16,185,129,0.2);color:var(--accent-green)">RHF + Zod</span>
+        <span class="flow-tool-pill">Resend</span>
+        <span class="flow-tool-pill">Supabase</span>
+        <span class="flow-tool-pill">Cal.com</span>
+      </div>
+      <div class="flow-arrow">›</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">05</div>
+      <div class="flow-step-icon">🔍</div>
+      <div class="flow-step-label">SEO</div>
+      <div class="flow-step-title">Posicionamiento</div>
+      <div class="flow-step-tools">
+        <span class="flow-tool-pill" style="border-color:rgba(249,115,22,0.2);color:var(--accent-orange)">next-seo</span>
+        <span class="flow-tool-pill">Schema.org</span>
+        <span class="flow-tool-pill">Sitemap</span>
+        <span class="flow-tool-pill">GSC</span>
+      </div>
+      <div class="flow-arrow">›</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">06</div>
+      <div class="flow-step-icon">📊</div>
+      <div class="flow-step-label">Analytics</div>
+      <div class="flow-step-title">Datos & Calor</div>
+      <div class="flow-step-tools">
+        <span class="flow-tool-pill" style="border-color:rgba(14,165,233,0.2);color:var(--accent-cyan)">GA4</span>
+        <span class="flow-tool-pill">Clarity</span>
+        <span class="flow-tool-pill">GTM</span>
+        <span class="flow-tool-pill">PostHog</span>
+      </div>
+      <div class="flow-arrow">›</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">07</div>
+      <div class="flow-step-icon">🚀</div>
+      <div class="flow-step-label">Deploy</div>
+      <div class="flow-step-title">Publicación</div>
+      <div class="flow-step-tools">
+        <span class="flow-tool-pill" style="border-color:rgba(16,185,129,0.2);color:var(--accent-green)">Vercel</span>
+        <span class="flow-tool-pill">Cloudflare</span>
+        <span class="flow-tool-pill">GitHub CI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CAT 1 — IA
+══════════════════════════════════════════════════════════ -->
+<section class="reveal">
+  <div class="section-number">01</div>
+  <div class="section-tag" style="color:var(--accent-cyan)">CATEGORÍA 01</div>
+  <div class="section-title">IA PARA CREAR RÁPIDO</div>
+
+  <div class="cat-label" style="background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.2);color:var(--accent-cyan)">
+    ⚡ Reducen el tiempo de desarrollo un 70%
+  </div>
+
+  <div class="tools-grid wide">
+    <div class="tool-card cyan-glow hero-card">
+      <div class="tier-badge" style="background:rgba(14,165,233,0.15);color:var(--accent-cyan);border:1px solid rgba(14,165,233,0.3)">★1</div>
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(14,165,233,0.1);font-size:1.6rem;">🖱️</div>
+        <span class="tool-price price-paid">$20/mes</span>
+      </div>
+      <div class="tool-name" style="font-size:1.2rem;">Cursor</div>
+      <div class="tool-url">cursor.com</div>
+      <div class="tool-desc">Editor de código con IA que entiende todo tu repositorio. Autocompleta módulos completos, refactoriza, explica y corrige. Es la diferencia entre 8 horas de trabajo y 2 horas.</div>
+      <span class="tool-tag" style="background:rgba(14,165,233,0.08);color:var(--accent-cyan)">ESENCIAL #1</span>
+    </div>
+    <div class="tool-card cyan-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(109,40,217,0.1)">🧩</div>
+        <span class="tool-price price-freemium">Free/$20</span>
+      </div>
+      <div class="tool-name">v0 by Vercel</div>
+      <div class="tool-url">v0.dev</div>
+      <div class="tool-desc">Genera componentes React + Tailwind production-ready desde texto. Describe el componente y lo tienes listo en 30 segundos.</div>
+      <span class="tool-tag" style="background:rgba(109,40,217,0.08);color:var(--accent-purple)">UI GENERATIVA</span>
+    </div>
+    <div class="tool-card cyan-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(16,185,129,0.1)">🤖</div>
+        <span class="tool-price price-freemium">Free/$30</span>
+      </div>
+      <div class="tool-name">Framer AI</div>
+      <div class="tool-url">framer.com</div>
+      <div class="tool-desc">Diseña y publica landing pages con animaciones desde instrucciones en texto. No-code con resultados de nivel agencia.</div>
+      <span class="tool-tag" style="background:rgba(16,185,129,0.08);color:var(--accent-green)">NO-CODE PRO</span>
+    </div>
+    <div class="tool-card cyan-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(249,115,22,0.1)">💬</div>
+        <span class="tool-price price-paid">$20/mes</span>
+      </div>
+      <div class="tool-name">Claude / ChatGPT</div>
+      <div class="tool-url">claude.ai / chatgpt.com</div>
+      <div class="tool-desc">Generan copy persuasivo, headlines, estructura SEO, FAQ estratégico y todo el contenido de la landing en minutos.</div>
+      <span class="tool-tag" style="background:rgba(249,115,22,0.08);color:var(--accent-orange)">COPYWRITING IA</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CAT 2 — FRAMEWORK + ESTILOS
+══════════════════════════════════════════════════════════ -->
+<section class="reveal">
+  <div class="section-number">02</div>
+  <div class="section-tag" style="color:var(--accent-purple)">CATEGORÍA 02</div>
+  <div class="section-title">FRAMEWORK & ESTILOS</div>
+
+  <div class="cat-label" style="background:rgba(109,40,217,0.08);border:1px solid rgba(109,40,217,0.2);color:var(--accent-purple)">
+    🏗️ La base sólida que Google premia con ranking
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card purple-glow hero-card">
+      <div class="tier-badge" style="background:rgba(0,0,0,0.5);color:white;border:1px solid rgba(255,255,255,0.2)">▲</div>
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(255,255,255,0.06)">▲</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name" style="font-size:1.2rem;">Next.js 15</div>
+      <div class="tool-url">nextjs.org</div>
+      <div class="tool-desc">El framework #1 para landing pages profesionales. SSR nativo = Google indexa todo. App Router + Server Components = carga ultrarrápida. Integración perfecta con Vercel.</div>
+      <span class="tool-tag" style="background:rgba(255,255,255,0.05);color:white;">FRAMEWORK #1 PARA SEO</span>
+    </div>
+    <div class="tool-card purple-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(56,189,248,0.1)">🌊</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Tailwind CSS v4</div>
+      <div class="tool-url">tailwindcss.com</div>
+      <div class="tool-desc">Utility-first CSS. Diseñas 3x más rápido, el CSS resultante pesa menos de 10kb. v4 con motor en Rust = 100x más rápido de compilar.</div>
+      <span class="tool-tag" style="background:rgba(56,189,248,0.08);color:#38BDF8">ESTILOS</span>
+    </div>
+    <div class="tool-card purple-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(255,255,255,0.06)">🧱</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">shadcn/ui</div>
+      <div class="tool-url">ui.shadcn.com</div>
+      <div class="tool-desc">Componentes accesibles y personalizables. El código es tuyo (no una caja negra). Botones, modales, formularios en segundos.</div>
+      <span class="tool-tag" style="background:rgba(255,255,255,0.05);color:white;">COMPONENTES BASE</span>
+    </div>
+    <div class="tool-card purple-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(14,165,233,0.1)">⚡</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Astro 5</div>
+      <div class="tool-url">astro.build</div>
+      <div class="tool-desc">Alternativa ultra ligera si la LP no necesita mucho JS. 0 JavaScript por defecto = Score 100 en PageSpeed garantizado.</div>
+      <span class="tool-tag" style="background:rgba(249,115,22,0.08);color:var(--accent-orange)">ALTERNATIVA RÁPIDA</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CAT 3 — ANIMACIONES
+══════════════════════════════════════════════════════════ -->
+<section class="reveal">
+  <div class="section-number">03</div>
+  <div class="section-tag" style="color:var(--accent-yellow)">CATEGORÍA 03</div>
+  <div class="section-title">ANIMACIONES & 3D</div>
+
+  <div class="cat-label" style="background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.2);color:var(--accent-yellow)">
+    🏆 Lo que hace que nadie olvide tu landing
+  </div>
+
+  <div class="tools-grid wide">
+    <div class="tool-card yellow-glow hero-card">
+      <div class="tier-badge" style="background:rgba(250,204,21,0.15);color:var(--accent-yellow);border:1px solid rgba(250,204,21,0.3)">★</div>
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(250,204,21,0.1);font-size:1.5rem;">⚡</div>
+        <span class="tool-price price-freemium">Free/Club</span>
+      </div>
+      <div class="tool-name" style="font-size:1.2rem;">GSAP + ScrollTrigger</div>
+      <div class="tool-url">gsap.com</div>
+      <div class="tool-desc">El estándar de oro de las animaciones web. Sincroniza cualquier elemento con el scroll del usuario. Textos que se escriben solos, secciones que aparecen con física, timelines complejos. Lo que ves en sitios Awwwards está hecho con esto.</div>
+      <span class="tool-tag" style="background:rgba(250,204,21,0.08);color:var(--accent-yellow)">ANIMACIÓN #1 DEL MUNDO</span>
+    </div>
+    <div class="tool-card yellow-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(244,63,94,0.1)">🌐</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Three.js</div>
+      <div class="tool-url">threejs.org</div>
+      <div class="tool-desc">Gráficos 3D en el navegador. El hero de tu landing puede tener una esfera 3D animada, partículas o modelos 3D del producto. Lo que Apple hace, tú también puedes.</div>
+      <span class="tool-tag" style="background:rgba(244,63,94,0.08);color:var(--accent-pink)">3D / WEBGL</span>
+    </div>
+    <div class="tool-card yellow-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(16,185,129,0.1)">🌀</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Lenis</div>
+      <div class="tool-url">lenis.dev</div>
+      <div class="tool-desc">Smooth scroll de nivel cinematográfico. El scroll se siente fluido como una app nativa. Se sincroniza perfectamente con GSAP y Three.js.</div>
+      <span class="tool-tag" style="background:rgba(16,185,129,0.08);color:var(--accent-green)">SCROLL FLUIDO</span>
+    </div>
+    <div class="tool-card yellow-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(109,40,217,0.1)">💜</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Framer Motion</div>
+      <div class="tool-url">motion.dev</div>
+      <div class="tool-desc">Animaciones declarativas en React. Entrance animations, transiciones entre páginas, gestos táctiles. El más fácil de integrar con Next.js.</div>
+      <span class="tool-tag" style="background:rgba(109,40,217,0.08);color:var(--accent-purple)">REACT ANIMATIONS</span>
+    </div>
+    <div class="tool-card yellow-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(14,165,233,0.1)">🎭</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Aceternity UI</div>
+      <div class="tool-url">ui.aceternity.com</div>
+      <div class="tool-desc">Componentes animados premium: Spotlight effect, Tracing Beam, Card 3D tilt, Animated tooltip. Copy & paste y listo.</div>
+      <span class="tool-tag" style="background:rgba(14,165,233,0.08);color:var(--accent-cyan)">COMPONENTES PRO</span>
+    </div>
+    <div class="tool-card yellow-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(249,115,22,0.1)">✨</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Magic UI</div>
+      <div class="tool-url">magicui.design</div>
+      <div class="tool-desc">Shimmer buttons, Meteors, Particles, Globe 3D, Marquee. Efectos visuales únicos que no se ven en todas las webs. Diferenciación inmediata.</div>
+      <span class="tool-tag" style="background:rgba(249,115,22,0.08);color:var(--accent-orange)">EFECTOS ÚNICOS</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CAT 4 — FORMULARIOS Y CONVERSIÓN
+══════════════════════════════════════════════════════════ -->
+<section class="reveal">
+  <div class="section-number">04</div>
+  <div class="section-tag" style="color:var(--accent-green)">CATEGORÍA 04</div>
+  <div class="section-title">FORMULARIOS & LEADS</div>
+
+  <div class="cat-label" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);color:var(--accent-green)">
+    💰 Sin captura de leads, la landing no sirve de nada
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card green-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(16,185,129,0.1)">📋</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">React Hook Form</div>
+      <div class="tool-url">react-hook-form.com</div>
+      <div class="tool-desc">El mejor manejo de formularios en React. Sin re-renders innecesarios, validación en tiempo real, el más rápido del ecosistema.</div>
+      <span class="tool-tag" style="background:rgba(16,185,129,0.08);color:var(--accent-green)">FORMULARIOS</span>
+    </div>
+    <div class="tool-card green-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(14,165,233,0.1)">🛡️</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Zod</div>
+      <div class="tool-url">zod.dev</div>
+      <div class="tool-desc">Validación de datos con TypeScript. Define el esquema una vez, valida en cliente y servidor. Mensajes de error perfectos automáticamente.</div>
+      <span class="tool-tag" style="background:rgba(14,165,233,0.08);color:var(--accent-cyan)">VALIDACIÓN</span>
+    </div>
+    <div class="tool-card green-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(249,115,22,0.1)">📧</div>
+        <span class="tool-price price-freemium">Free/$20</span>
+      </div>
+      <div class="tool-name">Resend</div>
+      <div class="tool-url">resend.com</div>
+      <div class="tool-desc">Envía email cuando llega un lead. API moderna, 100 emails/día gratis. El cliente recibe la notificación al instante. Setup en 5 minutos.</div>
+      <span class="tool-tag" style="background:rgba(249,115,22,0.08);color:var(--accent-orange)">EMAIL LEADS</span>
+    </div>
+    <div class="tool-card green-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(16,185,129,0.1)">🗄️</div>
+        <span class="tool-price price-freemium">Free/$25</span>
+      </div>
+      <div class="tool-name">Supabase</div>
+      <div class="tool-url">supabase.com</div>
+      <div class="tool-desc">Guarda los leads en una tabla PostgreSQL. El cliente tiene un panel para ver todos sus leads en tiempo real sin saber programar.</div>
+      <span class="tool-tag" style="background:rgba(16,185,129,0.08);color:var(--accent-green)">BASE DE DATOS LEADS</span>
+    </div>
+    <div class="tool-card green-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(109,40,217,0.1)">📅</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Cal.com</div>
+      <div class="tool-url">cal.com</div>
+      <div class="tool-desc">Botón "Agendar cita" embebido en la landing. El cliente final reserva directamente sin pasar por WhatsApp. Conversión directa = más clientes.</div>
+      <span class="tool-tag" style="background:rgba(109,40,217,0.08);color:var(--accent-purple)">BOOKING</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CAT 5 — SEO
+══════════════════════════════════════════════════════════ -->
+<section class="reveal">
+  <div class="section-number">05</div>
+  <div class="section-tag" style="color:var(--accent-orange)">CATEGORÍA 05</div>
+  <div class="section-title">SEO TÉCNICO</div>
+
+  <div class="cat-label" style="background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);color:var(--accent-orange)">
+    🔍 Sin SEO, la landing existe pero nadie la encuentra
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card orange-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(249,115,22,0.1)">🏷️</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">next-seo</div>
+      <div class="tool-url">github.com/garmeeh/next-seo</div>
+      <div class="tool-desc">Configura Title, Meta description, Open Graph y Twitter Cards en una sola línea. Todo el SEO básico en minutos.</div>
+      <span class="tool-tag" style="background:rgba(249,115,22,0.08);color:var(--accent-orange)">META TAGS</span>
+    </div>
+    <div class="tool-card orange-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(250,204,21,0.1)">📊</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Schema.org / JSON-LD</div>
+      <div class="tool-url">schema.org</div>
+      <div class="tool-desc">Rich snippets en Google: estrellas, preguntas FAQ expandibles, precios visibles en resultados. Aumenta el CTR hasta 30%.</div>
+      <span class="tool-tag" style="background:rgba(250,204,21,0.08);color:var(--accent-yellow)">RICH SNIPPETS</span>
+    </div>
+    <div class="tool-card orange-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(16,185,129,0.1)">🗺️</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">next-sitemap</div>
+      <div class="tool-url">npmjs.com/package/next-sitemap</div>
+      <div class="tool-desc">Genera sitemap.xml y robots.txt automáticamente en el build. Google indexa todas las páginas desde el día 1.</div>
+      <span class="tool-tag" style="background:rgba(16,185,129,0.08);color:var(--accent-green)">INDEXACIÓN</span>
+    </div>
+    <div class="tool-card orange-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(249,115,22,0.1)">🌩️</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Cloudflare</div>
+      <div class="tool-url">cloudflare.com</div>
+      <div class="tool-desc">CDN global + SSL + caché + protección DDoS gratis. La landing carga rápido en Lima, Pucallpa y cualquier ciudad del mundo.</div>
+      <span class="tool-tag" style="background:rgba(249,115,22,0.08);color:var(--accent-orange)">CDN GLOBAL</span>
+    </div>
+    <div class="tool-card orange-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(14,165,233,0.1)">🔎</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Google Search Console</div>
+      <div class="tool-url">search.google.com/search-console</div>
+      <div class="tool-desc">Monitorea posición real, clicks, impresiones y páginas indexadas. La única fuente de verdad del SEO orgánico de Google.</div>
+      <span class="tool-tag" style="background:rgba(14,165,233,0.08);color:var(--accent-cyan)">MONITOREO SEO</span>
+    </div>
+    <div class="tool-card orange-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(109,40,217,0.1)">📈</div>
+        <span class="tool-price price-paid">$120/mes</span>
+      </div>
+      <div class="tool-name">Ahrefs / SEMrush</div>
+      <div class="tool-url">ahrefs.com / semrush.com</div>
+      <div class="tool-desc">Keyword research avanzado. Encuentra las palabras exactas que busca tu cliente en Pucallpa antes de escribir una sola línea de código.</div>
+      <span class="tool-tag" style="background:rgba(109,40,217,0.08);color:var(--accent-purple)">KEYWORD RESEARCH</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CAT 6 — ANALYTICS
+══════════════════════════════════════════════════════════ -->
+<section class="reveal">
+  <div class="section-number">06</div>
+  <div class="section-tag" style="color:var(--accent-pink)">CATEGORÍA 06</div>
+  <div class="section-title">ANALYTICS & COMPORTAMIENTO</div>
+
+  <div class="cat-label" style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.2);color:var(--accent-pink)">
+    👁️ Ve exactamente qué hace cada usuario en tu landing
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card pink-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(249,115,22,0.1)">📊</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Google Analytics 4</div>
+      <div class="tool-url">analytics.google.com</div>
+      <div class="tool-desc">Tráfico, sesiones, conversiones, fuentes, países. Estándar global que se integra con Google Ads para optimizar campañas.</div>
+      <span class="tool-tag" style="background:rgba(249,115,22,0.08);color:var(--accent-orange)">ESTÁNDAR GLOBAL</span>
+    </div>
+    <div class="tool-card pink-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(14,165,233,0.1)">🔥</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Microsoft Clarity</div>
+      <div class="tool-url">clarity.microsoft.com</div>
+      <div class="tool-desc">Grabaciones de sesiones reales + mapas de calor. Ve exactamente dónde hacen clic, dónde se atoran y por qué no convierten.</div>
+      <span class="tool-tag" style="background:rgba(14,165,233,0.08);color:var(--accent-cyan)">HEATMAPS GRATIS</span>
+    </div>
+    <div class="tool-card pink-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(16,185,129,0.1)">🏷️</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Google Tag Manager</div>
+      <div class="tool-url">tagmanager.google.com</div>
+      <div class="tool-desc">Un solo snippet en el código. Agrega y quita scripts (GA4, Pixel, Clarity) sin tocar el código. Indispensable para clientes que cambian cosas.</div>
+      <span class="tool-tag" style="background:rgba(16,185,129,0.08);color:var(--accent-green)">GESTIÓN SCRIPTS</span>
+    </div>
+    <div class="tool-card pink-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(244,63,94,0.1)">🦔</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">PostHog</div>
+      <div class="tool-url">posthog.com</div>
+      <div class="tool-desc">Analytics + heatmaps + feature flags + A/B testing todo en uno. Open source, self-hostable. Alternativa a Mixpanel sin pagar $400/mes.</div>
+      <span class="tool-tag" style="background:rgba(244,63,94,0.08);color:var(--accent-pink)">TODO EN UNO</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CAT 7 — DEPLOY
+══════════════════════════════════════════════════════════ -->
+<section class="reveal">
+  <div class="section-number">07</div>
+  <div class="section-tag" style="color:var(--accent-cyan)">CATEGORÍA 07</div>
+  <div class="section-title">DEPLOY & INFRAESTRUCTURA</div>
+
+  <div class="tools-grid">
+    <div class="tool-card cyan-glow hero-card">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(255,255,255,0.06);font-size:1.5rem;">▲</div>
+        <span class="tool-price price-freemium">Free/$20</span>
+      </div>
+      <div class="tool-name" style="font-size:1.1rem;">Vercel</div>
+      <div class="tool-url">vercel.com</div>
+      <div class="tool-desc">El mejor hosting para Next.js. Deploy en 30 segundos con cada push a GitHub. Preview automático por Pull Request. CDN global en 100+ ciudades. SSL automático.</div>
+      <span class="tool-tag" style="background:rgba(255,255,255,0.05);color:white;">DEPLOY #1 PARA NEXT.JS</span>
+    </div>
+    <div class="tool-card cyan-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(249,115,22,0.1)">🌩️</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">Cloudflare</div>
+      <div class="tool-url">cloudflare.com</div>
+      <div class="tool-desc">CDN + DNS + SSL + Firewall gratis. Protege y acelera cualquier landing. Conecta tu dominio aquí y el resultado es instantáneo.</div>
+      <span class="tool-tag" style="background:rgba(249,115,22,0.08);color:var(--accent-orange)">CDN + PROTECCIÓN</span>
+    </div>
+    <div class="tool-card cyan-glow">
+      <div class="tool-card-top">
+        <div class="tool-icon" style="background:rgba(16,185,129,0.1)">🐙</div>
+        <span class="tool-price price-free">Gratis</span>
+      </div>
+      <div class="tool-name">GitHub</div>
+      <div class="tool-url">github.com</div>
+      <div class="tool-desc">Control de versiones + CI/CD + backup automático de todo. Conecta con Vercel para deploy automático. Estándar absoluto de la industria.</div>
+      <span class="tool-tag" style="background:rgba(16,185,129,0.08);color:var(--accent-green)">VERSIONES + CI/CD</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TABLA COMPARATIVA
+══════════════════════════════════════════════════════════ -->
+<section class="reveal">
+  <div class="section-number">08</div>
+  <div class="section-tag" style="color:var(--accent-purple)">COMPARATIVA</div>
+  <div class="section-title">TU STACK VS LA COMPETENCIA</div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Característica</th>
+        <th>WordPress + Elementor</th>
+        <th>Wix / Squarespace</th>
+        <th style="color:var(--accent-cyan)">Tu Stack (Next.js)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>PageSpeed Score (móvil)</td>
+        <td style="color:#ef4444">30–50 / 100</td>
+        <td style="color:#f97316">50–70 / 100</td>
+        <td style="color:var(--accent-green)"><b>90–100 / 100</b></td>
+      </tr>
+      <tr>
+        <td>SEO Técnico Real</td>
+        <td><span class="dot-partial">◐</span> Plugins necesarios</td>
+        <td><span class="dot-partial">◐</span> Limitado</td>
+        <td><span class="dot-yes">●</span> <b>Completo y nativo</b></td>
+      </tr>
+      <tr>
+        <td>Animaciones Awwwards</td>
+        <td><span class="dot-no">○</span> No posible</td>
+        <td><span class="dot-no">○</span> No posible</td>
+        <td><span class="dot-yes">●</span> <b>GSAP + Three.js</b></td>
+      </tr>
+      <tr>
+        <td>Control total del código</td>
+        <td><span class="dot-partial">◐</span> Parcial</td>
+        <td><span class="dot-no">○</span> Cero</td>
+        <td><span class="dot-yes">●</span> <b>100%</b></td>
+      </tr>
+      <tr>
+        <td>Costo mensual hosting</td>
+        <td style="color:#ef4444">$10–50/mes</td>
+        <td style="color:#ef4444">$16–49/mes</td>
+        <td style="color:var(--accent-green)"><b>$0 (Vercel gratis)</b></td>
+      </tr>
+      <tr>
+        <td>Integraciones IA</td>
+        <td><span class="dot-no">○</span> Casi imposible</td>
+        <td><span class="dot-no">○</span> No</td>
+        <td><span class="dot-yes">●</span> <b>Nativo (Vercel AI SDK)</b></td>
+      </tr>
+      <tr>
+        <td>Tiempo de carga (LCP)</td>
+        <td style="color:#ef4444">&gt; 4 segundos</td>
+        <td style="color:#f97316">2–4 segundos</td>
+        <td style="color:var(--accent-green)"><b>&lt; 1.5 segundos</b></td>
+      </tr>
+      <tr>
+        <td>Precio para el cliente final</td>
+        <td style="color:#f97316">$300–600</td>
+        <td style="color:#f97316">$200–500</td>
+        <td style="color:var(--accent-cyan)"><b>$600–1,500 (premium)</b></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     COSTOS
+══════════════════════════════════════════════════════════ -->
+<section class="reveal">
+  <div class="section-number">09</div>
+  <div class="section-tag" style="color:var(--accent-green)">INVERSIÓN REAL</div>
+  <div class="section-title">CUÁNTO CUESTA EL STACK</div>
+
+  <div class="cost-grid">
+    <div class="cost-card">
+      <div class="cost-card-header">
+        <div class="cost-card-title" style="color:var(--accent-green)">✦ STACK MÍNIMO (ARRANCAR HOY)</div>
+        <div class="cost-total" style="color:var(--accent-green)">$20/mes</div>
+      </div>
+      <div class="cost-items">
+        <div class="cost-item"><span class="cost-item-name">Next.js + Tailwind + shadcn</span><span class="cost-item-price" style="color:var(--accent-green)">$0</span></div>
+        <div class="cost-item"><span class="cost-item-name">Framer Motion + Lenis</span><span class="cost-item-price" style="color:var(--accent-green)">$0</span></div>
+        <div class="cost-item"><span class="cost-item-name">Aceternity UI + Magic UI</span><span class="cost-item-price" style="color:var(--accent-green)">$0</span></div>
+        <div class="cost-item"><span class="cost-item-name">React Hook Form + Zod</span><span class="cost-item-price" style="color:var(--accent-green)">$0</span></div>
+        <div class="cost-item"><span class="cost-item-name">Resend (100 emails/día)</span><span class="cost-item-price" style="color:var(--accent-green)">$0</span></div>
+        <div class="cost-item"><span class="cost-item-name">next-seo + Sitemap + Schema</span><span class="cost-item-price" style="color:var(--accent-green)">$0</span></div>
+        <div class="cost-item"><span class="cost-item-name">GA4 + Clarity + GTM</span><span class="cost-item-price" style="color:var(--accent-green)">$0</span></div>
+        <div class="cost-item"><span class="cost-item-name">Vercel + Cloudflare + GitHub</span><span class="cost-item-price" style="color:var(--accent-green)">$0</span></div>
+        <div class="cost-item"><span class="cost-item-name">Cursor AI (el único pago)</span><span class="cost-item-price" style="color:var(--accent-orange)">$20</span></div>
+      </div>
+    </div>
+
+    <div class="cost-card">
+      <div class="cost-card-header">
+        <div class="cost-card-title" style="color:var(--accent-cyan)">★ STACK COMPLETO PRO</div>
+        <div class="cost-total" style="color:var(--accent-cyan)">$60/mes</div>
+      </div>
+      <div class="cost-items">
+        <div class="cost-item"><span class="cost-item-name">Todo del stack mínimo</span><span class="cost-item-price" style="color:var(--accent-green)">$20</span></div>
+        <div class="cost-item"><span class="cost-item-name">GSAP Club (ScrollTrigger pro)</span><span class="cost-item-price" style="color:var(--accent-orange)">$15</span></div>
+        <div class="cost-item"><span class="cost-item-name">v0.dev (componentes ilimitados)</span><span class="cost-item-price" style="color:var(--accent-orange)">$20</span></div>
+        <div class="cost-item"><span class="cost-item-name">Supabase (leads + dashboard)</span><span class="cost-item-price" style="color:var(--accent-orange)">$0–25</span></div>
+        <div class="cost-item"><span class="cost-item-name">Resend Pro (emails ilimitados)</span><span class="cost-item-price" style="color:var(--accent-orange)">$20</span></div>
+        <div class="cost-item" style="border-top:1px solid var(--border);padding-top:10px;margin-top:8px;">
+          <span class="cost-item-name" style="font-weight:600;color:var(--text)">ROI real: cobras $800–1,200 por LP</span>
+          <span class="cost-item-price" style="color:var(--accent-cyan)">20x ROI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">STACK LANDING PAGES 2025–2026 · PUCALLPA, PERÚ</div>
+  <div class="footer-badge">
+    <div class="footer-dot"></div>
+    <span style="color:var(--accent-green)">TODAS LAS HERRAMIENTAS ACTIVAS Y VERIFICADAS</span>
+  </div>
+  <div class="footer-text">38 TOOLS · 8 CATEGORÍAS · ~$20–60/MES</div>
+</footer>
+
+<script>
+// ─── CANVAS PARTICLES ───
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+const count = 80;
+
+for (let i = 0; i < count; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    size: Math.random() * 1.5 + 0.3,
+    color: ['#0EA5E9','#6D28D9','#10B981','#F97316'][Math.floor(Math.random()*4)],
+    opacity: Math.random() * 0.6 + 0.1
+  });
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.opacity;
+    ctx.fill();
+  });
+  // Draw connections
+  ctx.globalAlpha = 1;
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i+1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(14,165,233,${0.03 * (1 - dist/100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// ─── SCROLL REVEAL ───
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 50);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Stagger tool cards
+document.querySelectorAll('.tool-card').forEach((card, i) => {
+  card.style.transitionDelay = (i % 6) * 0.05 + 's';
+  card.classList.add('reveal');
+  revealObserver.observe(card);
+});
+
+// ─── MOUSE GLOW ON CARDS ───
+document.querySelectorAll('.tool-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    card.style.setProperty('--mx', x + '%');
+    card.style.setProperty('--my', y + '%');
+  });
+});
+
+// ─── FLOW STEPS STAGGER ───
+document.querySelectorAll('.flow-step').forEach((step, i) => {
+  step.style.opacity = '0';
+  step.style.transform = 'translateY(16px)';
+  step.style.transition = 'all 0.4s ease';
+  step.style.transitionDelay = i * 0.08 + 's';
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      step.style.opacity = '1';
+      step.style.transform = 'translateY(0)';
+    }
+  }, { threshold: 0.1 });
+  obs.observe(step);
+});
+</script>
+</body>
+</html>

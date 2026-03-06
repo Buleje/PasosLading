@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B01 — Psicología de Conversión · Landing Pages Pro 2026</title>
+<meta name="description" content="Los 6 principios de Cialdini, neuromarketing aplicado, anclaje de precios, urgencia real vs fake y prueba social dinámica.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav-unified.css">
+<style>
+:root{--bg:#04050A;--bg2:#080B12;--surface:#0D1017;--surface2:#121720;--border:rgba(255,255,255,.055);--border-hi:rgba(255,255,255,.13);--text:#EEF0F8;--text2:#8B93A8;--text3:#3E4558;--a:#F97316;--font-d:'Bebas Neue',sans-serif;--font-b:'Manrope',sans-serif;--font-m:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cur,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+.cur{width:9px;height:9px;background:var(--a);mix-blend-mode:screen;}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(249,115,22,.35);z-index:9998;transition:all .2s;}
+@media(hover:none){.cur,.cur-ring{display:none;}body{cursor:auto;}}
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+.ph{position:relative;z-index:10;padding:100px 64px 64px;border-bottom:1px solid var(--border);overflow:hidden;}
+.ph-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(110px);}
+.ph-g1{width:600px;height:600px;background:radial-gradient(circle,rgba(249,115,22,.1),transparent 70%);top:-180px;right:-60px;}
+.ph-g2{width:380px;height:380px;background:radial-gradient(circle,rgba(251,146,60,.07),transparent 70%);bottom:-100px;left:0;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(249,115,22,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(249,115,22,.025) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 40%,black 30%,transparent 75%);}
+.ph-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;}
+.ph-chip{display:inline-flex;align-items:center;gap:9px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.22);padding:5px 16px;border-radius:100px;font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:22px;}
+.ph-dot{width:5px;height:5px;border-radius:50%;background:var(--a);animation:blk 1.4s infinite;}
+.ph-title{font-family:var(--font-d);font-size:clamp(3rem,8vw,7rem);line-height:.9;letter-spacing:.04em;margin-bottom:20px;}
+.ph-t1{color:var(--text);}
+.ph-t2{background:linear-gradient(135deg,#F97316,#FB923C,#FED7AA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-t3{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);}
+.ph-sub{font-size:.95rem;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:28px;}
+.ph-sub b{color:var(--text);font-weight:700;}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:100px;font-family:var(--font-m);font-size:.56rem;letter-spacing:.05em;color:var(--text2);}
+.pp .d{width:4px;height:4px;border-radius:50%;}
+.ph-metrics{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);}
+.pm{padding:14px 28px;border-right:1px solid var(--border);text-align:center;flex:1;}
+.pm:last-child{border-right:none;}
+.pm-v{font-family:var(--font-d);font-size:2rem;line-height:1;letter-spacing:.04em;}
+.pm-l{font-family:var(--font-m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:3px;}
+.main{position:relative;z-index:10;padding:0 64px 80px;max-width:1250px;margin:0 auto;}
+.si{padding:64px 0 36px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;}
+.si-tag{font-family:var(--font-m);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.si-tag::before{content:'';width:14px;height:1px;background:var(--text3);}
+.si-title{font-family:var(--font-d);font-size:clamp(2.2rem,5vw,4rem);letter-spacing:.05em;line-height:.95;}
+.si-desc{font-size:.85rem;color:var(--text2);max-width:380px;line-height:1.75;font-weight:300;text-align:right;}
+/* Principle cards grid */
+.princ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.pc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;transition:background .25s,border-color .25s;position:relative;overflow:hidden;}
+.pc:hover{background:var(--surface2);border-color:rgba(249,115,22,.2);}
+.pc-num{font-family:var(--font-d);font-size:3rem;color:rgba(249,115,22,.08);position:absolute;top:10px;right:14px;line-height:1;letter-spacing:.04em;}
+.pc-icon{font-size:1.5rem;margin-bottom:10px;}
+.pc-name{font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;margin-bottom:4px;color:var(--a);}
+.pc-def{font-family:var(--font-m);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.pc-desc{font-size:.76rem;color:var(--text2);line-height:1.65;margin-bottom:10px;}
+.pc-example{font-size:.73rem;background:rgba(249,115,22,.06);border-left:2px solid rgba(249,115,22,.3);padding:8px 12px;border-radius:0 6px 6px 0;color:var(--text);line-height:1.6;}
+.pc-example b{color:var(--a);}
+/* Anchoring visual */
+.anchor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.anchor-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:center;position:relative;transition:border-color .25s;}
+.anchor-card.highlighted{border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.05);}
+.anchor-card.highlighted::before{content:'MÁS ELEGIDO';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--a);color:#000;font-family:var(--font-m);font-size:.5rem;font-weight:700;padding:2px 10px;border-radius:100px;letter-spacing:.08em;}
+.anchor-tag{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.anchor-name{font-family:var(--font-d);font-size:1.3rem;letter-spacing:.04em;margin-bottom:6px;}
+.anchor-orig{font-family:var(--font-m);font-size:.65rem;color:var(--text3);text-decoration:line-through;margin-bottom:4px;}
+.anchor-price{font-family:var(--font-d);font-size:2.5rem;letter-spacing:.04em;line-height:1;margin-bottom:8px;}
+.anchor-features{display:flex;flex-direction:column;gap:4px;text-align:left;}
+.af{font-size:.72rem;color:var(--text2);display:flex;align-items:center;gap:6px;}
+.af::before{content:'✓';color:var(--a);font-family:var(--font-m);}
+/* Urgency comparison */
+.urg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.urg-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;}
+.urg-tag{font-family:var(--font-m);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;padding:3px 10px;border-radius:100px;width:fit-content;}
+.urg-tag.fake{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.25);color:#F43F5E;}
+.urg-tag.real{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#10B981;}
+.urg-items{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.ui-item{display:flex;align-items:flex-start;gap:10px;}
+.ui-icon{font-size:.9rem;flex-shrink:0;}
+.ui-text{font-size:.76rem;line-height:1.5;}
+.ui-sub{font-size:.68rem;color:var(--text2);}
+/* Social proof hierarchy */
+.sp-list{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;}
+.sp-head{padding:16px 22px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1rem;letter-spacing:.04em;}
+.sp-item{display:grid;grid-template-columns:36px 1fr 80px;align-items:center;padding:12px 22px;border-bottom:1px solid rgba(255,255,255,.025);transition:background .15s;gap:12px;}
+.sp-item:last-child{border-bottom:none;}
+.sp-item:hover{background:rgba(255,255,255,.02);}
+.sp-rank{font-family:var(--font-d);font-size:1.5rem;letter-spacing:.04em;color:rgba(249,115,22,.3);}
+.sp-info{}
+.sp-name{font-weight:700;font-size:.8rem;margin-bottom:2px;}
+.sp-why{font-size:.69rem;color:var(--text2);line-height:1.5;}
+.sp-power{font-family:var(--font-m);font-size:.55rem;padding:2px 9px;border-radius:100px;}
+.sp-power.max{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#10B981;}
+.sp-power.hi{background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);color:#F97316;}
+.sp-power.mid{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#F59E0B;}
+.sp-power.low{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text3);}
+/* Checklist */
+.ckl{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.ckl-head{padding:18px 24px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:1.1rem;letter-spacing:.04em;}
+.ckl-items{padding:8px 0;}
+.ckl-item{display:flex;align-items:flex-start;gap:14px;padding:10px 24px;border-bottom:1px solid rgba(255,255,255,.025);}
+.ckl-item:last-child{border-bottom:none;}
+.ckl-check{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;margin-top:2px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);color:var(--a);}
+.ckl-text{font-size:.78rem;font-weight:600;margin-bottom:2px;}
+.ckl-sub{font-size:.68rem;color:var(--text2);line-height:1.5;}
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+/* Footer */
+.footer{position:relative;z-index:10;padding:20px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.footer-l{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.footer-nav{display:flex;gap:4px;}
+.footer-nav a{font-family:var(--font-m);font-size:.57rem;padding:5px 12px;border-radius:6px;border:1px solid var(--border);color:var(--text2);text-decoration:none;transition:all .2s;}
+.footer-nav a:hover{color:var(--text);border-color:var(--border-hi);}
+.footer-nav a.cur-page{background:rgba(249,115,22,.1);border-color:rgba(249,115,22,.3);color:var(--a);}
+.footer-r{font-family:var(--font-m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+@media(max-width:1100px){.ph,.main,.footer{padding-left:24px;padding-right:24px;}.princ-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:680px){.princ-grid,.anchor-grid,.urg-grid{grid-template-columns:1fr;}.ph-metrics{flex-wrap:wrap;}.pm{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<nav class="global-nav">
+  <div class="global-nav-inner">
+    <a href="index.html" class="global-nav-logo"><span>LP</span> Guia Landing Pages</a>
+    <ul class="global-nav-links">
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#inicio" class="global-nav-trigger">Inicio</a>
+        <ul class="global-nav-submenu">
+          <li><a href="index.html#fases">Fases</a></li>
+          <li><a href="index.html#temario">Temario</a></li>
+          <li><a href="index.html#seo">SEO</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="index.html#metricas">Metricas</a></li>
+          <li><a href="index.html#errores">Errores</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="index.html#fases" class="global-nav-trigger is-pill">Fases</a>
+        <ul class="global-nav-submenu">
+          <li><a href="fase-01-briefing-estrategia.html">F01 — Briefing</a></li>
+          <li><a href="fase-02-investigacion-seo-keywords.html">F02 — SEO Research</a></li>
+          <li><a href="fase-03-copywriting-contenido.html">F03 — Copywriting</a></li>
+          <li><a href="fase-04-wireframe-arquitectura-visual.html">F04 — Wireframe</a></li>
+          <li><a href="fase-05-diseno-ui-alta-fidelidad.html">F05 — Diseño UI</a></li>
+          <li><a href="fase-06-desarrollo-frontend.html">F06 — Frontend</a></li>
+          <li><a href="fase-07-seo-tecnico.html">F07 — SEO Técnico</a></li>
+          <li><a href="fase-08-analytics-tracking.html">F08 — Analytics</a></li>
+          <li><a href="fase-09-lanzamiento-deploy.html">F09 — Deploy</a></li>
+          <li><a href="fase-10-mantenimiento.html">F10 — Optimización</a></li>
+        </ul>
+      </li>
+      <li class="global-nav-item-dropdown">
+        <a href="#avanzado" class="global-nav-trigger is-pill is-active">Avanzado</a>
+        <ul class="global-nav-submenu">
+          <li><a href="bonus-01-psicologia-conversion.html">B01 — Psicología</a></li>
+          <li><a href="bonus-02-copywriting-respuesta-directa.html">B02 — Copywriting Pro</a></li>
+          <li><a href="bonus-03-paid-traffic.html">B03 — Paid Traffic</a></li>
+          <li><a href="bonus-04-testing-estadistico.html">B04 — Testing Stats</a></li>
+          <li><a href="bonus-05-crm-seguimiento.html">B05 — CRM</a></li>
+          <li><a href="bonus-06-clientes-profesionalismo.html">B06 — Clientes Pro</a></li>
+        </ul>
+      </li>
+      <li><a href="stack-ultimate.html" class="is-pill">Stack</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="ph">
+  <div class="ph-glow ph-g1"></div>
+  <div class="ph-glow ph-g2"></div>
+  <div class="ph-grid"></div>
+  <div class="ph-inner">
+    <div class="ph-chip"><div class="ph-dot"></div>AVANZADO B01 · PSICOLOGÍA DE CONVERSIÓN</div>
+    <h1 class="ph-title">
+      <div class="ph-t1">PSICOLOGÍA</div>
+      <div class="ph-t2">DE CONVERSIÓN</div>
+      <div class="ph-t3">NEUROMARKETING APLICADO</div>
+    </h1>
+    <p class="ph-sub">
+      El 95% de las decisiones de compra son <b>inconscientes</b>. Cialdini lo demostró en 1984 y sigue siendo la base de toda landing que convierte de verdad. Aquí aplicamos sus 6 principios + neuromarketing a páginas de dentistas y cualquier servicio local.
+    </p>
+    <div class="ph-pills">
+      <div class="pp"><span class="d" style="background:#F97316"></span>Cialdini ×6</div>
+      <div class="pp"><span class="d" style="background:#FBBF24"></span>Price Anchoring</div>
+      <div class="pp"><span class="d" style="background:#10B981"></span>Urgencia Real</div>
+      <div class="pp"><span class="d" style="background:#3B82F6"></span>Prueba Social</div>
+      <div class="pp"><span class="d" style="background:#A855F7"></span>Neuromarketing</div>
+    </div>
+    <div class="ph-metrics">
+      <div class="pm"><div class="pm-v" style="color:#F97316">95%</div><div class="pm-l">Decisiones inconcientes</div></div>
+      <div class="pm"><div class="pm-v" style="color:#FBBF24">×3</div><div class="pm-l">CVR con anclaje</div></div>
+      <div class="pm"><div class="pm-v" style="color:#10B981">6</div><div class="pm-l">Principios Cialdini</div></div>
+      <div class="pm"><div class="pm-v" style="color:#3B82F6">×2.5</div><div class="pm-l">Video testimonial vs texto</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- LOS 6 PRINCIPIOS -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Robert Cialdini — Influence 1984</div>
+    <div class="si-title">LOS 6<br>PRINCIPIOS</div>
+  </div>
+  <div class="si-desc">Cada principio tiene una aplicación directa en tu landing. No todos aplican al mismo tiempo — elige los 3 más relevantes para tu cliente.</div>
+</div>
+
+<div class="princ-grid reveal">
+  <div class="pc">
+    <div class="pc-num">01</div>
+    <div class="pc-icon">🎁</div>
+    <div class="pc-name">RECIPROCIDAD</div>
+    <div class="pc-def">Da antes de pedir</div>
+    <div class="pc-desc">Las personas se sienten obligadas a devolver favores. Si das valor primero (sin pedir nada), la predisposición a comprar se multiplica.</div>
+    <div class="pc-example"><b>Aplicación dental:</b> "Descarga gratis: 5 señales de que necesitas blanqueamiento urgente" → PDF útil sin registro complicado → genera reciprocidad.</div>
+  </div>
+  <div class="pc">
+    <div class="pc-num">02</div>
+    <div class="pc-icon">⏳</div>
+    <div class="pc-name">ESCASEZ</div>
+    <div class="pc-def">Lo raro vale más</div>
+    <div class="pc-desc">Cuando algo es limitado, su valor percibido sube. Pero solo funciona si la escasez es REAL. La fake destruye la confianza para siempre.</div>
+    <div class="pc-example"><b>Aplicación dental:</b> "Solo atiendo 4 pacientes nuevos por semana para garantizar calidad" — si es verdad, es poderoso. Si es mentira, una reseña negativa te hunde.</div>
+  </div>
+  <div class="pc">
+    <div class="pc-num">03</div>
+    <div class="pc-icon">🏆</div>
+    <div class="pc-name">AUTORIDAD</div>
+    <div class="pc-def">Los expertos eliminan dudas</div>
+    <div class="pc-desc">Cuando alguien es percibido como experto, sus recomendaciones generan menos fricción cognitiva. Los certificados, años de experiencia y asociaciones profesionales activan este principio.</div>
+    <div class="pc-example"><b>Aplicación dental:</b> "Miembro del Colegio Odontológico del Perú · 12 años de experiencia · Especialista en Ortodoncia certificada en Lima"</div>
+  </div>
+  <div class="pc">
+    <div class="pc-num">04</div>
+    <div class="pc-icon">🔄</div>
+    <div class="pc-name">CONSISTENCIA</div>
+    <div class="pc-def">El sí pequeño lleva al sí grande</div>
+    <div class="pc-desc">Las personas quieren ser consistentes con sus compromisos anteriores. Un micro-compromiso (responder una pregunta) predispone a la conversión final.</div>
+    <div class="pc-example"><b>Aplicación dental:</b> Quiz de 3 preguntas: "¿Te duelen los dientes al tomar frío? → SÍ/NO" — cada respuesta crea consistencia hacia agendar la cita.</div>
+  </div>
+  <div class="pc">
+    <div class="pc-num">05</div>
+    <div class="pc-icon">👥</div>
+    <div class="pc-name">PRUEBA SOCIAL</div>
+    <div class="pc-def">Hacemos lo que hacen los demás</div>
+    <div class="pc-desc">En situaciones de incertidumbre, miramos a los demás para decidir. El número de clientes, las reseñas y las fotos de pacientes activan este instinto.</div>
+    <div class="pc-example"><b>Aplicación dental:</b> "1,247 pacientes confían en nosotros desde 2018 · 4.9★ en Google (312 reseñas)" — mucho más poderoso que cualquier adjetivo.</div>
+  </div>
+  <div class="pc">
+    <div class="pc-num">06</div>
+    <div class="pc-icon">❤️</div>
+    <div class="pc-name">SIMPATÍA</div>
+    <div class="pc-def">Compramos a quienes nos gustan</div>
+    <div class="pc-desc">Somos más propensos a decir SÍ a alguien que nos cae bien. La foto del dentista sonriendo, la historia personal y el tono cercano generan simpatía genuina.</div>
+    <div class="pc-example"><b>Aplicación dental:</b> Foto del Dr. con su equipo + historia: "Empecé esta clínica porque vi cómo la sonrisa cambia la vida de las personas" — conecta emocionalmente.</div>
+  </div>
+</div>
+
+<!-- PRICE ANCHORING -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Neuromarketing — Efecto Anclaje</div>
+    <div class="si-title">ANCLAJE<br>DE PRECIOS</div>
+  </div>
+  <div class="si-desc">El primer precio que ves se convierte en el ancla de referencia. Todo lo que viene después se evalúa en comparación a ese ancla — no al valor real.</div>
+</div>
+
+<div class="anchor-grid reveal">
+  <div class="anchor-card">
+    <div class="anchor-tag">Plan Básico</div>
+    <div class="anchor-name">LIMPIEZA</div>
+    <div class="anchor-orig">S/280</div>
+    <div class="anchor-price" style="color:var(--text2);">S/180</div>
+    <div class="anchor-features">
+      <div class="af">Limpieza dental profunda</div>
+      <div class="af">Fluorización incluida</div>
+      <div class="af">Revisión de caries</div>
+    </div>
+  </div>
+  <div class="anchor-card highlighted">
+    <div class="anchor-tag">Plan Pro — Recomendado</div>
+    <div class="anchor-name">BLANQUEAMIENTO</div>
+    <div class="anchor-orig">S/1,200</div>
+    <div class="anchor-price" style="color:var(--a);">S/780</div>
+    <div class="anchor-features">
+      <div class="af">Blanqueamiento LED profesional</div>
+      <div class="af">Limpieza + fluorización</div>
+      <div class="af">Kit mantenimiento en casa</div>
+      <div class="af" style="color:var(--a);">Garantía de resultado 30 días</div>
+    </div>
+  </div>
+  <div class="anchor-card">
+    <div class="anchor-tag">Plan Premium</div>
+    <div class="anchor-name">CARILLAS</div>
+    <div class="anchor-orig">S/4,500</div>
+    <div class="anchor-price" style="color:var(--text2);">S/3,200</div>
+    <div class="anchor-features">
+      <div class="af">4 carillas de porcelana</div>
+      <div class="af">Diseño de sonrisa digital</div>
+      <div class="af">Blanqueamiento incluido</div>
+      <div class="af">Garantía 5 años</div>
+    </div>
+  </div>
+</div>
+
+<div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.15);border-radius:12px;padding:18px 22px;margin-bottom:28px;font-size:.8rem;color:var(--text2);line-height:1.75;" class="reveal">
+  <b style="color:var(--a);">Por qué funciona el anclaje:</b> El cerebro no evalúa precios en términos absolutos. Evalúa <em>diferencias relativas</em>. S/780 después de ver S/1,200 parece barato. El mismo S/780 sin ancla parece caro. El plan del medio siempre gana más conversiones — el efecto compromiso de Ariely demuestra que el 65% elige la opción media cuando hay 3 opciones.
+</div>
+
+<!-- URGENCIA REAL VS FAKE -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Escasez Aplicada</div>
+    <div class="si-title">URGENCIA REAL<br>VS FAKE</div>
+  </div>
+  <div class="si-desc">La urgencia falsa destruye la confianza en segundos. En 2026, los usuarios son expertos detectando countdown timers que se reinician al recargar la página.</div>
+</div>
+
+<div class="urg-grid reveal">
+  <div class="urg-card">
+    <div class="urg-tag fake">❌ Urgencia FAKE — evitar</div>
+    <div class="urg-items">
+      <div class="ui-item"><div class="ui-icon">🚫</div><div><div class="ui-text">Contador: "Oferta expira en 00:24:59"</div><div class="ui-sub">Que se reinicia al recargar la página — detectado en 2 segundos</div></div></div>
+      <div class="ui-item"><div class="ui-icon">🚫</div><div><div class="ui-text">"Solo quedan 3 unidades" (en un servicio)</div><div class="ui-sub">Los servicios no tienen "unidades" — inmediatamente genera desconfianza</div></div></div>
+      <div class="ui-item"><div class="ui-icon">🚫</div><div><div class="ui-text">"Precio especial solo hoy" (todos los días)</div><div class="ui-sub">Una búsqueda en Google muestra que lleva meses con el mismo precio</div></div></div>
+      <div class="ui-item"><div class="ui-icon">🚫</div><div><div class="ui-text">"10 personas están viendo esto ahora"</div><div class="ui-sub">Funciona en hoteles, no en clínicas dentales locales</div></div></div>
+    </div>
+  </div>
+  <div class="urg-card">
+    <div class="urg-tag real">✓ Urgencia REAL — usar</div>
+    <div class="urg-items">
+      <div class="ui-item"><div class="ui-icon">✅</div><div><div class="ui-text">"Solo atiendo 4 pacientes nuevos por semana"</div><div class="ui-sub">Si es real, es la escasez más poderosa posible — no necesita countdown</div></div></div>
+      <div class="ui-item"><div class="ui-icon">✅</div><div><div class="ui-text">"Próximos turnos disponibles: jueves 12 y lunes 16"</div><div class="ui-sub">Calendario real con disponibilidad visible — crea FOMO genuino</div></div></div>
+      <div class="ui-item"><div class="ui-icon">✅</div><div><div class="ui-text">"Precio de lanzamiento hasta fin de mes"</div><div class="ui-sub">Con fecha concreta que no cambia — hace un mes que dices lo mismo y es falso NO</div></div></div>
+      <div class="ui-item"><div class="ui-icon">✅</div><div><div class="ui-text">"Promoción de temporada: blanqueamiento en Abril"</div><div class="ui-sub">Estacional creíble — el cliente entiende que tiene lógica</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRUEBA SOCIAL JERARQUÍA -->
+<div class="si reveal">
+  <div>
+    <div class="si-tag">Social Proof</div>
+    <div class="si-title">JERARQUÍA DE<br>PRUEBA SOCIAL</div>
+  </div>
+  <div class="si-desc">No toda prueba social vale igual. El video de un paciente real vale 10 veces más que un texto anónimo. Prioriza según tu presupuesto de producción.</div>
+</div>
+
+<div class="sp-list reveal">
+  <div class="sp-head">Ranking de poder persuasivo — de mayor a menor impacto</div>
+  <div class="sp-item">
+    <div class="sp-rank">1</div>
+    <div class="sp-info"><div class="sp-name">Video testimonial con nombre + cara del paciente</div><div class="sp-why">El cerebro no distingue bien entre experiencia directa y video. La emoción visible en la cara activa las neuronas espejo del espectador.</div></div>
+    <div class="sp-power max">Máximo</div>
+  </div>
+  <div class="sp-item">
+    <div class="sp-rank">2</div>
+    <div class="sp-info"><div class="sp-name">Widget de Google Reviews en tiempo real (con contador</div><div class="sp-why">Verificable con 1 clic — el usuario sabe que no puedes falsificar reviews de Google. El número acumulado genera prueba social de volumen.</div></div>
+    <div class="sp-power max">Máximo</div>
+  </div>
+  <div class="sp-item">
+    <div class="sp-rank">3</div>
+    <div class="sp-info"><div class="sp-name">Fotos antes/después con nombre y fecha</div><div class="sp-why">Resultados tangibles y verificables. La fecha elimina dudas sobre antigüedad. El nombre humaniza el caso.</div></div>
+    <div class="sp-power hi">Alto</div>
+  </div>
+  <div class="sp-item">
+    <div class="sp-rank">4</div>
+    <div class="sp-info"><div class="sp-name">Contador de pacientes atendidos ("1,247 sonrisas")</div><div class="sp-why">El volumen implica experiencia. Un número específico (no redondeado) es más creíble que "más de 1,000 pacientes".</div></div>
+    <div class="sp-power hi">Alto</div>
+  </div>
+  <div class="sp-item">
+    <div class="sp-rank">5</div>
+    <div class="sp-info"><div class="sp-name">Testimonial escrito con foto, nombre y servicio</div><div class="sp-why">La foto elimina el anonimato. El servicio específico hace el testimonio más creíble que uno genérico.</div></div>
+    <div class="sp-power mid">Medio</div>
+  </div>
+  <div class="sp-item">
+    <div class="sp-rank">6</div>
+    <div class="sp-info"><div class="sp-name">Testimonial solo texto, sin foto ni nombre completo</div><div class="sp-why">El mínimo. Aún funciona si hay suficientes (>8) y son específicos, no genéricos tipo "¡Excelente servicio!".</div></div>
+    <div class="sp-power low">Básico</div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="ckl reveal">
+  <div class="ckl-head">☑ Checklist B01 — Psicología aplicada a tu landing</div>
+  <div class="ckl-items">
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Principio de reciprocidad activado (lead magnet o contenido gratuito)</div><div class="ckl-sub">PDF, guía, quiz o checklist que da valor sin pedir nada</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Escasez real documentada (no countdown falso)</div><div class="ckl-sub">Capacidad real limitada, disponibilidad de agenda, promoción con fecha fija</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Señales de autoridad visibles above the fold</div><div class="ckl-sub">Certificaciones, años de experiencia, asociaciones profesionales</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Micro-compromiso antes del CTA principal</div><div class="ckl-sub">Quiz, pregunta, calculadora — pequeño sí que lleva al sí grande</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Google Reviews widget real en la página</div><div class="ckl-sub">Incrustado directamente, no capturas de pantalla</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Foto del profesional real (no stock)</div><div class="ckl-sub">El principio de simpatía requiere cara humana real y cercana</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Estructura de precios con anclaje (3 opciones)</div><div class="ckl-sub">Ancla alta → opción media destacada → opción básica</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Al menos 1 video testimonial de paciente real</div><div class="ckl-sub">30–60 segundos, paciente real con nombre visible, espontáneo</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Número de pacientes atendidos visible</div><div class="ckl-sub">Específico, no redondeado — "1,312 pacientes" no "más de 1,000"</div></div></div>
+    <div class="ckl-item"><div class="ckl-check">✓</div><div><div class="ckl-text">Historia personal del profesional (principio de simpatía)</div><div class="ckl-sub">Por qué se dedica a esto, qué le motiva — 3–4 líneas máximo</div></div></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-l">B01 / 06 · PSICOLOGÍA DE CONVERSIÓN · CIALDINI + NEUROMARKETING · 2026</div>
+  <div class="footer-nav">
+    <a href="fase-10-mantenimiento.html">← F10</a>
+    <a href="index.html">Índice</a>
+    <a href="bonus-01-psicologia-conversion.html" class="cur-page">B01</a>
+    <a href="bonus-02-copywriting-respuesta-directa.html">B02 →</a>
+  </div>
+  <div class="footer-r">SIGUIENTE → B02: COPYWRITING PRO ›</div>
+</footer>
+
+<script>
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();window.addEventListener('resize',rsz);
+const C=['#F97316','#FB923C','#FED7AA','#FBBF24','#F59E0B'];
+const pts=Array.from({length:60},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.2+.3,c:C[Math.floor(Math.random()*C.length)],a:Math.random()*.3+.07}));
+function draw(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.c;cx.globalAlpha=p.a;cx.fill();});cx.globalAlpha=1;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle=`rgba(249,115,22,${.018*(1-d/100)})`;cx.lineWidth=.5;cx.stroke();}}requestAnimationFrame(draw);}draw();
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lc(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(lc);})();
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*55);});},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
